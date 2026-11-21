@@ -823,16 +823,16 @@ func TestNewClientKeepAppID(t *testing.T) {
 	bundleJS := readFixture(t, "bundle", "bundle.js")
 	var bundleHits atomic.Int32
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		switch {
-		case r.URL.Path == "/login":
+		switch r.URL.Path {
+		case "/login":
 			bundleHits.Add(1)
 			_, _ = io.WriteString(w, `<script src="/resources/8.1.0-b019/bundle.js"></script>`)
-		case r.URL.Path == "/resources/8.1.0-b019/bundle.js":
+		case "/resources/8.1.0-b019/bundle.js":
 			bundleHits.Add(1)
 			_, _ = io.WriteString(w, bundleJS)
-		case r.URL.Path == "/api.json/0.2/user/get":
+		case "/api.json/0.2/user/get":
 			_, _ = io.WriteString(w, `{"id": 1, "credential": {"parameters": {"short_label": "Studio"}}}`)
-		case r.URL.Path == "/api.json/0.2/track/getFileUrl":
+		case "/api.json/0.2/track/getFileUrl":
 			q := r.URL.Query()
 			want := md5Hex("trackgetFileUrlformat_id" + q.Get("format_id") + "intentstreamtrack_id" + q.Get("track_id") +
 				q.Get("request_ts") + testSecret)
