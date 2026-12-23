@@ -2,13 +2,9 @@
 
 ## Now
 
-qobuz-dl-go `v0.1.5` ports qobuz-dl `v2.7.4` at `6045ee2`. The downloader checks audio before skipping or accepting a file, probes the best streamable track on mixed-resolution albums and supports templates for the album, date and genre tags. Search marks downloaded albums and tracks.
+qobuz-dl-go `v0.1.6` ports qobuz-dl `v2.7.4` at `6045ee2`. Music Shelf can set `Options.PreserveExistingFiles` before calling `New` to keep existing track files when it uses `DownloadRequest.IgnoreDB`. New tracks still pass audio validation. Saving them in this mode requires hard links.
 
 The next upstream sync starts with the first tag after `v2.7.4`. Follow [the sync procedure](prompts/upstream-sync.md).
-
-### Unreleased
-
-Music Shelf can set `Options.PreserveExistingFiles` before calling `New` to keep existing track files when it uses `DownloadRequest.IgnoreDB`. Offline tests cover unrecognized headers, MP3 fallback, failed and canceled transfers, and files created during a download. The CLI still repairs invalid files.
 
 ## Earlier releases
 
@@ -17,6 +13,8 @@ Music Shelf can set `Options.PreserveExistingFiles` before calling `New` to keep
 In `v0.1.3`, the web player script has a five-minute download deadline. The login page and API calls still default to 30 seconds.
 
 In `v0.1.4`, `DL.InitializeClient` skips a second bundle fetch after `DL.GetTokens`, `Options.Client` shares a `*Client` across `DL` instances, and `cfg_setup` returns `ErrAuthentication` on 401.
+
+In `v0.1.5`, the downloader checks audio before skipping or accepting a file, probes the best streamable track on mixed-resolution albums and supports templates for the album, date and genre tags. Search marks downloaded albums and tracks.
 
 Parity runs against Qobuz on 2026-11-04 gave the same files from Python and Go, byte for byte. Reference albums lists them.
 
@@ -58,6 +56,8 @@ Run 5 is the only real run with a booklet PDF; the fake runs also compare the bo
 
 ### 2026-12-23
 
+- Added `Options.PreserveExistingFiles` in `v0.1.6`. Offline tests cover unrecognized headers, MP3 fallback, failed and canceled transfers, and files created during a download. The CLI still repairs invalid files.
+- Updated CI to use FFmpeg 9.1 after BtbN removed the 9.0 build.
 - Ported qobuz-dl 2.7.4 and regenerated the golden files with Python 3.14. New cases cover track selection on mixed-resolution albums, audio validation, empty covers, custom tags, disc counts and wide characters in search results.
 - Python and Go matched on six offline parity runs. The runs covered Ummagumma, Com Lag, Top 10 Operas, Mahler 2, ...'Til We Meet Again and Beethoven 3. The second pass reused all 60 tracks and still matched Python. Live parity and the live shared-database check were skipped because `QOBUZ_TOKEN` was unset.
 - Raised the Go requirement and lint image to 1.27.5. This patch fixes the standard library findings that `govulncheck` reported on 1.27.4.

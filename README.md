@@ -2,7 +2,7 @@
 
 A Go port of [qobuz-dl](https://github.com/Sei969/qobuz-dl), the Qobuz downloader by Sei969, which builds on [vitiko98/qobuz-dl](https://github.com/vitiko98/qobuz-dl). It ports version 2.7.4 file by file, so later upstream releases can be ported as diffs. [UPSTREAM.md](UPSTREAM.md) tracks what is ported and where the Go code differs on purpose.
 
-The current release is `v0.1.5`. See [project status](docs/status.md). The first user is [Music Shelf](https://github.com/tikhonp/shelf).
+The current release is [v0.1.6](https://github.com/tikhonp/qobuz-dl-go/releases/tag/v0.1.6). See [project status](docs/status.md). The first user is [Music Shelf](https://github.com/tikhonp/shelf).
 
 What it does:
 
@@ -51,9 +51,9 @@ for _, t := range res.Tracks() {
 
 `HandleURL` takes album, track, playlist, artist and label URLs; `HandleID` takes a kind and an ID; `DownloadFromID` downloads one album or track. Pass a `Progress` instead of nil to follow releases, tracks and bytes. `Client` has typed reads and searches of the catalog. The package prints nothing and never exits.
 
-### Keeping existing tracks
+### Keeping existing tracks in v0.1.6
 
-The unreleased Go API adds `Options.PreserveExistingFiles`. Set `opts.PreserveExistingFiles = true` before calling `qobuzdl.New(opts)`. The downloader returns `OutcomeSkipped` and the existing path for any regular file at the requested track path, even if the file is empty or has an unrecognized header. If Qobuz delivers a different format, the downloader also checks the path with the delivered extension before tagging.
+Set `opts.PreserveExistingFiles = true` before calling `qobuzdl.New(opts)`. The downloader returns `OutcomeSkipped` and the existing path for any regular file at the requested track path, even if the file is empty or has an unrecognized header. If Qobuz delivers a different format, the downloader also checks the path with the delivered extension before tagging.
 
 `DownloadRequest.IgnoreDB` bypasses the history lookup. File protection works with or without a downloads database. New tracks still pass audio validation after transfer and after tagging. The output filesystem must support hard links so the downloader can add a finished track without replacing a file created during the download.
 

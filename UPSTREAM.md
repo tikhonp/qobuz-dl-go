@@ -8,7 +8,7 @@
 | Tag | `v2.7.4` |
 | Commit | `6045ee2`, 2026-12-01 |
 | PyPI | `qobuz-dl-ultimate` 2.7.4 |
-| Ported in | qobuz-dl-go `v0.1.5`. Versions `v0.1.0` through `v0.1.4` port 2.5.9. |
+| Ported in | qobuz-dl-go `v0.1.5` and `v0.1.6`. Versions `v0.1.0` through `v0.1.4` port 2.5.9. |
 
 ## Files
 
