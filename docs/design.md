@@ -447,6 +447,8 @@ type Options struct {
     NoCredits         bool
     Settings          Settings
 
+    PreserveExistingFiles bool
+
     HTTPClient  *http.Client    // required
     Logger      *slog.Logger    // nil discards
     FFmpegPath  string          // "ffmpeg"
@@ -612,7 +614,9 @@ Python sleeps 1.5 seconds and calls `os._exit(1)`; the port does neither.
 
 ### Temp files
 
-Each failed attempt removes its temp file. The downloader checks the audio header and duration before skipping a file, after a transfer and after tagging. The remux must produce a nonempty file.
+Each failed attempt removes its temp file. The downloader checks the audio header and duration after a transfer and after tagging. The remux must produce a nonempty file. By default the downloader also checks existing files and removes invalid ones before retrying.
+
+With `Options.PreserveExistingFiles`, an existing regular file at the requested track path counts as skipped regardless of its contents. The same rule applies if the delivered format changes the extension. Each track gets a private temporary directory under its output folder for the transfer, remux and tagged file. After validation, `os.Link` adds the tagged file at the final path. If another writer created the file first, the downloader skips it. Other link errors fail the track. Cleanup removes only the private directory and its contents.
 
 ### Transfer engine
 

@@ -949,12 +949,18 @@ func (d *download) downloadAndTag(ctx context.Context, rootDir string, tmpCount 
 	if err != nil {
 		return escape(err)
 	}
+	skipExisting := func() (TrackResult, error) {
+		if !isFile(finalFile) {
+			return fail(fmt.Errorf("qobuzdl: expected a regular audio file at %s", finalFile))
+		}
+		d.info(fmt.Sprintf("[*] Skipping: %s (Already exists)", posixBasename(finalFile)))
+		tr.Outcome, tr.Path = OutcomeSkipped, finalFile
+		existingFormat(&tr)
+		return tr, nil
+	}
 	if pathExists(finalFile) {
-		if isValidAudioFile(finalFile, quality == 5) {
-			d.info(fmt.Sprintf("[*] Skipping: %s (Already exists)", posixBasename(finalFile)))
-			tr.Outcome, tr.Path = OutcomeSkipped, finalFile
-			existingFormat(&tr)
-			return tr, nil
+		if d.opts.PreserveExistingFiles || isValidAudioFile(finalFile, quality == 5) {
+			return skipExisting()
 		}
 		if !isFile(finalFile) {
 			return fail(fmt.Errorf("qobuzdl: expected a regular audio file at %s", finalFile))
@@ -990,13 +996,25 @@ func (d *download) downloadAndTag(ctx context.Context, rootDir string, tmpCount 
 		}
 	}
 
-	filename := pyPathJoin(rootDir, fmt.Sprintf("~tmp_%02d.tmp", tmpCount))
-	defer func() {
-		if tr.Outcome != OutcomeDone {
-			_ = os.Remove(filename)
-			_ = os.Remove(filename + ".mp4")
+	var filename string
+	if d.opts.PreserveExistingFiles {
+		// Isolate the transfer, remux and tagger so cleanup only touches
+		// files created by this attempt.
+		workDir, err := os.MkdirTemp(rootDir, "~tmp_")
+		if err != nil {
+			return fail(err)
 		}
-	}()
+		defer func() { _ = os.RemoveAll(workDir) }()
+		filename = pyPathJoin(workDir, "audio.tmp")
+	} else {
+		filename = pyPathJoin(rootDir, fmt.Sprintf("~tmp_%02d.tmp", tmpCount))
+		defer func() {
+			if tr.Outcome != OutcomeDone {
+				_ = os.Remove(filename)
+				_ = os.Remove(filename + ".mp4")
+			}
+		}()
+	}
 	trackNo := pyZfill(pyStr(track.get("track_number", int64(0))), 2)
 	title, err := downloaderGetTitle(track)
 	if err != nil {
@@ -1047,19 +1065,39 @@ func (d *download) downloadAndTag(ctx context.Context, rootDir string, tmpCount 
 	if finalFmt == 5 {
 		tagger, codec, ext = tagMP3, "MP3", ".mp3"
 	}
-	root, _ := pySplitext(finalFile)
+	root, requestedExt := pySplitext(finalFile)
 	finalFile = root + ext
-	if err := tagger(d.log, filename, rootDir, finalFile, track, albumOrTrack, isTrack, d.opts.EmbedArt, s, custom); err != nil {
-		if isFile(finalFile) && !isValidAudioFile(finalFile, finalFmt == 5) {
-			removeFile(finalFile)
+	taggedFile := finalFile
+	if d.opts.PreserveExistingFiles {
+		if ext != requestedExt && pathExists(finalFile) {
+			return skipExisting()
+		}
+		taggedFile = filename + ext
+	}
+	if err := tagger(d.log, filename, rootDir, taggedFile, track, albumOrTrack, isTrack, d.opts.EmbedArt, s, custom); err != nil {
+		if isFile(taggedFile) && !isValidAudioFile(taggedFile, finalFmt == 5) {
+			removeFile(taggedFile)
 		}
 		d.log.Error("[!] Error tagging: " + pyExceptionStr(err))
 		return fail(fmt.Errorf("qobuzdl: tagging %s: %w", posixBasename(finalFile), err))
 	}
 
-	if !isValidAudioFile(finalFile, finalFmt == 5) {
-		removeFile(finalFile)
+	if !isValidAudioFile(taggedFile, finalFmt == 5) {
+		removeFile(taggedFile)
 		return fail(fmt.Errorf("%w: invalid tagged audio file %s", ErrTransfer, posixBasename(finalFile)))
+	}
+	if d.opts.PreserveExistingFiles {
+		if ctx.Err() != nil {
+			return fail(stopped(ctx))
+		}
+		// Link publishes the validated file atomically and fails if another
+		// writer claimed the destination while we were downloading.
+		if err := os.Link(taggedFile, finalFile); err != nil {
+			if errors.Is(err, os.ErrExist) {
+				return skipExisting()
+			}
+			return fail(err)
+		}
 	}
 	if s.Delay > 0 && ctx.Err() == nil {
 		d.info(fmt.Sprintf("[*] Sleeping for %s seconds to prevent rate limiting...", seconds(s.Delay)))

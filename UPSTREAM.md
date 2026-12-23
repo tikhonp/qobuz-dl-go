@@ -193,6 +193,7 @@ These port no qobuz-dl file. They stand in for CPython 3.14 behavior the port re
 | `dl` accepts `--album-tag-format`, `--date-tag-format` and `--genre-tag-format`. | Python sets these in `config.ini`. The Go CLI has no config file. |
 | Search reads an existing SQLite database in read-only mode. Custom databases can implement `GetDownloadedIDs(context.Context) (map[string]bool, error)` for badges. | A search should leave the database alone. Existing `DownloadsDB` implementations still work. |
 | Resume fails the track if a directory occupies the output path. | Go's `os.Remove` could delete an empty directory where Python's `os.remove` would fail. |
+| With `Options.PreserveExistingFiles`, the downloader skips existing track files at the requested or delivered path. It validates new tracks in a private folder and uses a hard link to add each finished file. | Music Shelf needs to bypass download history without replacing files that the audio parser cannot recognize. |
 | `SearchAlbums` and the other search methods take an offset and return errors; Python's return `{}` on any error. | Paging in a UI, and errors a caller can show. |
 | Every request, transfers included, uses the caller's `*http.Client`. Python makes a new session per transfer attempt and reads proxies from the environment. | The caller decides about proxies and connection reuse. |
 | Private functions with clashing names get the module as a prefix. | One Go package holds several Python modules. |

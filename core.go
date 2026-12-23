@@ -39,6 +39,11 @@ type Options struct {
 	NoCredits         bool
 	Settings          Settings
 
+	// PreserveExistingFiles skips existing track files, even if empty or
+	// unrecognized. It also protects the path chosen after format fallback.
+	// Saving new tracks in this mode requires hard link support.
+	PreserveExistingFiles bool
+
 	HTTPClient  *http.Client // required unless Client is set (defaults to Client's); no Timeout, which cuts long transfers
 	Client      *Client      // optional shared Client; API calls use its settings, transfers use Options.HTTPClient
 	Logger      *slog.Logger // nil discards
@@ -121,8 +126,8 @@ type DownloadRequest struct {
 	Album         bool   // album=True in Python; false downloads a track
 	AltPath       string // alt_path; empty means Options.Directory
 	IsPlaylist    bool
-	PlaylistIndex int // 1-based; 0 means None
-	IgnoreDB      bool
+	PlaylistIndex int      // 1-based; 0 means None
+	IgnoreDB      bool     // bypass the history lookup without changing how existing files are handled
 	Progress      Progress // nil allowed
 }
 

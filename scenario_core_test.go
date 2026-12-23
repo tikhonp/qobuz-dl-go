@@ -607,6 +607,44 @@ func TestIgnoreDB(t *testing.T) {
 	}
 }
 
+func TestForcePreservesUnrecognizedAudio(t *testing.T) {
+	d, srv, opts := newDL(t, func(o *qobuzdl.Options) {
+		o.PreserveExistingFiles = true
+	})
+	req := qobuzdl.DownloadRequest{ID: qobuzdltest.TrackSingle}
+	first, err := d.DownloadFromID(t.Context(), req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if tracks := first.Tracks(); len(tracks) != 1 || tracks[0].Outcome != qobuzdl.OutcomeDone {
+		t.Fatalf("first download: %+v", first)
+	}
+	path := first.Tracks()[0].Path
+	const original = "existing file with an unrecognized header"
+	if err := os.WriteFile(path, []byte(original), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	srv.Reset()
+	req.IgnoreDB = true
+	res, err := d.DownloadFromID(t.Context(), req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if tracks := res.Tracks(); len(tracks) != 1 || tracks[0].Outcome != qobuzdl.OutcomeSkipped || tracks[0].Path != path {
+		t.Errorf("forced download: %+v", res)
+	}
+	if got, err := os.ReadFile(path); err != nil || string(got) != original {
+		t.Errorf("existing track changed: %d bytes, %v", len(got), err)
+	}
+	for _, r := range srv.Requests() {
+		if strings.HasPrefix(r.Path, "/cdn/") {
+			t.Errorf("unexpected transfer: %s", r.Path)
+		}
+	}
+	noTempFiles(t, opts.Directory)
+}
+
 func TestDownloadsDBRecords(t *testing.T) {
 	db, path := openDB(t)
 	d, srv, o := newDL(t, func(o *qobuzdl.Options) { o.DownloadsDB = db })

@@ -546,6 +546,92 @@ func TestExistingFileSkipped(t *testing.T) {
 	}
 }
 
+func TestPreserveExistingFallback(t *testing.T) {
+	for _, tc := range []struct {
+		name    string
+		wantErr error
+	}{
+		{"delivered MP3", nil},
+		{"transfer failed", qobuzdl.ErrAllTiers},
+		{"canceled during transfer", context.Canceled},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			d, srv, opts := newDL(t, func(o *qobuzdl.Options) {
+				o.PreserveExistingFiles = true
+				o.FolderFormat, o.TrackFormat = "album", "song"
+				o.Settings.NoCover, o.Settings.EmbedArt = true, false
+			})
+			dir := filepath.Join(opts.Directory, "album")
+			if err := os.Mkdir(dir, 0o755); err != nil {
+				t.Fatal(err)
+			}
+			path := filepath.Join(dir, "song.mp3")
+			const original = "unrecognized MP3"
+			if err := os.WriteFile(path, []byte(original), 0o644); err != nil {
+				t.Fatal(err)
+			}
+			// A stale transfer name must never be truncated or cleaned up.
+			if err := os.Link(path, filepath.Join(dir, "~tmp_01.tmp")); err != nil {
+				t.Fatal(err)
+			}
+
+			ctx, cancel := context.WithCancel(t.Context())
+			defer cancel()
+			ev := &events{}
+			srv.Deliver(qobuzdltest.TrackSingle, 5)
+			switch tc.wantErr {
+			case qobuzdl.ErrAllTiers:
+				srv.Fail404(qobuzdltest.TrackSingle)
+			case context.Canceled:
+				ev.onBytes = func(int) { cancel() }
+			}
+			res, err := d.DownloadFromID(ctx, qobuzdl.DownloadRequest{ID: qobuzdltest.TrackSingle, IgnoreDB: true, Progress: ev})
+			if errors.Is(tc.wantErr, context.Canceled) {
+				if !errors.Is(err, context.Canceled) {
+					t.Fatalf("download error: %v", err)
+				}
+			} else if err != nil {
+				t.Fatal(err)
+			}
+			tr := res.Tracks()[0]
+			if tc.wantErr != nil {
+				if tr.Outcome != qobuzdl.OutcomeFailed || !errors.Is(tr.Err, tc.wantErr) {
+					t.Errorf("got %+v, want failure with %v", tr, tc.wantErr)
+				}
+			} else if tr.Outcome != qobuzdl.OutcomeSkipped || tr.Path != path || tr.FormatID != 5 {
+				t.Errorf("expected MP3 skip, got %+v", tr)
+			}
+			if got, err := os.ReadFile(path); err != nil || string(got) != original {
+				t.Errorf("existing track changed: %d bytes, %v", len(got), err)
+			}
+			if got := tree(t, dir); !slices.Equal(got, []string{"song.mp3", "~tmp_01.tmp"}) {
+				t.Errorf("files after download: %v", got)
+			}
+		})
+	}
+}
+
+func TestPreserveFileCreatedDuringTransfer(t *testing.T) {
+	e := newEnv(t)
+	e.opts.PreserveExistingFiles = true
+	e.opts.FolderFormat, e.opts.TrackFormat = "album", "song"
+	path := filepath.Join(e.opts.Directory, "album", "song.flac")
+	const original = "another writer's file"
+	ev := &events{onBytes: func(int) {
+		if err := os.WriteFile(path, []byte(original), 0o644); err != nil {
+			t.Error(err)
+		}
+	}}
+	rel := e.mustDownload(t, qobuzdltest.TrackSingle, true, ev)
+	if tr := rel.Tracks[0]; tr.Outcome != qobuzdl.OutcomeSkipped || tr.Path != path {
+		t.Errorf("expected skip, got %+v", tr)
+	}
+	if got, err := os.ReadFile(path); err != nil || string(got) != original {
+		t.Errorf("existing track changed: %d bytes, %v", len(got), err)
+	}
+	noTempFiles(t, e.opts.Directory)
+}
+
 func TestTempFileRemoved(t *testing.T) {
 	e := newEnv(t)
 	ids := e.trackIDs(t, qobuzdltest.AlbumHiRes96)
@@ -982,7 +1068,16 @@ func TestResumeRepairsInvalidTracks(t *testing.T) {
 }
 
 func TestInvalidTransferFailsBeforeTagging(t *testing.T) {
+	for _, preserve := range []bool{false, true} {
+		t.Run("preserve="+strconv.FormatBool(preserve), func(t *testing.T) {
+			checkInvalidTransfer(t, preserve)
+		})
+	}
+}
+
+func checkInvalidTransfer(t *testing.T, preserve bool) {
 	e := newEnv(t)
+	e.opts.PreserveExistingFiles = preserve
 	e.opts.Quality = 5
 	e.opts.QualityFallback = false
 	base := e.opts.HTTPClient.Transport

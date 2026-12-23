@@ -6,6 +6,10 @@ qobuz-dl-go `v0.1.5` ports qobuz-dl `v2.7.4` at `6045ee2`. The downloader checks
 
 The next upstream sync starts with the first tag after `v2.7.4`. Follow [the sync procedure](prompts/upstream-sync.md).
 
+### Unreleased
+
+Music Shelf can set `Options.PreserveExistingFiles` before calling `New` to keep existing track files when it uses `DownloadRequest.IgnoreDB`. Offline tests cover unrecognized headers, MP3 fallback, failed and canceled transfers, and files created during a download. The CLI still repairs invalid files.
+
 ## Earlier releases
 
 `v0.1.2` preserves the causes of format fallback failures in `TrackResult.Err`. Music Shelf can check `ErrUserUncredentialed` when Qobuz reports that the account lacks streaming access.
