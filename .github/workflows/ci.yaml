@@ -23,15 +23,15 @@ jobs:
 
       # The remux test skips without ffmpeg; CI should run it.
       # apt-get hung past the step timeout on the runner, even with short network
-      # timeouts, so a static build comes from GitHub instead. Dated BtbN builds
-      # are pruned; the release-branch file in "latest" stays put.
+      # timeouts, so a static build comes from GitHub instead. Update the
+      # version when BtbN drops a release branch from "latest".
       - name: Install ffmpeg
         timeout-minutes: 10
         run: |
-          name=ffmpeg-n9.0-latest-linux64-gpl-9.0
+          name=ffmpeg-n9.1-latest-linux64-gpl-9.1
           base=https://github.com/BtbN/FFmpeg-Builds/releases/download/latest
           cd "$RUNNER_TEMP"
-          curl -fsSL --retry 5 -O "$base/$name.tar.xz" -O "$base/checksums.sha256"
+          curl --fail-early -fsSL --retry 5 -O "$base/$name.tar.xz" -O "$base/checksums.sha256"
           grep " $name.tar.xz\$" checksums.sha256 | sha256sum -c -
           tar -xJf "$name.tar.xz"
           echo "$RUNNER_TEMP/$name/bin" >> "$GITHUB_PATH"
