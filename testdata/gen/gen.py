@@ -1,4 +1,4 @@
-"""Writes testdata/golden/*.json from qobuz-dl 2.5.9 and its pinned dependencies.
+"""Writes testdata/golden/*.json from qobuz-dl 2.7.4 and its pinned dependencies.
 
     testdata/gen/.venv/bin/python -I testdata/gen/gen.py
 
@@ -56,7 +56,7 @@ from qobuz_dl.settings import QobuzDLSettings
 from qobuz_dl.downloader import Download
 from qobuz_dl.qopy import Client
 
-GENERATOR = "qobuz-dl 2.5.9"
+GENERATOR = "qobuz-dl 2.7.4"
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = ROOT / "testdata" / "fixtures"
 GOLDEN = ROOT / "testdata" / "golden"
@@ -1829,7 +1829,9 @@ def place_cover(root, cover):
         (root / metadata.EMB_COVER_NAME).write_bytes(data)
     if cover in ("parent", "both"):
         (root.parent / metadata.EMB_COVER_NAME).write_bytes(data[::-1] if cover == "both" else data)
-    # Not zeros: mutagen reads a v2.3 APIC whose data is all zeros as empty.
+    if cover == "empty":
+        (root / metadata.EMB_COVER_NAME).write_bytes(b"")
+    # Mutagen treats an all-zero v2.3 APIC as empty.
     if cover == "large":
         (root / metadata.EMB_COVER_NAME).write_bytes(b"\xff" * (FLAC_LIMIT + 1))
     if cover == "limit":
@@ -1918,7 +1920,7 @@ def tagger_inputs(index, raw, mp3):
         yield f"playlist/{t['id']}", inp(files[1], t, t, istrack=True)
 
     d, a = album_track("classical")
-    for cover in ("folder", "parent", "both", "none", "large") + (() if mp3 else ("limit",)):
+    for cover in ("folder", "parent", "both", "none", "empty", "large") + (() if mp3 else ("limit",)):
         yield f"cover/{cover}", inp(files[1], d, a, em_image=True, cover=cover)
     yield "cover/em_image off", inp(files[1], d, a, cover="folder")
     for key in ("no_track_number_tag", "no_track_total_tag", "no_disc_number_tag", "no_disc_total_tag"):
@@ -2124,6 +2126,11 @@ def naming_inputs(index, raw):
                     continue
                 yield f"album/{kind} {gname} {cname}", inp("album", album_id, q, (fmt, True, bd, sr), **c)
 
+    yield "disc counts", inp("album", items["albums"]["multi_disc"], 27, ("FLAC", True, 24, 192),
+                             tf="{disc_number} of {disc_count} - {track_number} of {track_count} {primary_genre}",
+                             album_patch={"genre": {"name": " Rock ; Pop/Jazz"}})
+    yield "single disc counts", inp("track", items["track"], 27, ("FLAC", True, 24, 192),
+                                    ff="{disc_number} of {disc_count} - {track_count}", track_patch={"media_number": "bad"})
     long_title = "A Very Long Album Title " * 8
     long_track = "An Extraordinarily Long Track Title, " * 6
     for cname, c in [("bot", {}), ("no truncation", {"settings": {"disable_smart_truncation": True}}),
@@ -2415,8 +2422,8 @@ def run_layout(client, inp):
     s = dl_settings(o["settings"])
     with tempfile.TemporaryDirectory() as tmp, open(os.devnull, "w") as null, contextlib.redirect_stderr(null):
         dl = Download(client, inp["id"], tmp, o["quality"], o["embed_art"], o["albums_only"], o["fallback"],
-                      False, False, o["folder_format"], o["track_format"], False, False, None,
-                      o["no_credits"], s, None)
+                      folder_format=o["folder_format"], track_format=o["track_format"],
+                      no_credits=o["no_credits"], settings=s, **o.get("tag_formats", {}))
         downloader.abort_event.clear()
         dl.download_id_by_type(track=inp["kind"] == "track")
         return layout_tree(tmp)
@@ -2444,6 +2451,14 @@ def layout_inputs(index, kind):
     for name, id in albums.items():
         yield f"{name} bot", inp(id)
     m = albums["multi_disc"]
+    for q in (27, 5):
+        custom = inp(albums["with_version"], quality=q)
+        custom["options"]["tag_formats"] = {
+            "album_tag_format": " {album_title_base}{version_tag} [{disc_number}/{disc_count}] {missing} ",
+            "date_tag_format": "{year}",
+            "genre_tag_format": "{primary_genre} / {track_count}",
+        }
+        yield f"custom tags q{q}", custom
     yield "multi_disc q5", inp(m, quality=5)
     yield "multi_disc q6", inp(m, quality=6)
     yield "multi_disc defaults", inp(m, ff=None, tf=None)
@@ -2757,6 +2772,40 @@ def m3u_inputs():
     yield "folder name with spaces and accents", inp(["alpha.flac"], dir="Café del Mar: Vol. 1")
 
 
+def gen_audio_checks():
+    g = Golden("audio_checks")
+    for name in ("audio/16-44.1.flac", "audio/id3-prefixed.flac", "audio/320.mp3", "audio/320-bare.mp3",
+                 "m3u/bad.flac", "m3u/empty.mp3", "m3u/garbage.mp3", "m3u/junk.mp3", "audio/missing"):
+        for mp3 in (False, True):
+            g.case(f"{name} as {'MP3' if mp3 else 'FLAC'}", {"path": name, "mp3": mp3},
+                   lambda: utils.is_valid_audio_file(str(FIXTURES / name), mp3))
+    g.write()
+
+
+def gen_probe():
+    g = Golden("probe")
+
+    def probe(items):
+        calls = []
+        client = SimpleNamespace(get_track_url=lambda id, fmt_id: calls.append(id))
+        Download._get_format(SimpleNamespace(client=client, quality=27), {"tracks": {"items": items}})
+        return calls[0]
+
+    cd = {"id": 1, "maximum_bit_depth": 16, "maximum_sampling_rate": 44.1}
+    high = {"id": 2, "maximum_bit_depth": 24, "maximum_sampling_rate": 96}
+    top = {"id": 3, "maximum_bit_depth": 24, "maximum_sampling_rate": 192}
+    for name, items in [
+        ("best last", [cd, high, top]),
+        ("unavailable", [cd, {**top, "streamable": False}, high]),
+        ("depth before rate", [{**cd, "maximum_sampling_rate": 192}, high]),
+        ("first tied track", [high, {**high, "id": 4}]),
+        ("missing values", [{"id": 5}, cd]),
+        ("none streamable", [{**t, "streamable": False} for t in (cd, high)]),
+    ]:
+        g.case(name, items, lambda: probe(items))
+    g.write()
+
+
 def gen_m3u():
     g = Golden("m3u")
     for name, inp in m3u_inputs():
@@ -2790,7 +2839,7 @@ class SearchClient:
 
 
 def run_search(inp):
-    me = SimpleNamespace(client=SearchClient(inp["items"]))
+    me = SimpleNamespace(client=SearchClient(inp["items"]), downloads_db=None)
     return QobuzDL.search_by_type(me, "query", inp["type"], 10)
 
 
@@ -2809,6 +2858,7 @@ def search_inputs(raw):
                 out[k] = v
         return out
 
+    yield "wide columns", {"type": "album", "items": [album(artist={"name": "日本語" * 4}, title="ＡＢＣ" * 6)]}
     guesses = [
         ("no type, long", dict(release_type=MISSING, duration=1740, tracks_count=2)),
         ("no type, 1739 seconds", dict(release_type=MISSING, duration=1739, tracks_count=2)),
@@ -3295,6 +3345,8 @@ def main():
     gen_core_layout(index, raw)
     write_m3u_fixtures()
     gen_m3u()
+    gen_audio_checks()
+    gen_probe()
     gen_search_text(raw)
     write_db_fixtures()
     gen_db()

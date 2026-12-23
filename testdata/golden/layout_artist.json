@@ -1,5 +1,5 @@
 {
- "generator": "qobuz-dl 2.5.9",
+ "generator": "qobuz-dl 2.7.4",
  "cases": [
   {
    "name": "bot",
@@ -1032,7 +1032,7 @@
          },
          {
           "py": "int",
-          "v": 651
+          "v": 672
          }
         ],
         [
@@ -1121,6 +1121,10 @@
          "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
         ],
         [
+         "ALBUMVERSION",
+         "Live"
+        ],
+        [
          "TRACKNUMBER",
          "1"
         ],
@@ -1139,7 +1143,7 @@
        ],
        "pictures": [],
        "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-       "sha256": "bb7c91e0b94b54bd008447f2324d7442de6014ded07ccbe3286da8f9bd466062"
+       "sha256": "87cb8a3e8d48216ae7fe49245a787703bd1d5cdf2fa7e415d9edca9b7bd908e1"
       }
      },
      {
@@ -1165,7 +1169,7 @@
          },
          {
           "py": "int",
-          "v": 643
+          "v": 664
          }
         ],
         [
@@ -1254,6 +1258,10 @@
          "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
         ],
         [
+         "ALBUMVERSION",
+         "Live"
+        ],
+        [
          "TRACKNUMBER",
          "2"
         ],
@@ -1272,7 +1280,7 @@
        ],
        "pictures": [],
        "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-       "sha256": "14592066eda2e7ae85cb2a8a39a9c79f3258e4b10b64ca4bb5916d96b80324d4"
+       "sha256": "9a2c0127f5f2ebcf95cde078026d0aea4c3759292067bfab9e4c806063669b61"
       }
      },
      {
@@ -1298,7 +1306,7 @@
          },
          {
           "py": "int",
-          "v": 669
+          "v": 690
          }
         ],
         [
@@ -1391,6 +1399,10 @@
          "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
         ],
         [
+         "ALBUMVERSION",
+         "Live"
+        ],
+        [
          "TRACKNUMBER",
          "3"
         ],
@@ -1409,7 +1421,7 @@
        ],
        "pictures": [],
        "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-       "sha256": "103997eaeafc65b9af88ed8c35ad54ffe4481b8f8c2ca95cae5dd6226d9a7caf"
+       "sha256": "268ca406c7a9186eca552931d9ce4047aaa33e1cd0889b0899713a623a80f3ac"
       }
      },
      {
@@ -1435,7 +1447,7 @@
          },
          {
           "py": "int",
-          "v": 679
+          "v": 700
          }
         ],
         [
@@ -1528,6 +1540,10 @@
          "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
         ],
         [
+         "ALBUMVERSION",
+         "Live"
+        ],
+        [
          "TRACKNUMBER",
          "4"
         ],
@@ -1546,7 +1562,7 @@
        ],
        "pictures": [],
        "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-       "sha256": "d4d48f5b835d044201eba34aca5b6de471e17d1991f8732de841556213c89998"
+       "sha256": "f6088ea93dcd4ac6aed11189870ff0452286e4ebe640003cc0fc83c5c1b13919"
       }
      },
      {
@@ -1572,7 +1588,7 @@
          },
          {
           "py": "int",
-          "v": 659
+          "v": 680
          }
         ],
         [
@@ -1661,6 +1677,10 @@
          "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
         ],
         [
+         "ALBUMVERSION",
+         "Live"
+        ],
+        [
          "TRACKNUMBER",
          "5"
         ],
@@ -1679,7 +1699,7 @@
        ],
        "pictures": [],
        "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-       "sha256": "35268c042a0f83459b52ea50ed7c0ed4b2a064bd3e16d098781c19fc688ef6db"
+       "sha256": "addde1497776aa6bb2accff1d72064e2d1593d77797f5ac70bf564463ccc43a0"
       }
      },
      {
@@ -1705,7 +1725,7 @@
          },
          {
           "py": "int",
-          "v": 672
+          "v": 693
          }
         ],
         [
@@ -1798,6 +1818,10 @@
          "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
         ],
         [
+         "ALBUMVERSION",
+         "Live"
+        ],
+        [
          "TRACKNUMBER",
          "6"
         ],
@@ -1816,7 +1840,7 @@
        ],
        "pictures": [],
        "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-       "sha256": "4056ef119e48ef150e2ed38e2e35ab59c2688488c7e453c2da9fe3a1a1377c49"
+       "sha256": "99c9d7f4e5e88ab2ebe70c248a84693d0e175343315fae6c708839d8a6cb2b17"
       }
      },
      {
@@ -1842,7 +1866,7 @@
          },
          {
           "py": "int",
-          "v": 643
+          "v": 664
          }
         ],
         [
@@ -1931,6 +1955,10 @@
          "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
         ],
         [
+         "ALBUMVERSION",
+         "Live"
+        ],
+        [
          "TRACKNUMBER",
          "7"
         ],
@@ -1949,7 +1977,7 @@
        ],
        "pictures": [],
        "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-       "sha256": "86d7848cd439a56c8143015f7eb21fb91b735344a70ba04935573c61962eed23"
+       "sha256": "547300c4857c1c0934912e5e84288543f1da4f6b4025291d8a47926a98525358"
       }
      },
      {
@@ -1975,7 +2003,7 @@
          },
          {
           "py": "int",
-          "v": 727
+          "v": 748
          }
         ],
         [
@@ -2076,6 +2104,10 @@
          "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
         ],
         [
+         "ALBUMVERSION",
+         "Live"
+        ],
+        [
          "TRACKNUMBER",
          "8"
         ],
@@ -2094,7 +2126,7 @@
        ],
        "pictures": [],
        "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-       "sha256": "0bfafd5871cd261d4320bcaae22441c5665eb9fddbf6dc46713fb4d50dba5803"
+       "sha256": "426c1d9992b75e62197b3886de5cee43a8dcf436a63258d3bb9c49897eabff6c"
       }
      },
      {
@@ -2120,7 +2152,7 @@
          },
          {
           "py": "int",
-          "v": 662
+          "v": 683
          }
         ],
         [
@@ -2213,6 +2245,10 @@
          "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
         ],
         [
+         "ALBUMVERSION",
+         "Live"
+        ],
+        [
          "TRACKNUMBER",
          "9"
         ],
@@ -2231,7 +2267,7 @@
        ],
        "pictures": [],
        "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-       "sha256": "dff881ae543feb77b8bf8f9ce8bef74f557e17b661316aa9db14b24e155c328f"
+       "sha256": "f5345d5877fd9beaa0c2eb99ee8298793826a703bb8a9ecf42ffd44039a035d8"
       }
      },
      {
@@ -2257,7 +2293,7 @@
          },
          {
           "py": "int",
-          "v": 661
+          "v": 682
          }
         ],
         [
@@ -2350,6 +2386,10 @@
          "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
         ],
         [
+         "ALBUMVERSION",
+         "Live"
+        ],
+        [
          "TRACKNUMBER",
          "10"
         ],
@@ -2368,7 +2408,7 @@
        ],
        "pictures": [],
        "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-       "sha256": "98f4c26d0181f66a5c0788bad684ebe14716a9eac676575a8f3e37085a790d92"
+       "sha256": "b074a3ab616578fc2610df452e8a516b07022f4379533c95e24c71dc99cc342f"
       }
      },
      {
@@ -2394,7 +2434,7 @@
          },
          {
           "py": "int",
-          "v": 667
+          "v": 688
          }
         ],
         [
@@ -2487,6 +2527,10 @@
          "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
         ],
         [
+         "ALBUMVERSION",
+         "Live"
+        ],
+        [
          "TRACKNUMBER",
          "11"
         ],
@@ -2505,7 +2549,7 @@
        ],
        "pictures": [],
        "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-       "sha256": "4a0f08647e3db14661c1ee092e5c9c6c06aad9d8fe59cf066d5efbdd6b637769"
+       "sha256": "3251994ccad4ee2cd313152b1091d4d3875bc0f8aaab60826f04aa4a3554bca5"
       }
      },
      {
@@ -2531,7 +2575,7 @@
          },
          {
           "py": "int",
-          "v": 664
+          "v": 685
          }
         ],
         [
@@ -2624,6 +2668,10 @@
          "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
         ],
         [
+         "ALBUMVERSION",
+         "Live"
+        ],
+        [
          "TRACKNUMBER",
          "12"
         ],
@@ -2642,7 +2690,7 @@
        ],
        "pictures": [],
        "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-       "sha256": "d1bd213788cf90c4884e4cb1a7fa67859e5a2db76302de0227f440486a6fbf1c"
+       "sha256": "71a2db3c9a084f8461025ce76bd77c46b428ca89d81ba368245224b92a88362f"
       }
      },
      {
@@ -2668,7 +2716,7 @@
          },
          {
           "py": "int",
-          "v": 649
+          "v": 670
          }
         ],
         [
@@ -2757,6 +2805,10 @@
          "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
         ],
         [
+         "ALBUMVERSION",
+         "Live"
+        ],
+        [
          "TRACKNUMBER",
          "13"
         ],
@@ -2775,7 +2827,7 @@
        ],
        "pictures": [],
        "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-       "sha256": "5707056500005efa9d383ab90e5d62176066bd01450d39173a72bf569a44a5fd"
+       "sha256": "feb4d4aa926565967a8ab3549dc5eac1293c90844c7f1705e4c5338bb9cde83e"
       }
      },
      {
@@ -2801,7 +2853,7 @@
          },
          {
           "py": "int",
-          "v": 643
+          "v": 664
          }
         ],
         [
@@ -2890,6 +2942,10 @@
          "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
         ],
         [
+         "ALBUMVERSION",
+         "Live"
+        ],
+        [
          "TRACKNUMBER",
          "14"
         ],
@@ -2908,7 +2964,7 @@
        ],
        "pictures": [],
        "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-       "sha256": "43b4bb1c1977e73f80599bd8494f002b245bfc3eef818b776e6e6ff3989c79d5"
+       "sha256": "8c189cc6d21a4f5a863ca46fc3547ddef7f27566f94d2fa18dfec8b8935a1b0d"
       }
      },
      {

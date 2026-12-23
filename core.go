@@ -1,4 +1,4 @@
-// Ports qobuz_dl/core.py from qobuz-dl 2.5.9: QobuzDL's __init__,
+// Ports qobuz_dl/core.py from qobuz-dl 2.7.4: QobuzDL's __init__,
 // initialize_client, get_tokens, download_from_id, handle_url and
 // search_by_type. Lucky mode, the interactive menu, text files of URLs,
 // Last.fm playlists, the blacklist and the label filter are not ported.
@@ -12,8 +12,11 @@ import (
 	"log/slog"
 	"net/http"
 	"slices"
+	"strings"
 	"sync"
 	"time"
+
+	"golang.org/x/text/width"
 )
 
 // Options holds QobuzDL's arguments and the Go-only knobs. Its zero value is
@@ -28,6 +31,9 @@ type Options struct {
 	DownloadsDB       DownloadsDB // nil: no database
 	FolderFormat      string      // "{artist} - {album} ({year}) [{bit_depth}B-{sampling_rate}kHz]"
 	TrackFormat       string      // "{track_number} - {track_title}"
+	AlbumTagFormat    string      // Optional templates use the track filename fields.
+	DateTagFormat     string
+	GenreTagFormat    string
 	SmartDiscography  bool
 	ForceEnglish      bool // true
 	NoCredits         bool
@@ -502,8 +508,8 @@ func endUnstartedTrack(p Progress, r *Result, item *pyDict, pos int) {
 
 // SearchByType ports search_by_type without lucky mode. itemType is album,
 // track, artist or playlist. A query under 3 characters is
-// ErrQueryTooShort; where Python answers {} on a failed search, this
-// returns the error.
+// ErrQueryTooShort. Album and track results include [DOWNLOADED] when
+// the database implements GetDownloadedIDs and contains the item ID.
 func (d *DL) SearchByType(ctx context.Context, query, itemType string, limit int) ([]SearchResult, error) {
 	if pyLen(query) < 3 {
 		d.logger(nil).Info("Your search query is too short or invalid")
@@ -536,13 +542,26 @@ func (d *DL) SearchByType(ctx context.Context, query, itemType string, limit int
 	if err != nil {
 		return nil, unhandled(ctx, err)
 	}
-	out, err := searchResults(itemType, list)
+	var downloaded map[string]bool
+	// Custom databases can opt into search badges without changing DownloadsDB.
+	if db, ok := d.opts.DownloadsDB.(interface {
+		GetDownloadedIDs(context.Context) (map[string]bool, error)
+	}); ok && (itemType == "album" || itemType == "track") {
+		ids, err := db.GetDownloadedIDs(ctx)
+		if ctx.Err() != nil {
+			return nil, stopped(ctx)
+		}
+		if err == nil {
+			downloaded = ids
+		}
+	}
+	out, err := searchResults(itemType, list, downloaded)
 	return out, unhandled(ctx, err)
 }
 
 // searchResults is search_by_type's loop over the items: one line per
 // item, in columns for albums and tracks, and the web player's URL.
-func searchResults(itemType string, items []any) ([]SearchResult, error) {
+func searchResults(itemType string, items []any, downloaded map[string]bool) ([]SearchResult, error) {
 	out := []SearchResult{}
 	for _, it := range items {
 		i, ok := it.(*pyDict)
@@ -553,6 +572,9 @@ func searchResults(itemType string, items []any) ([]SearchResult, error) {
 		var err error
 		if itemType == "album" || itemType == "track" {
 			text, err = searchLine(itemType, i)
+			if downloaded[pyStr(i.get("id", ""))] {
+				text += "  [DOWNLOADED]"
+			}
 		} else {
 			text = searchNameLine(i)
 		}
@@ -669,9 +691,21 @@ func pyGreaterEqual(a, b any) (bool, error) {
 
 // alignText is _align_text: cut to width with "..." at the end, or padded
 // with spaces to width.
-func alignText(text string, width int) string {
-	if pyLen(text) > width {
-		return pySlice(text, 0, width-3) + "..."
+func alignText(text string, columns int) string {
+	used, cut, prefix := 0, 0, 0
+	for i, r := range text {
+		if used <= columns-3 {
+			cut, prefix = i, used
+		}
+		switch width.LookupRune(r).Kind() {
+		case width.EastAsianWide, width.EastAsianFullwidth:
+			used += 2
+		default:
+			used++
+		}
+		if used > columns {
+			return text[:cut] + "..." + strings.Repeat(" ", max(0, columns-prefix-3))
+		}
 	}
-	return pyLjust(text, width)
+	return text + strings.Repeat(" ", columns-used)
 }

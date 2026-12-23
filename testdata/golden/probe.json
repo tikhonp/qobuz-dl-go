@@ -1,0 +1,250 @@
+{
+ "generator": "qobuz-dl 2.7.4",
+ "cases": [
+  {
+   "name": "best last",
+   "input": [
+    {
+     "id": {
+      "py": "int",
+      "v": 1
+     },
+     "maximum_bit_depth": {
+      "py": "int",
+      "v": 16
+     },
+     "maximum_sampling_rate": {
+      "py": "float",
+      "v": 44.1
+     }
+    },
+    {
+     "id": {
+      "py": "int",
+      "v": 2
+     },
+     "maximum_bit_depth": {
+      "py": "int",
+      "v": 24
+     },
+     "maximum_sampling_rate": {
+      "py": "int",
+      "v": 96
+     }
+    },
+    {
+     "id": {
+      "py": "int",
+      "v": 3
+     },
+     "maximum_bit_depth": {
+      "py": "int",
+      "v": 24
+     },
+     "maximum_sampling_rate": {
+      "py": "int",
+      "v": 192
+     }
+    }
+   ],
+   "output": {
+    "py": "int",
+    "v": 3
+   }
+  },
+  {
+   "name": "unavailable",
+   "input": [
+    {
+     "id": {
+      "py": "int",
+      "v": 1
+     },
+     "maximum_bit_depth": {
+      "py": "int",
+      "v": 16
+     },
+     "maximum_sampling_rate": {
+      "py": "float",
+      "v": 44.1
+     }
+    },
+    {
+     "id": {
+      "py": "int",
+      "v": 3
+     },
+     "maximum_bit_depth": {
+      "py": "int",
+      "v": 24
+     },
+     "maximum_sampling_rate": {
+      "py": "int",
+      "v": 192
+     },
+     "streamable": false
+    },
+    {
+     "id": {
+      "py": "int",
+      "v": 2
+     },
+     "maximum_bit_depth": {
+      "py": "int",
+      "v": 24
+     },
+     "maximum_sampling_rate": {
+      "py": "int",
+      "v": 96
+     }
+    }
+   ],
+   "output": {
+    "py": "int",
+    "v": 2
+   }
+  },
+  {
+   "name": "depth before rate",
+   "input": [
+    {
+     "id": {
+      "py": "int",
+      "v": 1
+     },
+     "maximum_bit_depth": {
+      "py": "int",
+      "v": 16
+     },
+     "maximum_sampling_rate": {
+      "py": "int",
+      "v": 192
+     }
+    },
+    {
+     "id": {
+      "py": "int",
+      "v": 2
+     },
+     "maximum_bit_depth": {
+      "py": "int",
+      "v": 24
+     },
+     "maximum_sampling_rate": {
+      "py": "int",
+      "v": 96
+     }
+    }
+   ],
+   "output": {
+    "py": "int",
+    "v": 2
+   }
+  },
+  {
+   "name": "first tied track",
+   "input": [
+    {
+     "id": {
+      "py": "int",
+      "v": 2
+     },
+     "maximum_bit_depth": {
+      "py": "int",
+      "v": 24
+     },
+     "maximum_sampling_rate": {
+      "py": "int",
+      "v": 96
+     }
+    },
+    {
+     "id": {
+      "py": "int",
+      "v": 4
+     },
+     "maximum_bit_depth": {
+      "py": "int",
+      "v": 24
+     },
+     "maximum_sampling_rate": {
+      "py": "int",
+      "v": 96
+     }
+    }
+   ],
+   "output": {
+    "py": "int",
+    "v": 2
+   }
+  },
+  {
+   "name": "missing values",
+   "input": [
+    {
+     "id": {
+      "py": "int",
+      "v": 5
+     }
+    },
+    {
+     "id": {
+      "py": "int",
+      "v": 1
+     },
+     "maximum_bit_depth": {
+      "py": "int",
+      "v": 16
+     },
+     "maximum_sampling_rate": {
+      "py": "float",
+      "v": 44.1
+     }
+    }
+   ],
+   "output": {
+    "py": "int",
+    "v": 1
+   }
+  },
+  {
+   "name": "none streamable",
+   "input": [
+    {
+     "id": {
+      "py": "int",
+      "v": 1
+     },
+     "maximum_bit_depth": {
+      "py": "int",
+      "v": 16
+     },
+     "maximum_sampling_rate": {
+      "py": "float",
+      "v": 44.1
+     },
+     "streamable": false
+    },
+    {
+     "id": {
+      "py": "int",
+      "v": 2
+     },
+     "maximum_bit_depth": {
+      "py": "int",
+      "v": 24
+     },
+     "maximum_sampling_rate": {
+      "py": "int",
+      "v": 96
+     },
+     "streamable": false
+    }
+   ],
+   "output": {
+    "py": "int",
+    "v": 2
+   }
+  }
+ ]
+}

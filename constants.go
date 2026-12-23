@@ -1,4 +1,4 @@
-// Ports qobuz_dl/constants.py from qobuz-dl 2.5.9.
+// Ports qobuz_dl/constants.py from qobuz-dl 2.7.4.
 
 package qobuzdl
 

@@ -11,7 +11,7 @@ import (
 var settingsNotPorted = []string{
 	"email", "password", "default_folder", "default_quality", "default_limit", "no_m3u",
 	"albums_only", "no_fallback", "no_database", "app_id", "secrets", "folder_format",
-	"track_format", "smart_discography", "lrc_files", "embed_lyrics", "cover_og_quality",
+	"track_format", "smart_discography", "lrc_files", "embed_lyrics", "synced_lyrics_only", "overwrite_lyrics", "lyrics_sources", "cover_og_quality",
 }
 
 func TestDefaultSettingsMatchPython(t *testing.T) {

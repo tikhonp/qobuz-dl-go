@@ -1,5 +1,5 @@
 // Test helpers for the golden files testdata/gen/gen.py writes from qobuz-dl
-// 2.5.9. They port no Python file.
+// 2.7.4. They port no Python file.
 
 package qobuzdl
 
@@ -16,7 +16,7 @@ import (
 	"unicode"
 )
 
-const goldenGenerator = "qobuz-dl 2.5.9"
+const goldenGenerator = "qobuz-dl 2.7.4"
 
 // goldenCase is one case of a golden file. Exactly one of Output and Error is
 // set; Error is the Python exception class name, such as "KeyError".
@@ -229,7 +229,7 @@ func TestLoadGoldenKeepsPythonTypes(t *testing.T) {
 }
 
 func TestGoldenObjectsKeepKeyOrder(t *testing.T) {
-	cases, err := parseGolden([]byte(`{"generator": "qobuz-dl 2.5.9", "cases": [
+	cases, err := parseGolden([]byte(`{"generator": "qobuz-dl 2.7.4", "cases": [
 		{"name": "x", "input": {"z": "1", "a": {"py": "int", "v": 2}, "m": [{"py": "none"}]}, "output": "ok"}]}`))
 	if err != nil {
 		t.Fatal(err)
@@ -248,10 +248,10 @@ func TestGoldenObjectsKeepKeyOrder(t *testing.T) {
 
 func TestGoldenRefusesUntaggedValues(t *testing.T) {
 	for _, in := range []string{
-		`{"generator": "qobuz-dl 2.5.9", "cases": [{"name": "x", "input": 96, "output": "96"}]}`,
-		`{"generator": "qobuz-dl 2.5.9", "cases": [{"name": "x", "input": null, "output": "None"}]}`,
-		`{"generator": "qobuz-dl 2.5.9", "cases": [{"name": "x", "input": "a", "output": "b", "error": "KeyError"}]}`,
-		`{"generator": "qobuz-dl 2.5.9", "cases": [{"name": "x", "input": {"py": "int", "v": 1.5}, "output": "b"}]}`,
+		`{"generator": "qobuz-dl 2.7.4", "cases": [{"name": "x", "input": 96, "output": "96"}]}`,
+		`{"generator": "qobuz-dl 2.7.4", "cases": [{"name": "x", "input": null, "output": "None"}]}`,
+		`{"generator": "qobuz-dl 2.7.4", "cases": [{"name": "x", "input": "a", "output": "b", "error": "KeyError"}]}`,
+		`{"generator": "qobuz-dl 2.7.4", "cases": [{"name": "x", "input": {"py": "int", "v": 1.5}, "output": "b"}]}`,
 		`{"generator": "qobuz-dl 2.5.0", "cases": []}`,
 	} {
 		if _, err := parseGolden([]byte(in)); err == nil {

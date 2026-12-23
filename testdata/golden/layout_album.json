@@ -1,5 +1,5 @@
 {
- "generator": "qobuz-dl 2.5.9",
+ "generator": "qobuz-dl 2.7.4",
  "cases": [
   {
    "name": "multi_disc bot",
@@ -7581,7 +7581,7 @@
         },
         {
          "py": "int",
-         "v": 651
+         "v": 672
         }
        ],
        [
@@ -7670,6 +7670,10 @@
         "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
        ],
        [
+        "ALBUMVERSION",
+        "Live"
+       ],
+       [
         "TRACKNUMBER",
         "1"
        ],
@@ -7688,7 +7692,7 @@
       ],
       "pictures": [],
       "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-      "sha256": "bb7c91e0b94b54bd008447f2324d7442de6014ded07ccbe3286da8f9bd466062"
+      "sha256": "87cb8a3e8d48216ae7fe49245a787703bd1d5cdf2fa7e415d9edca9b7bd908e1"
      }
     },
     {
@@ -7714,7 +7718,7 @@
         },
         {
          "py": "int",
-         "v": 643
+         "v": 664
         }
        ],
        [
@@ -7803,6 +7807,10 @@
         "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
        ],
        [
+        "ALBUMVERSION",
+        "Live"
+       ],
+       [
         "TRACKNUMBER",
         "2"
        ],
@@ -7821,7 +7829,7 @@
       ],
       "pictures": [],
       "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-      "sha256": "14592066eda2e7ae85cb2a8a39a9c79f3258e4b10b64ca4bb5916d96b80324d4"
+      "sha256": "9a2c0127f5f2ebcf95cde078026d0aea4c3759292067bfab9e4c806063669b61"
      }
     },
     {
@@ -7847,7 +7855,7 @@
         },
         {
          "py": "int",
-         "v": 669
+         "v": 690
         }
        ],
        [
@@ -7940,6 +7948,10 @@
         "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
        ],
        [
+        "ALBUMVERSION",
+        "Live"
+       ],
+       [
         "TRACKNUMBER",
         "3"
        ],
@@ -7958,7 +7970,7 @@
       ],
       "pictures": [],
       "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-      "sha256": "103997eaeafc65b9af88ed8c35ad54ffe4481b8f8c2ca95cae5dd6226d9a7caf"
+      "sha256": "268ca406c7a9186eca552931d9ce4047aaa33e1cd0889b0899713a623a80f3ac"
      }
     },
     {
@@ -7984,7 +7996,7 @@
         },
         {
          "py": "int",
-         "v": 679
+         "v": 700
         }
        ],
        [
@@ -8077,6 +8089,10 @@
         "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
        ],
        [
+        "ALBUMVERSION",
+        "Live"
+       ],
+       [
         "TRACKNUMBER",
         "4"
        ],
@@ -8095,7 +8111,7 @@
       ],
       "pictures": [],
       "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-      "sha256": "d4d48f5b835d044201eba34aca5b6de471e17d1991f8732de841556213c89998"
+      "sha256": "f6088ea93dcd4ac6aed11189870ff0452286e4ebe640003cc0fc83c5c1b13919"
      }
     },
     {
@@ -8121,7 +8137,7 @@
         },
         {
          "py": "int",
-         "v": 659
+         "v": 680
         }
        ],
        [
@@ -8210,6 +8226,10 @@
         "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
        ],
        [
+        "ALBUMVERSION",
+        "Live"
+       ],
+       [
         "TRACKNUMBER",
         "5"
        ],
@@ -8228,7 +8248,7 @@
       ],
       "pictures": [],
       "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-      "sha256": "35268c042a0f83459b52ea50ed7c0ed4b2a064bd3e16d098781c19fc688ef6db"
+      "sha256": "addde1497776aa6bb2accff1d72064e2d1593d77797f5ac70bf564463ccc43a0"
      }
     },
     {
@@ -8254,7 +8274,7 @@
         },
         {
          "py": "int",
-         "v": 672
+         "v": 693
         }
        ],
        [
@@ -8347,6 +8367,10 @@
         "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
        ],
        [
+        "ALBUMVERSION",
+        "Live"
+       ],
+       [
         "TRACKNUMBER",
         "6"
        ],
@@ -8365,7 +8389,7 @@
       ],
       "pictures": [],
       "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-      "sha256": "4056ef119e48ef150e2ed38e2e35ab59c2688488c7e453c2da9fe3a1a1377c49"
+      "sha256": "99c9d7f4e5e88ab2ebe70c248a84693d0e175343315fae6c708839d8a6cb2b17"
      }
     },
     {
@@ -8391,7 +8415,7 @@
         },
         {
          "py": "int",
-         "v": 643
+         "v": 664
         }
        ],
        [
@@ -8480,6 +8504,10 @@
         "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
        ],
        [
+        "ALBUMVERSION",
+        "Live"
+       ],
+       [
         "TRACKNUMBER",
         "7"
        ],
@@ -8498,7 +8526,7 @@
       ],
       "pictures": [],
       "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-      "sha256": "86d7848cd439a56c8143015f7eb21fb91b735344a70ba04935573c61962eed23"
+      "sha256": "547300c4857c1c0934912e5e84288543f1da4f6b4025291d8a47926a98525358"
      }
     },
     {
@@ -8524,7 +8552,7 @@
         },
         {
          "py": "int",
-         "v": 727
+         "v": 748
         }
        ],
        [
@@ -8625,6 +8653,10 @@
         "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
        ],
        [
+        "ALBUMVERSION",
+        "Live"
+       ],
+       [
         "TRACKNUMBER",
         "8"
        ],
@@ -8643,7 +8675,7 @@
       ],
       "pictures": [],
       "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-      "sha256": "0bfafd5871cd261d4320bcaae22441c5665eb9fddbf6dc46713fb4d50dba5803"
+      "sha256": "426c1d9992b75e62197b3886de5cee43a8dcf436a63258d3bb9c49897eabff6c"
      }
     },
     {
@@ -8669,7 +8701,7 @@
         },
         {
          "py": "int",
-         "v": 662
+         "v": 683
         }
        ],
        [
@@ -8762,6 +8794,10 @@
         "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
        ],
        [
+        "ALBUMVERSION",
+        "Live"
+       ],
+       [
         "TRACKNUMBER",
         "9"
        ],
@@ -8780,7 +8816,7 @@
       ],
       "pictures": [],
       "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-      "sha256": "dff881ae543feb77b8bf8f9ce8bef74f557e17b661316aa9db14b24e155c328f"
+      "sha256": "f5345d5877fd9beaa0c2eb99ee8298793826a703bb8a9ecf42ffd44039a035d8"
      }
     },
     {
@@ -8806,7 +8842,7 @@
         },
         {
          "py": "int",
-         "v": 661
+         "v": 682
         }
        ],
        [
@@ -8899,6 +8935,10 @@
         "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
        ],
        [
+        "ALBUMVERSION",
+        "Live"
+       ],
+       [
         "TRACKNUMBER",
         "10"
        ],
@@ -8917,7 +8957,7 @@
       ],
       "pictures": [],
       "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-      "sha256": "98f4c26d0181f66a5c0788bad684ebe14716a9eac676575a8f3e37085a790d92"
+      "sha256": "b074a3ab616578fc2610df452e8a516b07022f4379533c95e24c71dc99cc342f"
      }
     },
     {
@@ -8943,7 +8983,7 @@
         },
         {
          "py": "int",
-         "v": 667
+         "v": 688
         }
        ],
        [
@@ -9036,6 +9076,10 @@
         "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
        ],
        [
+        "ALBUMVERSION",
+        "Live"
+       ],
+       [
         "TRACKNUMBER",
         "11"
        ],
@@ -9054,7 +9098,7 @@
       ],
       "pictures": [],
       "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-      "sha256": "4a0f08647e3db14661c1ee092e5c9c6c06aad9d8fe59cf066d5efbdd6b637769"
+      "sha256": "3251994ccad4ee2cd313152b1091d4d3875bc0f8aaab60826f04aa4a3554bca5"
      }
     },
     {
@@ -9080,7 +9124,7 @@
         },
         {
          "py": "int",
-         "v": 664
+         "v": 685
         }
        ],
        [
@@ -9173,6 +9217,10 @@
         "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
        ],
        [
+        "ALBUMVERSION",
+        "Live"
+       ],
+       [
         "TRACKNUMBER",
         "12"
        ],
@@ -9191,7 +9239,7 @@
       ],
       "pictures": [],
       "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-      "sha256": "d1bd213788cf90c4884e4cb1a7fa67859e5a2db76302de0227f440486a6fbf1c"
+      "sha256": "71a2db3c9a084f8461025ce76bd77c46b428ca89d81ba368245224b92a88362f"
      }
     },
     {
@@ -9217,7 +9265,7 @@
         },
         {
          "py": "int",
-         "v": 649
+         "v": 670
         }
        ],
        [
@@ -9306,6 +9354,10 @@
         "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
        ],
        [
+        "ALBUMVERSION",
+        "Live"
+       ],
+       [
         "TRACKNUMBER",
         "13"
        ],
@@ -9324,7 +9376,7 @@
       ],
       "pictures": [],
       "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-      "sha256": "5707056500005efa9d383ab90e5d62176066bd01450d39173a72bf569a44a5fd"
+      "sha256": "feb4d4aa926565967a8ab3549dc5eac1293c90844c7f1705e4c5338bb9cde83e"
      }
     },
     {
@@ -9350,7 +9402,7 @@
         },
         {
          "py": "int",
-         "v": 643
+         "v": 664
         }
        ],
        [
@@ -9439,6 +9491,10 @@
         "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
        ],
        [
+        "ALBUMVERSION",
+        "Live"
+       ],
+       [
         "TRACKNUMBER",
         "14"
        ],
@@ -9457,7 +9513,7 @@
       ],
       "pictures": [],
       "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-      "sha256": "43b4bb1c1977e73f80599bd8494f002b245bfc3eef818b776e6e6ff3989c79d5"
+      "sha256": "8c189cc6d21a4f5a863ca46fc3547ddef7f27566f94d2fa18dfec8b8935a1b0d"
      }
     },
     {
@@ -11101,6 +11157,5336 @@
      "path": "Iván Fischer - Beethoven： Symphony No. 3 ＂Eroica＂ & Coriolan Overture (2024) [24B-192kHz]/cover.jpg",
      "type": "file",
      "sha256": "4cfa0c9b0e37bb1cd67ce55227c990b9fd4ad4f09b85d65e9b1d53ca379858cb"
+    }
+   ]
+  },
+  {
+   "name": "custom tags q27",
+   "input": {
+    "kind": "album",
+    "id": "b2d4k8h8pu6zb",
+    "options": {
+     "quality": {
+      "py": "int",
+      "v": 27
+     },
+     "fallback": true,
+     "embed_art": false,
+     "albums_only": false,
+     "no_credits": false,
+     "folder_format": "{artist} - {album} ({year}) [{bit_depth}B-{sampling_rate}kHz]",
+     "track_format": "{track_number} - {track_title}",
+     "settings": {},
+     "tag_formats": {
+      "album_tag_format": " {album_title_base}{version_tag} [{disc_number}/{disc_count}] {missing} ",
+      "date_tag_format": "{year}",
+      "genre_tag_format": "{primary_genre} / {track_count}"
+     }
+    }
+   },
+   "output": [
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [24B-96kHz]",
+     "type": "dir"
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [24B-96kHz]/01 - Cold, Cold Heart (Live).flac",
+     "type": "flac",
+     "result": {
+      "prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blocks": [
+       [
+        {
+         "py": "int",
+         "v": 0
+        },
+        {
+         "py": "int",
+         "v": 34
+        }
+       ],
+       [
+        {
+         "py": "int",
+         "v": 4
+        },
+        {
+         "py": "int",
+         "v": 668
+        }
+       ],
+       [
+        {
+         "py": "int",
+         "v": 1
+        },
+        {
+         "py": "int",
+         "v": 8192
+        }
+       ]
+      ],
+      "vendor": "",
+      "comments": [
+       [
+        "ALBUM",
+        "…‘Til We Meet Again - Live [01/1]"
+       ],
+       [
+        "TITLE",
+        "Cold, Cold Heart (Live)"
+       ],
+       [
+        "ALBUMARTIST",
+        "Norah Jones"
+       ],
+       [
+        "ARTIST",
+        "Norah Jones"
+       ],
+       [
+        "COMPOSER",
+        "Hank Williams"
+       ],
+       [
+        "DATE",
+        "2021"
+       ],
+       [
+        "GENRE",
+        "Pop / 14"
+       ],
+       [
+        "COPYRIGHT",
+        "© 2021 Capitol Records, LLC ℗ 2021 Capitol Records, LLC"
+       ],
+       [
+        "LABEL",
+        "Blue Note Records"
+       ],
+       [
+        "ISRC",
+        "USUM72100326"
+       ],
+       [
+        "BARCODE",
+        "0602435689821"
+       ],
+       [
+        "MEDIATYPE",
+        "ALBUM"
+       ],
+       [
+        "RELEASETYPE",
+        "album"
+       ],
+       [
+        "REPLAYGAIN_TRACK_GAIN",
+        "-6.42 dB"
+       ],
+       [
+        "REPLAYGAIN_TRACK_PEAK",
+        "0.971405"
+       ],
+       [
+        "QOBUZTRACKID",
+        "115851707"
+       ],
+       [
+        "QOBUZALBUMID",
+        "b2d4k8h8pu6zb"
+       ],
+       [
+        "QOBUZ ALBUM URL",
+        "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
+       ],
+       [
+        "ALBUMVERSION",
+        "Live"
+       ],
+       [
+        "TRACKNUMBER",
+        "1"
+       ],
+       [
+        "TRACKTOTAL",
+        "14"
+       ],
+       [
+        "DISCNUMBER",
+        "1"
+       ],
+       [
+        "DISCTOTAL",
+        "1"
+       ]
+      ],
+      "pictures": [],
+      "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
+      "sha256": "9fc4c749278657e56e0ebdbdb5db604fb921c845142c4dde09fce778506b4b89"
+     }
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [24B-96kHz]/02 - It Was You (Live).flac",
+     "type": "flac",
+     "result": {
+      "prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blocks": [
+       [
+        {
+         "py": "int",
+         "v": 0
+        },
+        {
+         "py": "int",
+         "v": 34
+        }
+       ],
+       [
+        {
+         "py": "int",
+         "v": 4
+        },
+        {
+         "py": "int",
+         "v": 660
+        }
+       ],
+       [
+        {
+         "py": "int",
+         "v": 1
+        },
+        {
+         "py": "int",
+         "v": 8192
+        }
+       ]
+      ],
+      "vendor": "",
+      "comments": [
+       [
+        "ALBUM",
+        "…‘Til We Meet Again - Live [01/1]"
+       ],
+       [
+        "TITLE",
+        "It Was You (Live)"
+       ],
+       [
+        "ALBUMARTIST",
+        "Norah Jones"
+       ],
+       [
+        "ARTIST",
+        "Norah Jones"
+       ],
+       [
+        "COMPOSER",
+        "Norah Jones"
+       ],
+       [
+        "DATE",
+        "2021"
+       ],
+       [
+        "GENRE",
+        "Pop / 14"
+       ],
+       [
+        "COPYRIGHT",
+        "© 2021 Capitol Records, LLC ℗ 2021 Capitol Records, LLC"
+       ],
+       [
+        "LABEL",
+        "Blue Note Records"
+       ],
+       [
+        "ISRC",
+        "USUM72100328"
+       ],
+       [
+        "BARCODE",
+        "0602435689821"
+       ],
+       [
+        "MEDIATYPE",
+        "ALBUM"
+       ],
+       [
+        "RELEASETYPE",
+        "album"
+       ],
+       [
+        "REPLAYGAIN_TRACK_GAIN",
+        "-7.99 dB"
+       ],
+       [
+        "REPLAYGAIN_TRACK_PEAK",
+        "0.976868"
+       ],
+       [
+        "QOBUZTRACKID",
+        "115851708"
+       ],
+       [
+        "QOBUZALBUMID",
+        "b2d4k8h8pu6zb"
+       ],
+       [
+        "QOBUZ ALBUM URL",
+        "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
+       ],
+       [
+        "ALBUMVERSION",
+        "Live"
+       ],
+       [
+        "TRACKNUMBER",
+        "2"
+       ],
+       [
+        "TRACKTOTAL",
+        "14"
+       ],
+       [
+        "DISCNUMBER",
+        "1"
+       ],
+       [
+        "DISCTOTAL",
+        "1"
+       ]
+      ],
+      "pictures": [],
+      "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
+      "sha256": "ac9edfcb4ffd1b54dc5532a91cc79cf7d8f629321a1650d32e8d2712708f12a6"
+     }
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [24B-96kHz]/03 - Begin Again (Live).flac",
+     "type": "flac",
+     "result": {
+      "prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blocks": [
+       [
+        {
+         "py": "int",
+         "v": 0
+        },
+        {
+         "py": "int",
+         "v": 34
+        }
+       ],
+       [
+        {
+         "py": "int",
+         "v": 4
+        },
+        {
+         "py": "int",
+         "v": 686
+        }
+       ],
+       [
+        {
+         "py": "int",
+         "v": 1
+        },
+        {
+         "py": "int",
+         "v": 8192
+        }
+       ]
+      ],
+      "vendor": "",
+      "comments": [
+       [
+        "ALBUM",
+        "…‘Til We Meet Again - Live [01/1]"
+       ],
+       [
+        "TITLE",
+        "Begin Again (Live)"
+       ],
+       [
+        "ALBUMARTIST",
+        "Norah Jones"
+       ],
+       [
+        "ARTIST",
+        "Norah Jones"
+       ],
+       [
+        "COMPOSER",
+        "Norah Jones"
+       ],
+       [
+        "COMPOSER",
+        "Emily Fiskio"
+       ],
+       [
+        "DATE",
+        "2021"
+       ],
+       [
+        "GENRE",
+        "Pop / 14"
+       ],
+       [
+        "COPYRIGHT",
+        "© 2021 Capitol Records, LLC ℗ 2021 Capitol Records, LLC"
+       ],
+       [
+        "LABEL",
+        "Blue Note Records"
+       ],
+       [
+        "ISRC",
+        "USUM72100321"
+       ],
+       [
+        "BARCODE",
+        "0602435689821"
+       ],
+       [
+        "MEDIATYPE",
+        "ALBUM"
+       ],
+       [
+        "RELEASETYPE",
+        "album"
+       ],
+       [
+        "REPLAYGAIN_TRACK_GAIN",
+        "-6.88 dB"
+       ],
+       [
+        "REPLAYGAIN_TRACK_PEAK",
+        "0.974457"
+       ],
+       [
+        "QOBUZTRACKID",
+        "115851709"
+       ],
+       [
+        "QOBUZALBUMID",
+        "b2d4k8h8pu6zb"
+       ],
+       [
+        "QOBUZ ALBUM URL",
+        "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
+       ],
+       [
+        "ALBUMVERSION",
+        "Live"
+       ],
+       [
+        "TRACKNUMBER",
+        "3"
+       ],
+       [
+        "TRACKTOTAL",
+        "14"
+       ],
+       [
+        "DISCNUMBER",
+        "1"
+       ],
+       [
+        "DISCTOTAL",
+        "1"
+       ]
+      ],
+      "pictures": [],
+      "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
+      "sha256": "2e4c310baef753df46b9980480ab468d563e37e03669c60262073993cc20b12d"
+     }
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [24B-96kHz]/04 - Those Sweet Words (Live).flac",
+     "type": "flac",
+     "result": {
+      "prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blocks": [
+       [
+        {
+         "py": "int",
+         "v": 0
+        },
+        {
+         "py": "int",
+         "v": 34
+        }
+       ],
+       [
+        {
+         "py": "int",
+         "v": 4
+        },
+        {
+         "py": "int",
+         "v": 696
+        }
+       ],
+       [
+        {
+         "py": "int",
+         "v": 1
+        },
+        {
+         "py": "int",
+         "v": 8192
+        }
+       ]
+      ],
+      "vendor": "",
+      "comments": [
+       [
+        "ALBUM",
+        "…‘Til We Meet Again - Live [01/1]"
+       ],
+       [
+        "TITLE",
+        "Those Sweet Words (Live)"
+       ],
+       [
+        "ALBUMARTIST",
+        "Norah Jones"
+       ],
+       [
+        "ARTIST",
+        "Norah Jones"
+       ],
+       [
+        "COMPOSER",
+        "Lee Alexander"
+       ],
+       [
+        "COMPOSER",
+        "Richard Julian"
+       ],
+       [
+        "DATE",
+        "2021"
+       ],
+       [
+        "GENRE",
+        "Pop / 14"
+       ],
+       [
+        "COPYRIGHT",
+        "© 2021 Capitol Records, LLC ℗ 2021 Capitol Records, LLC"
+       ],
+       [
+        "LABEL",
+        "Blue Note Records"
+       ],
+       [
+        "ISRC",
+        "USUM72100332"
+       ],
+       [
+        "BARCODE",
+        "0602435689821"
+       ],
+       [
+        "MEDIATYPE",
+        "ALBUM"
+       ],
+       [
+        "RELEASETYPE",
+        "album"
+       ],
+       [
+        "REPLAYGAIN_TRACK_GAIN",
+        "-6.41 dB"
+       ],
+       [
+        "REPLAYGAIN_TRACK_PEAK",
+        "0.966705"
+       ],
+       [
+        "QOBUZTRACKID",
+        "115851710"
+       ],
+       [
+        "QOBUZALBUMID",
+        "b2d4k8h8pu6zb"
+       ],
+       [
+        "QOBUZ ALBUM URL",
+        "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
+       ],
+       [
+        "ALBUMVERSION",
+        "Live"
+       ],
+       [
+        "TRACKNUMBER",
+        "4"
+       ],
+       [
+        "TRACKTOTAL",
+        "14"
+       ],
+       [
+        "DISCNUMBER",
+        "1"
+       ],
+       [
+        "DISCTOTAL",
+        "1"
+       ]
+      ],
+      "pictures": [],
+      "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
+      "sha256": "d4a09fe0880669c0441f37e627dfb2d7612c1a28b199ea19a2ac07d31d1312e0"
+     }
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [24B-96kHz]/05 - I've Got To See You Again (Live).flac",
+     "type": "flac",
+     "result": {
+      "prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blocks": [
+       [
+        {
+         "py": "int",
+         "v": 0
+        },
+        {
+         "py": "int",
+         "v": 34
+        }
+       ],
+       [
+        {
+         "py": "int",
+         "v": 4
+        },
+        {
+         "py": "int",
+         "v": 676
+        }
+       ],
+       [
+        {
+         "py": "int",
+         "v": 1
+        },
+        {
+         "py": "int",
+         "v": 8192
+        }
+       ]
+      ],
+      "vendor": "",
+      "comments": [
+       [
+        "ALBUM",
+        "…‘Til We Meet Again - Live [01/1]"
+       ],
+       [
+        "TITLE",
+        "I've Got To See You Again (Live)"
+       ],
+       [
+        "ALBUMARTIST",
+        "Norah Jones"
+       ],
+       [
+        "ARTIST",
+        "Norah Jones"
+       ],
+       [
+        "COMPOSER",
+        "Jesse Harris"
+       ],
+       [
+        "DATE",
+        "2021"
+       ],
+       [
+        "GENRE",
+        "Pop / 14"
+       ],
+       [
+        "COPYRIGHT",
+        "© 2021 Capitol Records, LLC ℗ 2021 Capitol Records, LLC"
+       ],
+       [
+        "LABEL",
+        "Blue Note Records"
+       ],
+       [
+        "ISRC",
+        "USUM72100327"
+       ],
+       [
+        "BARCODE",
+        "0602435689821"
+       ],
+       [
+        "MEDIATYPE",
+        "ALBUM"
+       ],
+       [
+        "RELEASETYPE",
+        "album"
+       ],
+       [
+        "REPLAYGAIN_TRACK_GAIN",
+        "-6.45 dB"
+       ],
+       [
+        "REPLAYGAIN_TRACK_PEAK",
+        "0.977234"
+       ],
+       [
+        "QOBUZTRACKID",
+        "115851711"
+       ],
+       [
+        "QOBUZALBUMID",
+        "b2d4k8h8pu6zb"
+       ],
+       [
+        "QOBUZ ALBUM URL",
+        "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
+       ],
+       [
+        "ALBUMVERSION",
+        "Live"
+       ],
+       [
+        "TRACKNUMBER",
+        "5"
+       ],
+       [
+        "TRACKTOTAL",
+        "14"
+       ],
+       [
+        "DISCNUMBER",
+        "1"
+       ],
+       [
+        "DISCTOTAL",
+        "1"
+       ]
+      ],
+      "pictures": [],
+      "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
+      "sha256": "eca9ffd2b2063481650bba8584563bffff0bfdcc2684d48f6e419ef7f7e29b05"
+     }
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [24B-96kHz]/06 - After The Fall (Live).flac",
+     "type": "flac",
+     "result": {
+      "prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blocks": [
+       [
+        {
+         "py": "int",
+         "v": 0
+        },
+        {
+         "py": "int",
+         "v": 34
+        }
+       ],
+       [
+        {
+         "py": "int",
+         "v": 4
+        },
+        {
+         "py": "int",
+         "v": 689
+        }
+       ],
+       [
+        {
+         "py": "int",
+         "v": 1
+        },
+        {
+         "py": "int",
+         "v": 8192
+        }
+       ]
+      ],
+      "vendor": "",
+      "comments": [
+       [
+        "ALBUM",
+        "…‘Til We Meet Again - Live [01/1]"
+       ],
+       [
+        "TITLE",
+        "After The Fall (Live)"
+       ],
+       [
+        "ALBUMARTIST",
+        "Norah Jones"
+       ],
+       [
+        "ARTIST",
+        "Norah Jones"
+       ],
+       [
+        "COMPOSER",
+        "Norah Jones"
+       ],
+       [
+        "COMPOSER",
+        "Brian Burton"
+       ],
+       [
+        "DATE",
+        "2021"
+       ],
+       [
+        "GENRE",
+        "Pop / 14"
+       ],
+       [
+        "COPYRIGHT",
+        "© 2021 Capitol Records, LLC ℗ 2021 Capitol Records, LLC"
+       ],
+       [
+        "LABEL",
+        "Blue Note Records"
+       ],
+       [
+        "ISRC",
+        "USUM72100324"
+       ],
+       [
+        "BARCODE",
+        "0602435689821"
+       ],
+       [
+        "MEDIATYPE",
+        "ALBUM"
+       ],
+       [
+        "RELEASETYPE",
+        "album"
+       ],
+       [
+        "REPLAYGAIN_TRACK_GAIN",
+        "-7.05 dB"
+       ],
+       [
+        "REPLAYGAIN_TRACK_PEAK",
+        "0.983673"
+       ],
+       [
+        "QOBUZTRACKID",
+        "115851712"
+       ],
+       [
+        "QOBUZALBUMID",
+        "b2d4k8h8pu6zb"
+       ],
+       [
+        "QOBUZ ALBUM URL",
+        "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
+       ],
+       [
+        "ALBUMVERSION",
+        "Live"
+       ],
+       [
+        "TRACKNUMBER",
+        "6"
+       ],
+       [
+        "TRACKTOTAL",
+        "14"
+       ],
+       [
+        "DISCNUMBER",
+        "1"
+       ],
+       [
+        "DISCTOTAL",
+        "1"
+       ]
+      ],
+      "pictures": [],
+      "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
+      "sha256": "064a290b651a9369f7724fedec8e66c892feb9f2a77c21f671033dab06c796d3"
+     }
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [24B-96kHz]/07 - I'll Be Gone (Live).flac",
+     "type": "flac",
+     "result": {
+      "prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blocks": [
+       [
+        {
+         "py": "int",
+         "v": 0
+        },
+        {
+         "py": "int",
+         "v": 34
+        }
+       ],
+       [
+        {
+         "py": "int",
+         "v": 4
+        },
+        {
+         "py": "int",
+         "v": 660
+        }
+       ],
+       [
+        {
+         "py": "int",
+         "v": 1
+        },
+        {
+         "py": "int",
+         "v": 8192
+        }
+       ]
+      ],
+      "vendor": "",
+      "comments": [
+       [
+        "ALBUM",
+        "…‘Til We Meet Again - Live [01/1]"
+       ],
+       [
+        "TITLE",
+        "I'll Be Gone (Live)"
+       ],
+       [
+        "ALBUMARTIST",
+        "Norah Jones"
+       ],
+       [
+        "ARTIST",
+        "Norah Jones"
+       ],
+       [
+        "COMPOSER",
+        "Pete Remm"
+       ],
+       [
+        "DATE",
+        "2021"
+       ],
+       [
+        "GENRE",
+        "Pop / 14"
+       ],
+       [
+        "COPYRIGHT",
+        "© 2021 Capitol Records, LLC ℗ 2021 Capitol Records, LLC"
+       ],
+       [
+        "LABEL",
+        "Blue Note Records"
+       ],
+       [
+        "ISRC",
+        "USUM72100325"
+       ],
+       [
+        "BARCODE",
+        "0602435689821"
+       ],
+       [
+        "MEDIATYPE",
+        "ALBUM"
+       ],
+       [
+        "RELEASETYPE",
+        "album"
+       ],
+       [
+        "REPLAYGAIN_TRACK_GAIN",
+        "-7.28 dB"
+       ],
+       [
+        "REPLAYGAIN_TRACK_PEAK",
+        "0.989471"
+       ],
+       [
+        "QOBUZTRACKID",
+        "115851713"
+       ],
+       [
+        "QOBUZALBUMID",
+        "b2d4k8h8pu6zb"
+       ],
+       [
+        "QOBUZ ALBUM URL",
+        "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
+       ],
+       [
+        "ALBUMVERSION",
+        "Live"
+       ],
+       [
+        "TRACKNUMBER",
+        "7"
+       ],
+       [
+        "TRACKTOTAL",
+        "14"
+       ],
+       [
+        "DISCNUMBER",
+        "1"
+       ],
+       [
+        "DISCTOTAL",
+        "1"
+       ]
+      ],
+      "pictures": [],
+      "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
+      "sha256": "52e8d80acbc2a859af0a8d770009dbaa575ff9f826919faf4d925623434c549a"
+     }
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [24B-96kHz]/08 - Just A Little Bit (Live).flac",
+     "type": "flac",
+     "result": {
+      "prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blocks": [
+       [
+        {
+         "py": "int",
+         "v": 0
+        },
+        {
+         "py": "int",
+         "v": 34
+        }
+       ],
+       [
+        {
+         "py": "int",
+         "v": 4
+        },
+        {
+         "py": "int",
+         "v": 744
+        }
+       ],
+       [
+        {
+         "py": "int",
+         "v": 1
+        },
+        {
+         "py": "int",
+         "v": 8192
+        }
+       ]
+      ],
+      "vendor": "",
+      "comments": [
+       [
+        "ALBUM",
+        "…‘Til We Meet Again - Live [01/1]"
+       ],
+       [
+        "TITLE",
+        "Just A Little Bit (Live)"
+       ],
+       [
+        "ALBUMARTIST",
+        "Norah Jones"
+       ],
+       [
+        "ARTIST",
+        "Norah Jones"
+       ],
+       [
+        "COMPOSER",
+        "Norah Jones"
+       ],
+       [
+        "COMPOSER",
+        "Brian Blade"
+       ],
+       [
+        "COMPOSER",
+        "Sarah Oda"
+       ],
+       [
+        "COMPOSER",
+        "Christopher Thomas"
+       ],
+       [
+        "DATE",
+        "2021"
+       ],
+       [
+        "GENRE",
+        "Pop / 14"
+       ],
+       [
+        "COPYRIGHT",
+        "© 2021 Capitol Records, LLC ℗ 2021 Capitol Records, LLC"
+       ],
+       [
+        "LABEL",
+        "Blue Note Records"
+       ],
+       [
+        "ISRC",
+        "USUM72100333"
+       ],
+       [
+        "BARCODE",
+        "0602435689821"
+       ],
+       [
+        "MEDIATYPE",
+        "ALBUM"
+       ],
+       [
+        "RELEASETYPE",
+        "album"
+       ],
+       [
+        "REPLAYGAIN_TRACK_GAIN",
+        "-7.54 dB"
+       ],
+       [
+        "REPLAYGAIN_TRACK_PEAK",
+        "0.966431"
+       ],
+       [
+        "QOBUZTRACKID",
+        "115851714"
+       ],
+       [
+        "QOBUZALBUMID",
+        "b2d4k8h8pu6zb"
+       ],
+       [
+        "QOBUZ ALBUM URL",
+        "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
+       ],
+       [
+        "ALBUMVERSION",
+        "Live"
+       ],
+       [
+        "TRACKNUMBER",
+        "8"
+       ],
+       [
+        "TRACKTOTAL",
+        "14"
+       ],
+       [
+        "DISCNUMBER",
+        "1"
+       ],
+       [
+        "DISCTOTAL",
+        "1"
+       ]
+      ],
+      "pictures": [],
+      "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
+      "sha256": "4ee619743a24f9aa890316e31371a2dc104d75bddc05d6aed1fc0dade656191f"
+     }
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [24B-96kHz]/09 - Falling (Live).flac",
+     "type": "flac",
+     "result": {
+      "prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blocks": [
+       [
+        {
+         "py": "int",
+         "v": 0
+        },
+        {
+         "py": "int",
+         "v": 34
+        }
+       ],
+       [
+        {
+         "py": "int",
+         "v": 4
+        },
+        {
+         "py": "int",
+         "v": 679
+        }
+       ],
+       [
+        {
+         "py": "int",
+         "v": 1
+        },
+        {
+         "py": "int",
+         "v": 8192
+        }
+       ]
+      ],
+      "vendor": "",
+      "comments": [
+       [
+        "ALBUM",
+        "…‘Til We Meet Again - Live [01/1]"
+       ],
+       [
+        "TITLE",
+        "Falling (Live)"
+       ],
+       [
+        "ALBUMARTIST",
+        "Norah Jones"
+       ],
+       [
+        "ARTIST",
+        "Norah Jones"
+       ],
+       [
+        "COMPOSER",
+        "Norah Jones"
+       ],
+       [
+        "COMPOSER",
+        "Rodrigo Amarante"
+       ],
+       [
+        "DATE",
+        "2021"
+       ],
+       [
+        "GENRE",
+        "Pop / 14"
+       ],
+       [
+        "COPYRIGHT",
+        "© 2021 Capitol Records, LLC ℗ 2021 Capitol Records, LLC"
+       ],
+       [
+        "LABEL",
+        "Blue Note Records"
+       ],
+       [
+        "ISRC",
+        "USUM72100323"
+       ],
+       [
+        "BARCODE",
+        "0602435689821"
+       ],
+       [
+        "MEDIATYPE",
+        "ALBUM"
+       ],
+       [
+        "RELEASETYPE",
+        "album"
+       ],
+       [
+        "REPLAYGAIN_TRACK_GAIN",
+        "-5.71 dB"
+       ],
+       [
+        "REPLAYGAIN_TRACK_PEAK",
+        "1"
+       ],
+       [
+        "QOBUZTRACKID",
+        "115851715"
+       ],
+       [
+        "QOBUZALBUMID",
+        "b2d4k8h8pu6zb"
+       ],
+       [
+        "QOBUZ ALBUM URL",
+        "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
+       ],
+       [
+        "ALBUMVERSION",
+        "Live"
+       ],
+       [
+        "TRACKNUMBER",
+        "9"
+       ],
+       [
+        "TRACKTOTAL",
+        "14"
+       ],
+       [
+        "DISCNUMBER",
+        "1"
+       ],
+       [
+        "DISCTOTAL",
+        "1"
+       ]
+      ],
+      "pictures": [],
+      "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
+      "sha256": "9dc4547d8e74946a099d589c901e12ca300c5306e0a9037c1ff4ea66d8c5617a"
+     }
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [24B-96kHz]/10 - Tragedy (Live).flac",
+     "type": "flac",
+     "result": {
+      "prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blocks": [
+       [
+        {
+         "py": "int",
+         "v": 0
+        },
+        {
+         "py": "int",
+         "v": 34
+        }
+       ],
+       [
+        {
+         "py": "int",
+         "v": 4
+        },
+        {
+         "py": "int",
+         "v": 678
+        }
+       ],
+       [
+        {
+         "py": "int",
+         "v": 1
+        },
+        {
+         "py": "int",
+         "v": 8192
+        }
+       ]
+      ],
+      "vendor": "",
+      "comments": [
+       [
+        "ALBUM",
+        "…‘Til We Meet Again - Live [01/1]"
+       ],
+       [
+        "TITLE",
+        "Tragedy (Live)"
+       ],
+       [
+        "ALBUMARTIST",
+        "Norah Jones"
+       ],
+       [
+        "ARTIST",
+        "Norah Jones"
+       ],
+       [
+        "COMPOSER",
+        "Norah Jones"
+       ],
+       [
+        "COMPOSER",
+        "Sarah Oda"
+       ],
+       [
+        "DATE",
+        "2021"
+       ],
+       [
+        "GENRE",
+        "Pop / 14"
+       ],
+       [
+        "COPYRIGHT",
+        "© 2021 Capitol Records, LLC ℗ 2021 Capitol Records, LLC"
+       ],
+       [
+        "LABEL",
+        "Blue Note Records"
+       ],
+       [
+        "ISRC",
+        "USUM72100334"
+       ],
+       [
+        "BARCODE",
+        "0602435689821"
+       ],
+       [
+        "MEDIATYPE",
+        "ALBUM"
+       ],
+       [
+        "RELEASETYPE",
+        "album"
+       ],
+       [
+        "REPLAYGAIN_TRACK_GAIN",
+        "-7.02 dB"
+       ],
+       [
+        "REPLAYGAIN_TRACK_PEAK",
+        "0.9888"
+       ],
+       [
+        "QOBUZTRACKID",
+        "115851716"
+       ],
+       [
+        "QOBUZALBUMID",
+        "b2d4k8h8pu6zb"
+       ],
+       [
+        "QOBUZ ALBUM URL",
+        "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
+       ],
+       [
+        "ALBUMVERSION",
+        "Live"
+       ],
+       [
+        "TRACKNUMBER",
+        "10"
+       ],
+       [
+        "TRACKTOTAL",
+        "14"
+       ],
+       [
+        "DISCNUMBER",
+        "1"
+       ],
+       [
+        "DISCTOTAL",
+        "1"
+       ]
+      ],
+      "pictures": [],
+      "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
+      "sha256": "bfc81788bd0987e77c704d18a3500596127ae654318e10c4cfe70e4b5a261e5d"
+     }
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [24B-96kHz]/11 - Sunrise (Live).flac",
+     "type": "flac",
+     "result": {
+      "prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blocks": [
+       [
+        {
+         "py": "int",
+         "v": 0
+        },
+        {
+         "py": "int",
+         "v": 34
+        }
+       ],
+       [
+        {
+         "py": "int",
+         "v": 4
+        },
+        {
+         "py": "int",
+         "v": 684
+        }
+       ],
+       [
+        {
+         "py": "int",
+         "v": 1
+        },
+        {
+         "py": "int",
+         "v": 8192
+        }
+       ]
+      ],
+      "vendor": "",
+      "comments": [
+       [
+        "ALBUM",
+        "…‘Til We Meet Again - Live [01/1]"
+       ],
+       [
+        "TITLE",
+        "Sunrise (Live)"
+       ],
+       [
+        "ALBUMARTIST",
+        "Norah Jones"
+       ],
+       [
+        "ARTIST",
+        "Norah Jones"
+       ],
+       [
+        "COMPOSER",
+        "Norah Jones"
+       ],
+       [
+        "COMPOSER",
+        "Lee Alexander"
+       ],
+       [
+        "DATE",
+        "2021"
+       ],
+       [
+        "GENRE",
+        "Pop / 14"
+       ],
+       [
+        "COPYRIGHT",
+        "© 2021 Capitol Records, LLC ℗ 2021 Capitol Records, LLC"
+       ],
+       [
+        "LABEL",
+        "Blue Note Records"
+       ],
+       [
+        "ISRC",
+        "USUM72100331"
+       ],
+       [
+        "BARCODE",
+        "0602435689821"
+       ],
+       [
+        "MEDIATYPE",
+        "ALBUM"
+       ],
+       [
+        "RELEASETYPE",
+        "album"
+       ],
+       [
+        "REPLAYGAIN_TRACK_GAIN",
+        "-7.25 dB"
+       ],
+       [
+        "REPLAYGAIN_TRACK_PEAK",
+        "0.965118"
+       ],
+       [
+        "QOBUZTRACKID",
+        "115851717"
+       ],
+       [
+        "QOBUZALBUMID",
+        "b2d4k8h8pu6zb"
+       ],
+       [
+        "QOBUZ ALBUM URL",
+        "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
+       ],
+       [
+        "ALBUMVERSION",
+        "Live"
+       ],
+       [
+        "TRACKNUMBER",
+        "11"
+       ],
+       [
+        "TRACKTOTAL",
+        "14"
+       ],
+       [
+        "DISCNUMBER",
+        "1"
+       ],
+       [
+        "DISCTOTAL",
+        "1"
+       ]
+      ],
+      "pictures": [],
+      "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
+      "sha256": "f9380bf0b59262fa1882853c65f8cd66166693a8c0d0d085fe9112907cd377c1"
+     }
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [24B-96kHz]/12 - Flipside (Live).flac",
+     "type": "flac",
+     "result": {
+      "prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blocks": [
+       [
+        {
+         "py": "int",
+         "v": 0
+        },
+        {
+         "py": "int",
+         "v": 34
+        }
+       ],
+       [
+        {
+         "py": "int",
+         "v": 4
+        },
+        {
+         "py": "int",
+         "v": 681
+        }
+       ],
+       [
+        {
+         "py": "int",
+         "v": 1
+        },
+        {
+         "py": "int",
+         "v": 8192
+        }
+       ]
+      ],
+      "vendor": "",
+      "comments": [
+       [
+        "ALBUM",
+        "…‘Til We Meet Again - Live [01/1]"
+       ],
+       [
+        "TITLE",
+        "Flipside (Live)"
+       ],
+       [
+        "ALBUMARTIST",
+        "Norah Jones"
+       ],
+       [
+        "ARTIST",
+        "Norah Jones"
+       ],
+       [
+        "COMPOSER",
+        "Norah Jones"
+       ],
+       [
+        "COMPOSER",
+        "Pete Remm"
+       ],
+       [
+        "DATE",
+        "2021"
+       ],
+       [
+        "GENRE",
+        "Pop / 14"
+       ],
+       [
+        "COPYRIGHT",
+        "© 2021 Capitol Records, LLC ℗ 2021 Capitol Records, LLC"
+       ],
+       [
+        "LABEL",
+        "Blue Note Records"
+       ],
+       [
+        "ISRC",
+        "USUM72100330"
+       ],
+       [
+        "BARCODE",
+        "0602435689821"
+       ],
+       [
+        "MEDIATYPE",
+        "ALBUM"
+       ],
+       [
+        "RELEASETYPE",
+        "album"
+       ],
+       [
+        "REPLAYGAIN_TRACK_GAIN",
+        "-7.37 dB"
+       ],
+       [
+        "REPLAYGAIN_TRACK_PEAK",
+        "0.998016"
+       ],
+       [
+        "QOBUZTRACKID",
+        "115851718"
+       ],
+       [
+        "QOBUZALBUMID",
+        "b2d4k8h8pu6zb"
+       ],
+       [
+        "QOBUZ ALBUM URL",
+        "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
+       ],
+       [
+        "ALBUMVERSION",
+        "Live"
+       ],
+       [
+        "TRACKNUMBER",
+        "12"
+       ],
+       [
+        "TRACKTOTAL",
+        "14"
+       ],
+       [
+        "DISCNUMBER",
+        "1"
+       ],
+       [
+        "DISCTOTAL",
+        "1"
+       ]
+      ],
+      "pictures": [],
+      "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
+      "sha256": "be2ede71b7faa2d4364e380921c5883bb1fdef96847d3151bb1a9be0f8146961"
+     }
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [24B-96kHz]/13 - Don't Know Why (Live).flac",
+     "type": "flac",
+     "result": {
+      "prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blocks": [
+       [
+        {
+         "py": "int",
+         "v": 0
+        },
+        {
+         "py": "int",
+         "v": 34
+        }
+       ],
+       [
+        {
+         "py": "int",
+         "v": 4
+        },
+        {
+         "py": "int",
+         "v": 666
+        }
+       ],
+       [
+        {
+         "py": "int",
+         "v": 1
+        },
+        {
+         "py": "int",
+         "v": 8192
+        }
+       ]
+      ],
+      "vendor": "",
+      "comments": [
+       [
+        "ALBUM",
+        "…‘Til We Meet Again - Live [01/1]"
+       ],
+       [
+        "TITLE",
+        "Don't Know Why (Live)"
+       ],
+       [
+        "ALBUMARTIST",
+        "Norah Jones"
+       ],
+       [
+        "ARTIST",
+        "Norah Jones"
+       ],
+       [
+        "COMPOSER",
+        "Jesse Harris"
+       ],
+       [
+        "DATE",
+        "2021"
+       ],
+       [
+        "GENRE",
+        "Pop / 14"
+       ],
+       [
+        "COPYRIGHT",
+        "© 2021 Capitol Records, LLC ℗ 2021 Capitol Records, LLC"
+       ],
+       [
+        "LABEL",
+        "Blue Note Records"
+       ],
+       [
+        "ISRC",
+        "USUM72100329"
+       ],
+       [
+        "BARCODE",
+        "0602435689821"
+       ],
+       [
+        "MEDIATYPE",
+        "ALBUM"
+       ],
+       [
+        "RELEASETYPE",
+        "album"
+       ],
+       [
+        "REPLAYGAIN_TRACK_GAIN",
+        "-8.19 dB"
+       ],
+       [
+        "REPLAYGAIN_TRACK_PEAK",
+        "0.977814"
+       ],
+       [
+        "QOBUZTRACKID",
+        "115851719"
+       ],
+       [
+        "QOBUZALBUMID",
+        "b2d4k8h8pu6zb"
+       ],
+       [
+        "QOBUZ ALBUM URL",
+        "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
+       ],
+       [
+        "ALBUMVERSION",
+        "Live"
+       ],
+       [
+        "TRACKNUMBER",
+        "13"
+       ],
+       [
+        "TRACKTOTAL",
+        "14"
+       ],
+       [
+        "DISCNUMBER",
+        "1"
+       ],
+       [
+        "DISCTOTAL",
+        "1"
+       ]
+      ],
+      "pictures": [],
+      "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
+      "sha256": "2e5421ddefd6aeb05a1b5158ab828db17c1ff073b8b8a224160e0eaf6e1d30cf"
+     }
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [24B-96kHz]/14 - Black Hole Sun (Live).flac",
+     "type": "flac",
+     "result": {
+      "prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blocks": [
+       [
+        {
+         "py": "int",
+         "v": 0
+        },
+        {
+         "py": "int",
+         "v": 34
+        }
+       ],
+       [
+        {
+         "py": "int",
+         "v": 4
+        },
+        {
+         "py": "int",
+         "v": 660
+        }
+       ],
+       [
+        {
+         "py": "int",
+         "v": 1
+        },
+        {
+         "py": "int",
+         "v": 8192
+        }
+       ]
+      ],
+      "vendor": "",
+      "comments": [
+       [
+        "ALBUM",
+        "…‘Til We Meet Again - Live [01/1]"
+       ],
+       [
+        "TITLE",
+        "Black Hole Sun (Live)"
+       ],
+       [
+        "ALBUMARTIST",
+        "Norah Jones"
+       ],
+       [
+        "ARTIST",
+        "Norah Jones"
+       ],
+       [
+        "COMPOSER",
+        "Chris Cornell"
+       ],
+       [
+        "DATE",
+        "2021"
+       ],
+       [
+        "GENRE",
+        "Pop / 14"
+       ],
+       [
+        "COPYRIGHT",
+        "© 2021 Capitol Records, LLC ℗ 2021 Capitol Records, LLC"
+       ],
+       [
+        "LABEL",
+        "Blue Note Records"
+       ],
+       [
+        "ISRC",
+        "USUM72100322"
+       ],
+       [
+        "BARCODE",
+        "0602435689821"
+       ],
+       [
+        "MEDIATYPE",
+        "ALBUM"
+       ],
+       [
+        "RELEASETYPE",
+        "album"
+       ],
+       [
+        "REPLAYGAIN_TRACK_GAIN",
+        "-6.15 dB"
+       ],
+       [
+        "REPLAYGAIN_TRACK_PEAK",
+        "1"
+       ],
+       [
+        "QOBUZTRACKID",
+        "115851720"
+       ],
+       [
+        "QOBUZALBUMID",
+        "b2d4k8h8pu6zb"
+       ],
+       [
+        "QOBUZ ALBUM URL",
+        "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
+       ],
+       [
+        "ALBUMVERSION",
+        "Live"
+       ],
+       [
+        "TRACKNUMBER",
+        "14"
+       ],
+       [
+        "TRACKTOTAL",
+        "14"
+       ],
+       [
+        "DISCNUMBER",
+        "1"
+       ],
+       [
+        "DISCTOTAL",
+        "1"
+       ]
+      ],
+      "pictures": [],
+      "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
+      "sha256": "618f6c8a67f0f0d4b99965b2fe52a5a983cf05742f3257fc563ee81d46f69384"
+     }
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [24B-96kHz]/cover.jpg",
+     "type": "file",
+     "sha256": "4cfa0c9b0e37bb1cd67ce55227c990b9fd4ad4f09b85d65e9b1d53ca379858cb"
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [24B-96kHz]/…‘Til We Meet Again (Live) - Tracklist.txt",
+     "type": "text",
+     "text": "======================================================================\nALBUM      : …‘Til We Meet Again (Live)\nCOMPOSER   : Various Composers\nMAIN ART.  : Norah Jones\nLABEL      : Blue Note Records\nGENRE      : Pop\nRELEASE    : 2021-04-16\nQUALITY    : FLAC (24-Bit / 96 kHz)\n======================================================================\n\n01. Cold, Cold Heart                                         [05:24]\n    * Norah Jones, MainArtist, Producer, AssociatedPerformer, Vocals\n    * Jamie Landry, Producer, StudioPersonnel, Mixer, Recording Engineer\n    * Brian Blade, AssociatedPerformer, Drums\n    * Pete Remm, AssociatedPerformer\n    * Christopher Thomas, AssociatedPerformer, Upright Bass\n    * Alexander Fedrizzi, StudioPersonnel, Asst. Recording Engineer\n    * Steve Fallone, StudioPersonnel, Mastering Engineer\n    * Hank Williams, ComposerLyricist\n\n02. It Was You                                               [05:37]\n    * Norah Jones, MainArtist, Producer, AssociatedPerformer, Vocals, ComposerLyricist\n    * Jamie Landry, Producer, StudioPersonnel, Mixer, Recording Engineer\n    * Brian Blade, AssociatedPerformer, Drums\n    * Christopher Thomas, AssociatedPerformer, Electric Bass\n    * Pete Remm, AssociatedPerformer\n    * Alexander Fedrizzi, StudioPersonnel, Asst. Recording Engineer\n    * Steve Fallone, StudioPersonnel, Mastering Engineer\n\n03. Begin Again                                              [04:16]\n    * Norah Jones, MainArtist, Producer, AssociatedPerformer, Vocals, ComposerLyricist\n    * Jamie Landry, Producer, StudioPersonnel, Mixer, Recording Engineer\n    * Brian Blade, AssociatedPerformer, Drums\n    * Christopher Thomas, AssociatedPerformer, Upright Bass\n    * Pete Remm, AssociatedPerformer\n    * Alexander Fedrizzi, StudioPersonnel, Asst. Recording Engineer\n    * Steve Fallone, StudioPersonnel, Mastering Engineer\n    * Emily Fiskio, ComposerLyricist\n\n04. Those Sweet Words                                        [03:50]\n    * Norah Jones, MainArtist, Producer, AssociatedPerformer, Vocals\n    * Jamie Landry, Producer, StudioPersonnel, Mixer, Recording Engineer\n    * Marcelo Costa, AssociatedPerformer\n    * Brian Blade, AssociatedPerformer, Drums\n    * Jesse Murphy, AssociatedPerformer, Upright Bass\n    * Mike Bradley, StudioPersonnel, Asst. Recording Engineer\n    * Steve Fallone, StudioPersonnel, Mastering Engineer\n    * Lee Alexander, ComposerLyricist\n    * Richard Julian, ComposerLyricist\n\n05. I've Got To See You Again                                [07:33]\n    * Norah Jones, MainArtist, Producer, AssociatedPerformer, Vocals\n    * Jamie Landry, Producer, StudioPersonnel, Mixer, Recording Engineer\n    * Brian Blade, AssociatedPerformer, Drums\n    * Christopher Thomas, AssociatedPerformer, Upright Bass\n    * Pete Remm, AssociatedPerformer\n    * Alexander Fedrizzi, StudioPersonnel, Asst. Recording Engineer\n    * Steve Fallone, StudioPersonnel, Mastering Engineer\n    * Jesse Harris, ComposerLyricist\n\n06. After The Fall                                           [05:33]\n    * Norah Jones, MainArtist, Producer, AssociatedPerformer, Vocals, ComposerLyricist\n    * Jamie Landry, Producer, StudioPersonnel, Mixer, Recording Engineer\n    * Brian Blade, AssociatedPerformer, Drums\n    * Christopher Thomas, AssociatedPerformer, Electric Bass\n    * Alexander Fedrizzi, StudioPersonnel, Asst. Recording Engineer\n    * Steve Fallone, StudioPersonnel, Mastering Engineer\n    * Brian Burton, ComposerLyricist\n\n07. I'll Be Gone                                             [04:48]\n    * Norah Jones, MainArtist, Producer, AssociatedPerformer, Vocals\n    * Jamie Landry, Producer, StudioPersonnel, Mixer, Recording Engineer\n    * Brian Blade, AssociatedPerformer, Drums, Vocals\n    * Jesse Murphy, AssociatedPerformer, Electric Bass, Vocals\n    * Mike Bradley, StudioPersonnel, Asst. Recording Engineer\n    * Steve Fallone, StudioPersonnel, Mastering Engineer\n    * Pete Remm, ComposerLyricist\n\n08. Just A Little Bit                                        [05:29]\n    * Norah Jones, MainArtist, Producer, AssociatedPerformer, Vocals, ComposerLyricist\n    * Jamie Landry, Producer, StudioPersonnel, Mixer, Recording Engineer\n    * Brian Blade, AssociatedPerformer, Drums, ComposerLyricist\n    * Jesse Murphy, AssociatedPerformer, Electric Bass\n    * Jorge Continentino, AssociatedPerformer, Alto Flute\n    * Mike Bradley, StudioPersonnel, Asst. Recording Engineer\n    * Steve Fallone, StudioPersonnel, Mastering Engineer\n    * Sarah Oda, ComposerLyricist\n    * Christopher Thomas, ComposerLyricist\n\n09. Falling                                                  [04:35]\n    * Norah Jones, MainArtist, Producer, AssociatedPerformer, Vocals, ComposerLyricist\n    * Jamie Landry, Producer, StudioPersonnel, Mixer, Recording Engineer\n    * Brian Blade, AssociatedPerformer, Drums\n    * Jesse Murphy, AssociatedPerformer, Upright Bass\n    * Jesse Harris, AssociatedPerformer, Acoustic Guitar\n    * Mike Bradley, StudioPersonnel, Asst. Recording Engineer\n    * Steve Fallone, StudioPersonnel, Mastering Engineer\n    * Rodrigo Amarante, ComposerLyricist\n\n10. Tragedy                                                  [05:04]\n    * Norah Jones, MainArtist, Producer, AssociatedPerformer, Vocals, ComposerLyricist\n    * Jamie Landry, Producer, StudioPersonnel, Mixer, Recording Engineer\n    * Brian Blade, AssociatedPerformer, Drums\n    * Jesse Murphy, AssociatedPerformer, Electric Bass\n    * Mike Bradley, StudioPersonnel, Asst. Recording Engineer\n    * Steve Fallone, StudioPersonnel, Mastering Engineer\n    * Sarah Oda, ComposerLyricist\n\n11. Sunrise                                                  [04:32]\n    * Norah Jones, MainArtist, Producer, AssociatedPerformer, Vocals, ComposerLyricist\n    * Jamie Landry, Producer, StudioPersonnel, Mixer, Recording Engineer\n    * Brian Blade, AssociatedPerformer, Drums, Vocals\n    * Jesse Murphy, AssociatedPerformer, Upright Bass, Vocals\n    * Mike Bradley, StudioPersonnel, Asst. Recording Engineer\n    * Steve Fallone, StudioPersonnel, Mastering Engineer\n    * Lee Alexander, ComposerLyricist\n\n12. Flipside                                                 [06:47]\n    * Norah Jones, MainArtist, Producer, AssociatedPerformer, Vocals, ComposerLyricist\n    * Jamie Landry, Producer, StudioPersonnel, Mixer, Recording Engineer\n    * Brian Blade, AssociatedPerformer, Drums\n    * Jesse Murphy, AssociatedPerformer, Electric Bass\n    * Mike Bradley, StudioPersonnel, Asst. Recording Engineer\n    * Steve Fallone, StudioPersonnel, Mastering Engineer\n    * Pete Remm, ComposerLyricist\n\n13. Don't Know Why                                           [05:05]\n    * Norah Jones, MainArtist, Producer, AssociatedPerformer, Vocals\n    * Jamie Landry, Producer, StudioPersonnel, Mixer, Recording Engineer\n    * Brian Blade, AssociatedPerformer, Drums\n    * Christopher Thomas, AssociatedPerformer, Upright Bass\n    * Pete Remm, AssociatedPerformer\n    * Alexander Fedrizzi, StudioPersonnel, Asst. Recording Engineer\n    * Steve Fallone, StudioPersonnel, Mastering Engineer\n    * Jesse Harris, ComposerLyricist\n\n14. Black Hole Sun                                           [07:11]\n    * Norah Jones, MainArtist, Producer, AssociatedPerformer, Vocals\n    * Jamie Landry, Producer, StudioPersonnel, Mixer, Recording Engineer\n    * Alexander Fedrizzi, StudioPersonnel, Asst. Recording Engineer\n    * Steve Fallone, StudioPersonnel, Mastering Engineer\n    * Chris Cornell, ComposerLyricist\n\n\n======================================================================\nALBUM REVIEW / NOTES\n======================================================================\n\nOver the course of her 20-year career, Norah Jones may have performed\nthousands of concerts, but she has never delivered a live album. For\n…’Til We Meet Again, released almost two decades after her hit first\nalbum Come Away With Me, she opts for the trio and quartet setups,\nundoubtedly the configurations that best suit her voice and piano. The\nsetlist includes songs recorded between May 2017 and December 2019 in\nthe United States, France, Italy, Brazil and Argentina, with organist\nPete Remm, bassists Christopher Thomas and Jesse Murphy, drummers and\npercussionists Brian Blade and Marcelo Costa, guitarist Jesse Harris\nand flautist Jorge Continentino.\n\nIn order to show she’s a major-league performer capable of fully\nowning everything she sings, Jones shifts seamlessly from the\nlegendary country of Cold Cold Heart by Hank Williams to Black Hole\nSun by grunge group Soundgarden (a posthumous tribute to singer Chris\nCornell recorded a few days after his death), not to mention her own\nsongs… With false nonchalance but genuine melancholy, Jones picks\nthrough her albums Come Away With Me (Don’t Know Why, I’ve Got To See\nYou Again, Cold, Cold Heart), Feels Like Home (Sunrise, Those Sweet\nWords), Little Broken Hearts (After The Fall) and Day\nBreaks (Flipside, Tragedy), as well as her most recent series of\nsingles (It Was You, Begin Again, Just A Little Bit). Everything is\nfluid and coherent. Her piano playing is nicely matured and the\nchemistry with the exceptional Blade (what a drummer!) reaches real\nheights here. You’ve got to surrender yourself to this smoky bar jazz\n(even if you can't smoke in bars anymore…), to the silky velvet blues,\ndeeper and richer than a casual listening might indicate. Then there’s\nthat magical voice with its instantly recognisable timbre, capable of\nbeing moving without being weepy, as in the tribute to Cornell that\ncloses this beautiful live set. © Marc Zisman/Qobuz\n\n"
+    }
+   ]
+  },
+  {
+   "name": "custom tags q5",
+   "input": {
+    "kind": "album",
+    "id": "b2d4k8h8pu6zb",
+    "options": {
+     "quality": {
+      "py": "int",
+      "v": 5
+     },
+     "fallback": true,
+     "embed_art": false,
+     "albums_only": false,
+     "no_credits": false,
+     "folder_format": "{artist} - {album} ({year}) [{bit_depth}B-{sampling_rate}kHz]",
+     "track_format": "{track_number} - {track_title}",
+     "settings": {},
+     "tag_formats": {
+      "album_tag_format": " {album_title_base}{version_tag} [{disc_number}/{disc_count}] {missing} ",
+      "date_tag_format": "{year}",
+      "genre_tag_format": "{primary_genre} / {track_count}"
+     }
+    }
+   },
+   "output": [
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [16B-44.1kHz]",
+     "type": "dir"
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [16B-44.1kHz]/01 - Cold, Cold Heart (Live).mp3",
+     "type": "mp3",
+     "result": {
+      "version": {
+       "py": "int",
+       "v": 3
+      },
+      "frames": [
+       {
+        "key": "TALB",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "…‘Til We Meet Again - Live [01/1]"
+        ]
+       },
+       {
+        "key": "TCOM",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Hank Williams"
+        ]
+       },
+       {
+        "key": "TCON",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Pop / 14"
+        ]
+       },
+       {
+        "key": "TCOP",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "© 2021 Capitol Records, LLC ℗ 2021 Capitol Records, LLC"
+        ]
+       },
+       {
+        "key": "TIT2",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Cold, Cold Heart (Live)"
+        ]
+       },
+       {
+        "key": "TMED",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "ALBUM"
+        ]
+       },
+       {
+        "key": "TPE1",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones"
+        ]
+       },
+       {
+        "key": "TPE2",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones"
+        ]
+       },
+       {
+        "key": "TPOS",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "1/1"
+        ]
+       },
+       {
+        "key": "TPUB",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Blue Note Records"
+        ]
+       },
+       {
+        "key": "TRCK",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "1/14"
+        ]
+       },
+       {
+        "key": "TSRC",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "USUM72100326"
+        ]
+       },
+       {
+        "key": "TXXX:BARCODE",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "0602435689821"
+        ]
+       },
+       {
+        "key": "TXXX:MusicBrainz Album Type",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "album"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZ ALBUM URL",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZALBUMID",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "b2d4k8h8pu6zb"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZTRACKID",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "115851707"
+        ]
+       },
+       {
+        "key": "TXXX:REPLAYGAIN_TRACK_GAIN",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "-6.42 dB"
+        ]
+       },
+       {
+        "key": "TXXX:REPLAYGAIN_TRACK_PEAK",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "0.971405"
+        ]
+       },
+       {
+        "key": "TYER",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "2021"
+        ]
+       }
+      ],
+      "raw": [
+       "06d159947d9da565e3f94c92a4cea3c1ef465e771153d89dce80db1a035b42a0",
+       "0edf8fca8af09f51fe05407df13d2b9befe19ff2530a6e34058db0e994e300ce",
+       "111a5fd753d95bbe291e16c572f0eee81ab0326f9c611122a0238915fe39faa1",
+       "255884256e64a6938d88f48a20ee495a74e5491f065795d0935ec420dd29a1b7",
+       "35aa76b6882b4070ad7fa5852a7f1d4e20851ba40c2ae8d6f2bd6e3b25aaa07e",
+       "532f9e32b3e9c9e7df82ac4b3cee749ae73e7bab39f5f0d78dcfacd29314ad3c",
+       "64d3c5a6dd76028d5b1145d235a1be41a1167871b152750c8c0aab47c82bad9d",
+       "6e550f3759f84405999966aae41e9483811c7669ed33d6a7d907cb8f2eeb2363",
+       "71c17299f44fd769b9e25080a6c8c771f944598d7e47c1395afb4d94c96f9260",
+       "7e9164e4a0676ecec27b233f37b3ca2212145c953efa8d3f7be462c09a4e095e",
+       "8dc68f6b0c66e7ac6a9d17224573da62a184d163669a6775444e0f869ef509b6",
+       "c181b1e4b05b5319fcbbd21004efcc61de357e53f1e18a2568ffd1cb6b1298cf",
+       "c9453d2b20ea7d4653a75c20384507858683f0c7366872da2228c1d3a839d05e",
+       "d0cb1a1f9115514c9361f5d080a652a83c301148eb1c4d586e9f366c1cf19dea",
+       "d1132ddab55eafcdd1dafe1cfd1624804c9e7331a0bef331321d90c800199577",
+       "d29657f37322e765f18f7dc41dbfd063fd2358bd5bd140526e01b96914b57db7",
+       "d7fbb6e8760df0b663ae6deccfac829251efd75eba8dc3070916cc4b566dbfd2",
+       "d91b4b19026b94c3245761cf662db27682bfc465d31946c9ff363f3547194d3f",
+       "de9ae84edaf8c8aaee472f9a0058b37ca5ff2eda1e3c4fc8b5327d368361bbad",
+       "f888dd22461a39e41afab88894ec302652f6fff67f68ce0aac2bd4655cd1b53c"
+      ],
+      "audio": "794a33ae3e8e087d252d1af34e74f5dbbbcde7ecc448966a5217e5b715d55f15"
+     }
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [16B-44.1kHz]/02 - It Was You (Live).mp3",
+     "type": "mp3",
+     "result": {
+      "version": {
+       "py": "int",
+       "v": 3
+      },
+      "frames": [
+       {
+        "key": "TALB",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "…‘Til We Meet Again - Live [01/1]"
+        ]
+       },
+       {
+        "key": "TCOM",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones"
+        ]
+       },
+       {
+        "key": "TCON",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Pop / 14"
+        ]
+       },
+       {
+        "key": "TCOP",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "© 2021 Capitol Records, LLC ℗ 2021 Capitol Records, LLC"
+        ]
+       },
+       {
+        "key": "TIT2",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "It Was You (Live)"
+        ]
+       },
+       {
+        "key": "TMED",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "ALBUM"
+        ]
+       },
+       {
+        "key": "TPE1",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones"
+        ]
+       },
+       {
+        "key": "TPE2",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones"
+        ]
+       },
+       {
+        "key": "TPOS",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "1/1"
+        ]
+       },
+       {
+        "key": "TPUB",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Blue Note Records"
+        ]
+       },
+       {
+        "key": "TRCK",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "2/14"
+        ]
+       },
+       {
+        "key": "TSRC",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "USUM72100328"
+        ]
+       },
+       {
+        "key": "TXXX:BARCODE",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "0602435689821"
+        ]
+       },
+       {
+        "key": "TXXX:MusicBrainz Album Type",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "album"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZ ALBUM URL",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZALBUMID",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "b2d4k8h8pu6zb"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZTRACKID",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "115851708"
+        ]
+       },
+       {
+        "key": "TXXX:REPLAYGAIN_TRACK_GAIN",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "-7.99 dB"
+        ]
+       },
+       {
+        "key": "TXXX:REPLAYGAIN_TRACK_PEAK",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "0.976868"
+        ]
+       },
+       {
+        "key": "TYER",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "2021"
+        ]
+       }
+      ],
+      "raw": [
+       "06d159947d9da565e3f94c92a4cea3c1ef465e771153d89dce80db1a035b42a0",
+       "0edf8fca8af09f51fe05407df13d2b9befe19ff2530a6e34058db0e994e300ce",
+       "18532f731415b5ab8f4ba635f910af64ae720f4f6832ebc9d2c143dea81a48b9",
+       "35aa76b6882b4070ad7fa5852a7f1d4e20851ba40c2ae8d6f2bd6e3b25aaa07e",
+       "532f9e32b3e9c9e7df82ac4b3cee749ae73e7bab39f5f0d78dcfacd29314ad3c",
+       "6e550f3759f84405999966aae41e9483811c7669ed33d6a7d907cb8f2eeb2363",
+       "71c17299f44fd769b9e25080a6c8c771f944598d7e47c1395afb4d94c96f9260",
+       "799f0b19f92888ad583147f81d8e79b1b3dd35dae1ca9acb87a2f2314f6d62b5",
+       "7e9164e4a0676ecec27b233f37b3ca2212145c953efa8d3f7be462c09a4e095e",
+       "a6fae98384ba645393bf058240aa4faa12f0094366b9acd35a0167392b1aa234",
+       "b761effaa2e6adc40bdcf875620e51512636f181e363d14966f6ae6020e3caf5",
+       "bdd8c9e52ecc5cdbf610be1762e801a9af409991b89cc079a961011fa06c57f7",
+       "c181b1e4b05b5319fcbbd21004efcc61de357e53f1e18a2568ffd1cb6b1298cf",
+       "d1132ddab55eafcdd1dafe1cfd1624804c9e7331a0bef331321d90c800199577",
+       "d29657f37322e765f18f7dc41dbfd063fd2358bd5bd140526e01b96914b57db7",
+       "d341c8ce7d922c97a0d717020a6ef290cfb92f4b94886f9a7938e3a9b46ff611",
+       "d7fbb6e8760df0b663ae6deccfac829251efd75eba8dc3070916cc4b566dbfd2",
+       "d91b4b19026b94c3245761cf662db27682bfc465d31946c9ff363f3547194d3f",
+       "de9ae84edaf8c8aaee472f9a0058b37ca5ff2eda1e3c4fc8b5327d368361bbad",
+       "ee2c0f8384a2915f2ba300b219c75ad50da179360fc185cbffd115633249239c"
+      ],
+      "audio": "794a33ae3e8e087d252d1af34e74f5dbbbcde7ecc448966a5217e5b715d55f15"
+     }
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [16B-44.1kHz]/03 - Begin Again (Live).mp3",
+     "type": "mp3",
+     "result": {
+      "version": {
+       "py": "int",
+       "v": 3
+      },
+      "frames": [
+       {
+        "key": "TALB",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "…‘Til We Meet Again - Live [01/1]"
+        ]
+       },
+       {
+        "key": "TCOM",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones/Emily Fiskio"
+        ]
+       },
+       {
+        "key": "TCON",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Pop / 14"
+        ]
+       },
+       {
+        "key": "TCOP",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "© 2021 Capitol Records, LLC ℗ 2021 Capitol Records, LLC"
+        ]
+       },
+       {
+        "key": "TIT2",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Begin Again (Live)"
+        ]
+       },
+       {
+        "key": "TMED",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "ALBUM"
+        ]
+       },
+       {
+        "key": "TPE1",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones"
+        ]
+       },
+       {
+        "key": "TPE2",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones"
+        ]
+       },
+       {
+        "key": "TPOS",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "1/1"
+        ]
+       },
+       {
+        "key": "TPUB",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Blue Note Records"
+        ]
+       },
+       {
+        "key": "TRCK",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "3/14"
+        ]
+       },
+       {
+        "key": "TSRC",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "USUM72100321"
+        ]
+       },
+       {
+        "key": "TXXX:BARCODE",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "0602435689821"
+        ]
+       },
+       {
+        "key": "TXXX:MusicBrainz Album Type",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "album"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZ ALBUM URL",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZALBUMID",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "b2d4k8h8pu6zb"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZTRACKID",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "115851709"
+        ]
+       },
+       {
+        "key": "TXXX:REPLAYGAIN_TRACK_GAIN",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "-6.88 dB"
+        ]
+       },
+       {
+        "key": "TXXX:REPLAYGAIN_TRACK_PEAK",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "0.974457"
+        ]
+       },
+       {
+        "key": "TYER",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "2021"
+        ]
+       }
+      ],
+      "raw": [
+       "06d159947d9da565e3f94c92a4cea3c1ef465e771153d89dce80db1a035b42a0",
+       "0edf8fca8af09f51fe05407df13d2b9befe19ff2530a6e34058db0e994e300ce",
+       "35aa76b6882b4070ad7fa5852a7f1d4e20851ba40c2ae8d6f2bd6e3b25aaa07e",
+       "532f9e32b3e9c9e7df82ac4b3cee749ae73e7bab39f5f0d78dcfacd29314ad3c",
+       "6e550f3759f84405999966aae41e9483811c7669ed33d6a7d907cb8f2eeb2363",
+       "706edd9c01ed4d9768d0bfcdafc8f4c536c210cf2c4ec992f3d8745db0746fc1",
+       "71c17299f44fd769b9e25080a6c8c771f944598d7e47c1395afb4d94c96f9260",
+       "7e7f5b471fd29960667cffa03d11a1888f4b747d6efcc4ffb3bcc9cad329aeb3",
+       "7e9164e4a0676ecec27b233f37b3ca2212145c953efa8d3f7be462c09a4e095e",
+       "b6edb762dbc341632c247944dc179c46e964d1bb0a854666434cd8784ea55258",
+       "c181b1e4b05b5319fcbbd21004efcc61de357e53f1e18a2568ffd1cb6b1298cf",
+       "d1132ddab55eafcdd1dafe1cfd1624804c9e7331a0bef331321d90c800199577",
+       "d29657f37322e765f18f7dc41dbfd063fd2358bd5bd140526e01b96914b57db7",
+       "d35b4aeb729ddcd6da9e7eacec51b64c08fc860c2306885447b4c716a3b8c1c9",
+       "d7fbb6e8760df0b663ae6deccfac829251efd75eba8dc3070916cc4b566dbfd2",
+       "d88dafdcd4575c1b4fae922468cbf24204d81112dd551f10d6dea487a440266b",
+       "d91b4b19026b94c3245761cf662db27682bfc465d31946c9ff363f3547194d3f",
+       "de9ae84edaf8c8aaee472f9a0058b37ca5ff2eda1e3c4fc8b5327d368361bbad",
+       "e6a27801f37bd8bf2bfd0598bfeeef506ef2e0d2860eaa193469a96ad10c3cd7",
+       "e7d812be31e64c1b481d51788f828356d677e1e267967157d142720a5b8e8616"
+      ],
+      "audio": "794a33ae3e8e087d252d1af34e74f5dbbbcde7ecc448966a5217e5b715d55f15"
+     }
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [16B-44.1kHz]/04 - Those Sweet Words (Live).mp3",
+     "type": "mp3",
+     "result": {
+      "version": {
+       "py": "int",
+       "v": 3
+      },
+      "frames": [
+       {
+        "key": "TALB",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "…‘Til We Meet Again - Live [01/1]"
+        ]
+       },
+       {
+        "key": "TCOM",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Lee Alexander/Richard Julian"
+        ]
+       },
+       {
+        "key": "TCON",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Pop / 14"
+        ]
+       },
+       {
+        "key": "TCOP",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "© 2021 Capitol Records, LLC ℗ 2021 Capitol Records, LLC"
+        ]
+       },
+       {
+        "key": "TIT2",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Those Sweet Words (Live)"
+        ]
+       },
+       {
+        "key": "TMED",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "ALBUM"
+        ]
+       },
+       {
+        "key": "TPE1",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones"
+        ]
+       },
+       {
+        "key": "TPE2",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones"
+        ]
+       },
+       {
+        "key": "TPOS",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "1/1"
+        ]
+       },
+       {
+        "key": "TPUB",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Blue Note Records"
+        ]
+       },
+       {
+        "key": "TRCK",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "4/14"
+        ]
+       },
+       {
+        "key": "TSRC",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "USUM72100332"
+        ]
+       },
+       {
+        "key": "TXXX:BARCODE",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "0602435689821"
+        ]
+       },
+       {
+        "key": "TXXX:MusicBrainz Album Type",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "album"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZ ALBUM URL",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZALBUMID",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "b2d4k8h8pu6zb"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZTRACKID",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "115851710"
+        ]
+       },
+       {
+        "key": "TXXX:REPLAYGAIN_TRACK_GAIN",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "-6.41 dB"
+        ]
+       },
+       {
+        "key": "TXXX:REPLAYGAIN_TRACK_PEAK",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "0.966705"
+        ]
+       },
+       {
+        "key": "TYER",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "2021"
+        ]
+       }
+      ],
+      "raw": [
+       "06d159947d9da565e3f94c92a4cea3c1ef465e771153d89dce80db1a035b42a0",
+       "0edf8fca8af09f51fe05407df13d2b9befe19ff2530a6e34058db0e994e300ce",
+       "35aa76b6882b4070ad7fa5852a7f1d4e20851ba40c2ae8d6f2bd6e3b25aaa07e",
+       "4570b358dc2a2cd0635c644f3c4fab610d348a228c1d9ac8fac922455425fb28",
+       "532f9e32b3e9c9e7df82ac4b3cee749ae73e7bab39f5f0d78dcfacd29314ad3c",
+       "6e550f3759f84405999966aae41e9483811c7669ed33d6a7d907cb8f2eeb2363",
+       "71c17299f44fd769b9e25080a6c8c771f944598d7e47c1395afb4d94c96f9260",
+       "7e9164e4a0676ecec27b233f37b3ca2212145c953efa8d3f7be462c09a4e095e",
+       "9d3200017c4dec545a13bdeee5966f7a21a83039bdd3a7eb44efc33ba31ea829",
+       "9f7127e7c2c1e02db8082a31a6f7f4c0b5cf7d9ac448f7fbdbf4110ce9ea3d0e",
+       "b3b5ba1a5d97c741a8b62c4b970f1483e4017e5b4d7cf170783443db1170d636",
+       "c181b1e4b05b5319fcbbd21004efcc61de357e53f1e18a2568ffd1cb6b1298cf",
+       "d1132ddab55eafcdd1dafe1cfd1624804c9e7331a0bef331321d90c800199577",
+       "d29657f37322e765f18f7dc41dbfd063fd2358bd5bd140526e01b96914b57db7",
+       "d7fbb6e8760df0b663ae6deccfac829251efd75eba8dc3070916cc4b566dbfd2",
+       "d91b4b19026b94c3245761cf662db27682bfc465d31946c9ff363f3547194d3f",
+       "d95b119f8bdd7fdbaf0ff91cbed6bac3b22ae0a03e0be715cf29503336b54206",
+       "de9ae84edaf8c8aaee472f9a0058b37ca5ff2eda1e3c4fc8b5327d368361bbad",
+       "dec2700b5d2a5a73ad9dc5ed5dfb7b8ff93c6e7a788109d676087cb6f8d08d24",
+       "e44653e1a3c047a3e47bfafa01aaf56ac031f066ceb6b1d082ab72cee9e33211"
+      ],
+      "audio": "794a33ae3e8e087d252d1af34e74f5dbbbcde7ecc448966a5217e5b715d55f15"
+     }
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [16B-44.1kHz]/05 - I've Got To See You Again (Live).mp3",
+     "type": "mp3",
+     "result": {
+      "version": {
+       "py": "int",
+       "v": 3
+      },
+      "frames": [
+       {
+        "key": "TALB",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "…‘Til We Meet Again - Live [01/1]"
+        ]
+       },
+       {
+        "key": "TCOM",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Jesse Harris"
+        ]
+       },
+       {
+        "key": "TCON",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Pop / 14"
+        ]
+       },
+       {
+        "key": "TCOP",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "© 2021 Capitol Records, LLC ℗ 2021 Capitol Records, LLC"
+        ]
+       },
+       {
+        "key": "TIT2",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "I've Got To See You Again (Live)"
+        ]
+       },
+       {
+        "key": "TMED",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "ALBUM"
+        ]
+       },
+       {
+        "key": "TPE1",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones"
+        ]
+       },
+       {
+        "key": "TPE2",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones"
+        ]
+       },
+       {
+        "key": "TPOS",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "1/1"
+        ]
+       },
+       {
+        "key": "TPUB",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Blue Note Records"
+        ]
+       },
+       {
+        "key": "TRCK",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "5/14"
+        ]
+       },
+       {
+        "key": "TSRC",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "USUM72100327"
+        ]
+       },
+       {
+        "key": "TXXX:BARCODE",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "0602435689821"
+        ]
+       },
+       {
+        "key": "TXXX:MusicBrainz Album Type",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "album"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZ ALBUM URL",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZALBUMID",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "b2d4k8h8pu6zb"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZTRACKID",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "115851711"
+        ]
+       },
+       {
+        "key": "TXXX:REPLAYGAIN_TRACK_GAIN",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "-6.45 dB"
+        ]
+       },
+       {
+        "key": "TXXX:REPLAYGAIN_TRACK_PEAK",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "0.977234"
+        ]
+       },
+       {
+        "key": "TYER",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "2021"
+        ]
+       }
+      ],
+      "raw": [
+       "06d159947d9da565e3f94c92a4cea3c1ef465e771153d89dce80db1a035b42a0",
+       "0edf8fca8af09f51fe05407df13d2b9befe19ff2530a6e34058db0e994e300ce",
+       "2030db05865798fba0a704d00369159e1cac7520531da0994fc3afb80a747d47",
+       "31767408835963a340aeebfe97332291b434e95b11bf6031434828f7670919aa",
+       "354b038794a338fc3a99fd19bc092f2a26ae925f1647c706603980099f6a20a8",
+       "35aa76b6882b4070ad7fa5852a7f1d4e20851ba40c2ae8d6f2bd6e3b25aaa07e",
+       "532f9e32b3e9c9e7df82ac4b3cee749ae73e7bab39f5f0d78dcfacd29314ad3c",
+       "53fc93052c5dd3adc64e1fe17c72bd92a98d267988462e323f7e01ec74d8e615",
+       "6e550f3759f84405999966aae41e9483811c7669ed33d6a7d907cb8f2eeb2363",
+       "71c17299f44fd769b9e25080a6c8c771f944598d7e47c1395afb4d94c96f9260",
+       "7e9164e4a0676ecec27b233f37b3ca2212145c953efa8d3f7be462c09a4e095e",
+       "a13c6424cc44f447238b8f9d6206be96c2df3c6c27763fd1b5130ace3f9e2645",
+       "b96a7c9fd260fb1e85a530a6aee8594680ef372be38b1534c72674daa96fb667",
+       "c181b1e4b05b5319fcbbd21004efcc61de357e53f1e18a2568ffd1cb6b1298cf",
+       "d1132ddab55eafcdd1dafe1cfd1624804c9e7331a0bef331321d90c800199577",
+       "d29657f37322e765f18f7dc41dbfd063fd2358bd5bd140526e01b96914b57db7",
+       "d7fbb6e8760df0b663ae6deccfac829251efd75eba8dc3070916cc4b566dbfd2",
+       "d873b95f432acf1e015d894402758861d115bf6639a208d207e83f060453b055",
+       "d91b4b19026b94c3245761cf662db27682bfc465d31946c9ff363f3547194d3f",
+       "de9ae84edaf8c8aaee472f9a0058b37ca5ff2eda1e3c4fc8b5327d368361bbad"
+      ],
+      "audio": "794a33ae3e8e087d252d1af34e74f5dbbbcde7ecc448966a5217e5b715d55f15"
+     }
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [16B-44.1kHz]/06 - After The Fall (Live).mp3",
+     "type": "mp3",
+     "result": {
+      "version": {
+       "py": "int",
+       "v": 3
+      },
+      "frames": [
+       {
+        "key": "TALB",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "…‘Til We Meet Again - Live [01/1]"
+        ]
+       },
+       {
+        "key": "TCOM",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones/Brian Burton"
+        ]
+       },
+       {
+        "key": "TCON",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Pop / 14"
+        ]
+       },
+       {
+        "key": "TCOP",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "© 2021 Capitol Records, LLC ℗ 2021 Capitol Records, LLC"
+        ]
+       },
+       {
+        "key": "TIT2",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "After The Fall (Live)"
+        ]
+       },
+       {
+        "key": "TMED",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "ALBUM"
+        ]
+       },
+       {
+        "key": "TPE1",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones"
+        ]
+       },
+       {
+        "key": "TPE2",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones"
+        ]
+       },
+       {
+        "key": "TPOS",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "1/1"
+        ]
+       },
+       {
+        "key": "TPUB",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Blue Note Records"
+        ]
+       },
+       {
+        "key": "TRCK",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "6/14"
+        ]
+       },
+       {
+        "key": "TSRC",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "USUM72100324"
+        ]
+       },
+       {
+        "key": "TXXX:BARCODE",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "0602435689821"
+        ]
+       },
+       {
+        "key": "TXXX:MusicBrainz Album Type",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "album"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZ ALBUM URL",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZALBUMID",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "b2d4k8h8pu6zb"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZTRACKID",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "115851712"
+        ]
+       },
+       {
+        "key": "TXXX:REPLAYGAIN_TRACK_GAIN",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "-7.05 dB"
+        ]
+       },
+       {
+        "key": "TXXX:REPLAYGAIN_TRACK_PEAK",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "0.983673"
+        ]
+       },
+       {
+        "key": "TYER",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "2021"
+        ]
+       }
+      ],
+      "raw": [
+       "06d159947d9da565e3f94c92a4cea3c1ef465e771153d89dce80db1a035b42a0",
+       "0edf8fca8af09f51fe05407df13d2b9befe19ff2530a6e34058db0e994e300ce",
+       "106ef30c340fc0ccd01fe392fb1ec5533a8faabc186d8007d8d8a94a6d9b0e93",
+       "35aa76b6882b4070ad7fa5852a7f1d4e20851ba40c2ae8d6f2bd6e3b25aaa07e",
+       "532f9e32b3e9c9e7df82ac4b3cee749ae73e7bab39f5f0d78dcfacd29314ad3c",
+       "5f889952659d0fc9d9d3ec61b7cc7a38f35fcdc58a03a727ea0bf4b29ceab23e",
+       "6e550f3759f84405999966aae41e9483811c7669ed33d6a7d907cb8f2eeb2363",
+       "71c17299f44fd769b9e25080a6c8c771f944598d7e47c1395afb4d94c96f9260",
+       "7e9164e4a0676ecec27b233f37b3ca2212145c953efa8d3f7be462c09a4e095e",
+       "8cc31d5352e2f3f7c5de690ffb49b236400f7526285c71869b7c04d7d017cceb",
+       "951470a76cd2b7d38cabc3073e8c9b96d49606bfe69d87e965edd1f53042ae96",
+       "c181b1e4b05b5319fcbbd21004efcc61de357e53f1e18a2568ffd1cb6b1298cf",
+       "c985eda47154ed8c08a22c0b16a81ddd5ca359b44ea8539b6beceeabf8a30565",
+       "cae150f5ac86051f612ec72c4e7b5847e0e9670cbdcae1df64c397005870cdff",
+       "d1132ddab55eafcdd1dafe1cfd1624804c9e7331a0bef331321d90c800199577",
+       "d29657f37322e765f18f7dc41dbfd063fd2358bd5bd140526e01b96914b57db7",
+       "d7fbb6e8760df0b663ae6deccfac829251efd75eba8dc3070916cc4b566dbfd2",
+       "d91b4b19026b94c3245761cf662db27682bfc465d31946c9ff363f3547194d3f",
+       "de9ae84edaf8c8aaee472f9a0058b37ca5ff2eda1e3c4fc8b5327d368361bbad",
+       "f6de6fc364a43c61dad9ad3269a11dcbfa7b4b7b7130d27cf111bfcd293a6b64"
+      ],
+      "audio": "794a33ae3e8e087d252d1af34e74f5dbbbcde7ecc448966a5217e5b715d55f15"
+     }
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [16B-44.1kHz]/07 - I'll Be Gone (Live).mp3",
+     "type": "mp3",
+     "result": {
+      "version": {
+       "py": "int",
+       "v": 3
+      },
+      "frames": [
+       {
+        "key": "TALB",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "…‘Til We Meet Again - Live [01/1]"
+        ]
+       },
+       {
+        "key": "TCOM",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Pete Remm"
+        ]
+       },
+       {
+        "key": "TCON",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Pop / 14"
+        ]
+       },
+       {
+        "key": "TCOP",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "© 2021 Capitol Records, LLC ℗ 2021 Capitol Records, LLC"
+        ]
+       },
+       {
+        "key": "TIT2",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "I'll Be Gone (Live)"
+        ]
+       },
+       {
+        "key": "TMED",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "ALBUM"
+        ]
+       },
+       {
+        "key": "TPE1",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones"
+        ]
+       },
+       {
+        "key": "TPE2",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones"
+        ]
+       },
+       {
+        "key": "TPOS",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "1/1"
+        ]
+       },
+       {
+        "key": "TPUB",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Blue Note Records"
+        ]
+       },
+       {
+        "key": "TRCK",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "7/14"
+        ]
+       },
+       {
+        "key": "TSRC",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "USUM72100325"
+        ]
+       },
+       {
+        "key": "TXXX:BARCODE",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "0602435689821"
+        ]
+       },
+       {
+        "key": "TXXX:MusicBrainz Album Type",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "album"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZ ALBUM URL",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZALBUMID",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "b2d4k8h8pu6zb"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZTRACKID",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "115851713"
+        ]
+       },
+       {
+        "key": "TXXX:REPLAYGAIN_TRACK_GAIN",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "-7.28 dB"
+        ]
+       },
+       {
+        "key": "TXXX:REPLAYGAIN_TRACK_PEAK",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "0.989471"
+        ]
+       },
+       {
+        "key": "TYER",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "2021"
+        ]
+       }
+      ],
+      "raw": [
+       "06d159947d9da565e3f94c92a4cea3c1ef465e771153d89dce80db1a035b42a0",
+       "0edf8fca8af09f51fe05407df13d2b9befe19ff2530a6e34058db0e994e300ce",
+       "35aa76b6882b4070ad7fa5852a7f1d4e20851ba40c2ae8d6f2bd6e3b25aaa07e",
+       "3d1ecd4e0f426982cca104e612b12459e806c301412db54135dce4ae703d208c",
+       "482a437b0dd1381983196af643e86eac46e058d7b4629198f71e5d313869d371",
+       "4d4731c6691ae22d4ad16d30994ae066a5c1fbbcf59c5796976dc342a074279d",
+       "532f9e32b3e9c9e7df82ac4b3cee749ae73e7bab39f5f0d78dcfacd29314ad3c",
+       "6e550f3759f84405999966aae41e9483811c7669ed33d6a7d907cb8f2eeb2363",
+       "6ef3023145f514adc80c2f3cb67101f168d0ee1dc0c37ea36e372fc46ef84d05",
+       "71c17299f44fd769b9e25080a6c8c771f944598d7e47c1395afb4d94c96f9260",
+       "7e9164e4a0676ecec27b233f37b3ca2212145c953efa8d3f7be462c09a4e095e",
+       "99afdd6ccbef30cd6be9661306b304cdf9dfc3a20df49b9c1839eceb5e39b590",
+       "c181b1e4b05b5319fcbbd21004efcc61de357e53f1e18a2568ffd1cb6b1298cf",
+       "cc4d49961ffb17802095a4f181f558be4cf58a96f041e3da02c61b0c9c4a6a8b",
+       "d1132ddab55eafcdd1dafe1cfd1624804c9e7331a0bef331321d90c800199577",
+       "d29657f37322e765f18f7dc41dbfd063fd2358bd5bd140526e01b96914b57db7",
+       "d7fbb6e8760df0b663ae6deccfac829251efd75eba8dc3070916cc4b566dbfd2",
+       "d91b4b19026b94c3245761cf662db27682bfc465d31946c9ff363f3547194d3f",
+       "de9ae84edaf8c8aaee472f9a0058b37ca5ff2eda1e3c4fc8b5327d368361bbad",
+       "edc76a590901e6d4a09c23e283b1f8d9fe316326c939d938a01607363372d249"
+      ],
+      "audio": "794a33ae3e8e087d252d1af34e74f5dbbbcde7ecc448966a5217e5b715d55f15"
+     }
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [16B-44.1kHz]/08 - Just A Little Bit (Live).mp3",
+     "type": "mp3",
+     "result": {
+      "version": {
+       "py": "int",
+       "v": 3
+      },
+      "frames": [
+       {
+        "key": "TALB",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "…‘Til We Meet Again - Live [01/1]"
+        ]
+       },
+       {
+        "key": "TCOM",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones/Brian Blade/Sarah Oda/Christopher Thomas"
+        ]
+       },
+       {
+        "key": "TCON",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Pop / 14"
+        ]
+       },
+       {
+        "key": "TCOP",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "© 2021 Capitol Records, LLC ℗ 2021 Capitol Records, LLC"
+        ]
+       },
+       {
+        "key": "TIT2",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Just A Little Bit (Live)"
+        ]
+       },
+       {
+        "key": "TMED",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "ALBUM"
+        ]
+       },
+       {
+        "key": "TPE1",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones"
+        ]
+       },
+       {
+        "key": "TPE2",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones"
+        ]
+       },
+       {
+        "key": "TPOS",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "1/1"
+        ]
+       },
+       {
+        "key": "TPUB",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Blue Note Records"
+        ]
+       },
+       {
+        "key": "TRCK",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "8/14"
+        ]
+       },
+       {
+        "key": "TSRC",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "USUM72100333"
+        ]
+       },
+       {
+        "key": "TXXX:BARCODE",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "0602435689821"
+        ]
+       },
+       {
+        "key": "TXXX:MusicBrainz Album Type",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "album"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZ ALBUM URL",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZALBUMID",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "b2d4k8h8pu6zb"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZTRACKID",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "115851714"
+        ]
+       },
+       {
+        "key": "TXXX:REPLAYGAIN_TRACK_GAIN",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "-7.54 dB"
+        ]
+       },
+       {
+        "key": "TXXX:REPLAYGAIN_TRACK_PEAK",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "0.966431"
+        ]
+       },
+       {
+        "key": "TYER",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "2021"
+        ]
+       }
+      ],
+      "raw": [
+       "06d159947d9da565e3f94c92a4cea3c1ef465e771153d89dce80db1a035b42a0",
+       "0edf8fca8af09f51fe05407df13d2b9befe19ff2530a6e34058db0e994e300ce",
+       "200e2f27698cc7d3ed3140cb222df872b37a0a01ec565cb93b7059004075c311",
+       "2ac9e659fd10b46a47e2392ba63f9133bf96f6f1910039f13470c44c7103a5c2",
+       "35aa76b6882b4070ad7fa5852a7f1d4e20851ba40c2ae8d6f2bd6e3b25aaa07e",
+       "532f9e32b3e9c9e7df82ac4b3cee749ae73e7bab39f5f0d78dcfacd29314ad3c",
+       "6e550f3759f84405999966aae41e9483811c7669ed33d6a7d907cb8f2eeb2363",
+       "71c17299f44fd769b9e25080a6c8c771f944598d7e47c1395afb4d94c96f9260",
+       "7e9164e4a0676ecec27b233f37b3ca2212145c953efa8d3f7be462c09a4e095e",
+       "7f00ea57044569180d9f0ec56a5f6505b550a20d04fb021bdf29fc5427d032b8",
+       "80ad3541daa0c4cc5f824792c5e91511f27bdfe1547dc11c7cf4ab1feb528fbe",
+       "91f72ff88e2591d45e55d7df894259562c9e94fc9763b073c296ebe530434993",
+       "aa47717109bc01ee436d7c921f84bae95e9923bc9f6a49a776301e78b4adda15",
+       "c181b1e4b05b5319fcbbd21004efcc61de357e53f1e18a2568ffd1cb6b1298cf",
+       "ca2ea55bb854d7d1503ab0da55c06d0ff16288bbbd0ceee3903917689e37b689",
+       "d1132ddab55eafcdd1dafe1cfd1624804c9e7331a0bef331321d90c800199577",
+       "d29657f37322e765f18f7dc41dbfd063fd2358bd5bd140526e01b96914b57db7",
+       "d7fbb6e8760df0b663ae6deccfac829251efd75eba8dc3070916cc4b566dbfd2",
+       "d91b4b19026b94c3245761cf662db27682bfc465d31946c9ff363f3547194d3f",
+       "de9ae84edaf8c8aaee472f9a0058b37ca5ff2eda1e3c4fc8b5327d368361bbad"
+      ],
+      "audio": "794a33ae3e8e087d252d1af34e74f5dbbbcde7ecc448966a5217e5b715d55f15"
+     }
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [16B-44.1kHz]/09 - Falling (Live).mp3",
+     "type": "mp3",
+     "result": {
+      "version": {
+       "py": "int",
+       "v": 3
+      },
+      "frames": [
+       {
+        "key": "TALB",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "…‘Til We Meet Again - Live [01/1]"
+        ]
+       },
+       {
+        "key": "TCOM",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones/Rodrigo Amarante"
+        ]
+       },
+       {
+        "key": "TCON",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Pop / 14"
+        ]
+       },
+       {
+        "key": "TCOP",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "© 2021 Capitol Records, LLC ℗ 2021 Capitol Records, LLC"
+        ]
+       },
+       {
+        "key": "TIT2",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Falling (Live)"
+        ]
+       },
+       {
+        "key": "TMED",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "ALBUM"
+        ]
+       },
+       {
+        "key": "TPE1",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones"
+        ]
+       },
+       {
+        "key": "TPE2",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones"
+        ]
+       },
+       {
+        "key": "TPOS",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "1/1"
+        ]
+       },
+       {
+        "key": "TPUB",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Blue Note Records"
+        ]
+       },
+       {
+        "key": "TRCK",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "9/14"
+        ]
+       },
+       {
+        "key": "TSRC",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "USUM72100323"
+        ]
+       },
+       {
+        "key": "TXXX:BARCODE",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "0602435689821"
+        ]
+       },
+       {
+        "key": "TXXX:MusicBrainz Album Type",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "album"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZ ALBUM URL",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZALBUMID",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "b2d4k8h8pu6zb"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZTRACKID",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "115851715"
+        ]
+       },
+       {
+        "key": "TXXX:REPLAYGAIN_TRACK_GAIN",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "-5.71 dB"
+        ]
+       },
+       {
+        "key": "TXXX:REPLAYGAIN_TRACK_PEAK",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "1"
+        ]
+       },
+       {
+        "key": "TYER",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "2021"
+        ]
+       }
+      ],
+      "raw": [
+       "02e64f95c2a29a15220834d5c9cc52d4f6669f11fd233875ff723d2e16d3775a",
+       "054c58aadc8090402bccc3f2422a2a6b2dcffc71980fb92e394fbbe5fac17c33",
+       "06d159947d9da565e3f94c92a4cea3c1ef465e771153d89dce80db1a035b42a0",
+       "0edf8fca8af09f51fe05407df13d2b9befe19ff2530a6e34058db0e994e300ce",
+       "35aa76b6882b4070ad7fa5852a7f1d4e20851ba40c2ae8d6f2bd6e3b25aaa07e",
+       "3c4e3aa5b6c36a888d111b1c0e03de7ff3fbf6073d16ac06fcbf7a477ee6763a",
+       "507347ec36f48fe37abc1ea1cb30d1c4f018b13acb86c212e6b92368643319ff",
+       "532f9e32b3e9c9e7df82ac4b3cee749ae73e7bab39f5f0d78dcfacd29314ad3c",
+       "6e550f3759f84405999966aae41e9483811c7669ed33d6a7d907cb8f2eeb2363",
+       "71c17299f44fd769b9e25080a6c8c771f944598d7e47c1395afb4d94c96f9260",
+       "7d98203d284d15e449127004f81aeafcc7f7b8fc036c43148d8a1bf74869e56e",
+       "7e9164e4a0676ecec27b233f37b3ca2212145c953efa8d3f7be462c09a4e095e",
+       "c181b1e4b05b5319fcbbd21004efcc61de357e53f1e18a2568ffd1cb6b1298cf",
+       "cb6a0d3b3e9c3f11469db4f6e361b5cda4875b4972868665960cc8e98067b177",
+       "cc1d0e0056869a767cd301c1e72e68b6446347c932d82f8dcda07881be5ac124",
+       "d1132ddab55eafcdd1dafe1cfd1624804c9e7331a0bef331321d90c800199577",
+       "d29657f37322e765f18f7dc41dbfd063fd2358bd5bd140526e01b96914b57db7",
+       "d7fbb6e8760df0b663ae6deccfac829251efd75eba8dc3070916cc4b566dbfd2",
+       "d91b4b19026b94c3245761cf662db27682bfc465d31946c9ff363f3547194d3f",
+       "de9ae84edaf8c8aaee472f9a0058b37ca5ff2eda1e3c4fc8b5327d368361bbad"
+      ],
+      "audio": "794a33ae3e8e087d252d1af34e74f5dbbbcde7ecc448966a5217e5b715d55f15"
+     }
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [16B-44.1kHz]/10 - Tragedy (Live).mp3",
+     "type": "mp3",
+     "result": {
+      "version": {
+       "py": "int",
+       "v": 3
+      },
+      "frames": [
+       {
+        "key": "TALB",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "…‘Til We Meet Again - Live [01/1]"
+        ]
+       },
+       {
+        "key": "TCOM",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones/Sarah Oda"
+        ]
+       },
+       {
+        "key": "TCON",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Pop / 14"
+        ]
+       },
+       {
+        "key": "TCOP",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "© 2021 Capitol Records, LLC ℗ 2021 Capitol Records, LLC"
+        ]
+       },
+       {
+        "key": "TIT2",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Tragedy (Live)"
+        ]
+       },
+       {
+        "key": "TMED",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "ALBUM"
+        ]
+       },
+       {
+        "key": "TPE1",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones"
+        ]
+       },
+       {
+        "key": "TPE2",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones"
+        ]
+       },
+       {
+        "key": "TPOS",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "1/1"
+        ]
+       },
+       {
+        "key": "TPUB",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Blue Note Records"
+        ]
+       },
+       {
+        "key": "TRCK",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "10/14"
+        ]
+       },
+       {
+        "key": "TSRC",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "USUM72100334"
+        ]
+       },
+       {
+        "key": "TXXX:BARCODE",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "0602435689821"
+        ]
+       },
+       {
+        "key": "TXXX:MusicBrainz Album Type",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "album"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZ ALBUM URL",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZALBUMID",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "b2d4k8h8pu6zb"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZTRACKID",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "115851716"
+        ]
+       },
+       {
+        "key": "TXXX:REPLAYGAIN_TRACK_GAIN",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "-7.02 dB"
+        ]
+       },
+       {
+        "key": "TXXX:REPLAYGAIN_TRACK_PEAK",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "0.9888"
+        ]
+       },
+       {
+        "key": "TYER",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "2021"
+        ]
+       }
+      ],
+      "raw": [
+       "06d159947d9da565e3f94c92a4cea3c1ef465e771153d89dce80db1a035b42a0",
+       "0edf8fca8af09f51fe05407df13d2b9befe19ff2530a6e34058db0e994e300ce",
+       "19cd78e125e0b19e33f506863c6a1c9a20a8c0e1cf9318fc0a7c1602e949abe5",
+       "274500cdf0a14d8d4cb88bce6c8d0c7dae2e19a83f9ad48e709ee50b07595cdb",
+       "34acd9d16bd1e7ef198f6fd93e7a0b1c8a363b5d43bf2f0814dc20b38ddd18b2",
+       "35aa76b6882b4070ad7fa5852a7f1d4e20851ba40c2ae8d6f2bd6e3b25aaa07e",
+       "532f9e32b3e9c9e7df82ac4b3cee749ae73e7bab39f5f0d78dcfacd29314ad3c",
+       "663cc55879ca73faa49deb5afd3577a28112f4dcc02813a37b0367d7812196ec",
+       "6e550f3759f84405999966aae41e9483811c7669ed33d6a7d907cb8f2eeb2363",
+       "71c17299f44fd769b9e25080a6c8c771f944598d7e47c1395afb4d94c96f9260",
+       "7e9164e4a0676ecec27b233f37b3ca2212145c953efa8d3f7be462c09a4e095e",
+       "8d3e49d3ad639fffe4017eece2c01f3551869fb58ec2fae82b4d7a6a96e29b88",
+       "c181b1e4b05b5319fcbbd21004efcc61de357e53f1e18a2568ffd1cb6b1298cf",
+       "d1132ddab55eafcdd1dafe1cfd1624804c9e7331a0bef331321d90c800199577",
+       "d29657f37322e765f18f7dc41dbfd063fd2358bd5bd140526e01b96914b57db7",
+       "d7fbb6e8760df0b663ae6deccfac829251efd75eba8dc3070916cc4b566dbfd2",
+       "d91b4b19026b94c3245761cf662db27682bfc465d31946c9ff363f3547194d3f",
+       "de9ae84edaf8c8aaee472f9a0058b37ca5ff2eda1e3c4fc8b5327d368361bbad",
+       "ea6b3a18e80e3f4d3ea24e9bf64499e618e34c43a28f2b62ec4e7918a06fd1c6",
+       "ffce0fd864a4a7655d59e3249053e54ab94e24499a29ae81d8420301bdc27aff"
+      ],
+      "audio": "794a33ae3e8e087d252d1af34e74f5dbbbcde7ecc448966a5217e5b715d55f15"
+     }
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [16B-44.1kHz]/11 - Sunrise (Live).mp3",
+     "type": "mp3",
+     "result": {
+      "version": {
+       "py": "int",
+       "v": 3
+      },
+      "frames": [
+       {
+        "key": "TALB",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "…‘Til We Meet Again - Live [01/1]"
+        ]
+       },
+       {
+        "key": "TCOM",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones/Lee Alexander"
+        ]
+       },
+       {
+        "key": "TCON",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Pop / 14"
+        ]
+       },
+       {
+        "key": "TCOP",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "© 2021 Capitol Records, LLC ℗ 2021 Capitol Records, LLC"
+        ]
+       },
+       {
+        "key": "TIT2",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Sunrise (Live)"
+        ]
+       },
+       {
+        "key": "TMED",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "ALBUM"
+        ]
+       },
+       {
+        "key": "TPE1",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones"
+        ]
+       },
+       {
+        "key": "TPE2",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones"
+        ]
+       },
+       {
+        "key": "TPOS",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "1/1"
+        ]
+       },
+       {
+        "key": "TPUB",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Blue Note Records"
+        ]
+       },
+       {
+        "key": "TRCK",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "11/14"
+        ]
+       },
+       {
+        "key": "TSRC",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "USUM72100331"
+        ]
+       },
+       {
+        "key": "TXXX:BARCODE",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "0602435689821"
+        ]
+       },
+       {
+        "key": "TXXX:MusicBrainz Album Type",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "album"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZ ALBUM URL",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZALBUMID",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "b2d4k8h8pu6zb"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZTRACKID",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "115851717"
+        ]
+       },
+       {
+        "key": "TXXX:REPLAYGAIN_TRACK_GAIN",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "-7.25 dB"
+        ]
+       },
+       {
+        "key": "TXXX:REPLAYGAIN_TRACK_PEAK",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "0.965118"
+        ]
+       },
+       {
+        "key": "TYER",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "2021"
+        ]
+       }
+      ],
+      "raw": [
+       "02081ca2913f9fad746e32e7e282eaafb8143b4f471e51d8278ed661347df812",
+       "06d159947d9da565e3f94c92a4cea3c1ef465e771153d89dce80db1a035b42a0",
+       "09e8f321f0194fa5cddf1056795db2d4db01610534a0db6e6f125193f9a67a0f",
+       "0edf8fca8af09f51fe05407df13d2b9befe19ff2530a6e34058db0e994e300ce",
+       "1413fdf6b3de861a7be5ff0af1e74135f56602f4e980591700c4d6a78a63939c",
+       "35aa76b6882b4070ad7fa5852a7f1d4e20851ba40c2ae8d6f2bd6e3b25aaa07e",
+       "496192a3435cdc6ffc58b68136089803285ad3dbc7992e28d5a66b864a32dc8f",
+       "532f9e32b3e9c9e7df82ac4b3cee749ae73e7bab39f5f0d78dcfacd29314ad3c",
+       "6e550f3759f84405999966aae41e9483811c7669ed33d6a7d907cb8f2eeb2363",
+       "71c17299f44fd769b9e25080a6c8c771f944598d7e47c1395afb4d94c96f9260",
+       "7e9164e4a0676ecec27b233f37b3ca2212145c953efa8d3f7be462c09a4e095e",
+       "c181b1e4b05b5319fcbbd21004efcc61de357e53f1e18a2568ffd1cb6b1298cf",
+       "d1132ddab55eafcdd1dafe1cfd1624804c9e7331a0bef331321d90c800199577",
+       "d29657f37322e765f18f7dc41dbfd063fd2358bd5bd140526e01b96914b57db7",
+       "d539a949b2e0cfa25baf0468e3965cebbf9c4de677f7b400899586d3be1a4fd9",
+       "d7fbb6e8760df0b663ae6deccfac829251efd75eba8dc3070916cc4b566dbfd2",
+       "d91b4b19026b94c3245761cf662db27682bfc465d31946c9ff363f3547194d3f",
+       "de9ae84edaf8c8aaee472f9a0058b37ca5ff2eda1e3c4fc8b5327d368361bbad",
+       "e04b1acd174d479b43e95df171d1faba33ffafc4c8b9b64231de0a2a32e56e6a",
+       "fc0474527a66335aaf63e1880b6eca8889c1cfe158d4d473945b7d5426f2248c"
+      ],
+      "audio": "794a33ae3e8e087d252d1af34e74f5dbbbcde7ecc448966a5217e5b715d55f15"
+     }
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [16B-44.1kHz]/12 - Flipside (Live).mp3",
+     "type": "mp3",
+     "result": {
+      "version": {
+       "py": "int",
+       "v": 3
+      },
+      "frames": [
+       {
+        "key": "TALB",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "…‘Til We Meet Again - Live [01/1]"
+        ]
+       },
+       {
+        "key": "TCOM",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones/Pete Remm"
+        ]
+       },
+       {
+        "key": "TCON",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Pop / 14"
+        ]
+       },
+       {
+        "key": "TCOP",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "© 2021 Capitol Records, LLC ℗ 2021 Capitol Records, LLC"
+        ]
+       },
+       {
+        "key": "TIT2",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Flipside (Live)"
+        ]
+       },
+       {
+        "key": "TMED",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "ALBUM"
+        ]
+       },
+       {
+        "key": "TPE1",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones"
+        ]
+       },
+       {
+        "key": "TPE2",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones"
+        ]
+       },
+       {
+        "key": "TPOS",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "1/1"
+        ]
+       },
+       {
+        "key": "TPUB",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Blue Note Records"
+        ]
+       },
+       {
+        "key": "TRCK",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "12/14"
+        ]
+       },
+       {
+        "key": "TSRC",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "USUM72100330"
+        ]
+       },
+       {
+        "key": "TXXX:BARCODE",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "0602435689821"
+        ]
+       },
+       {
+        "key": "TXXX:MusicBrainz Album Type",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "album"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZ ALBUM URL",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZALBUMID",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "b2d4k8h8pu6zb"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZTRACKID",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "115851718"
+        ]
+       },
+       {
+        "key": "TXXX:REPLAYGAIN_TRACK_GAIN",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "-7.37 dB"
+        ]
+       },
+       {
+        "key": "TXXX:REPLAYGAIN_TRACK_PEAK",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "0.998016"
+        ]
+       },
+       {
+        "key": "TYER",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "2021"
+        ]
+       }
+      ],
+      "raw": [
+       "06d159947d9da565e3f94c92a4cea3c1ef465e771153d89dce80db1a035b42a0",
+       "0a3c5e1f585c5002ada47dcd3e97406f8db5931df9600454ec71de2cb7dbfe52",
+       "0edf8fca8af09f51fe05407df13d2b9befe19ff2530a6e34058db0e994e300ce",
+       "35aa76b6882b4070ad7fa5852a7f1d4e20851ba40c2ae8d6f2bd6e3b25aaa07e",
+       "3ce917f187842668a00d2643cf25ff23023b0ea94f933cd43058f1b8e0f7aca3",
+       "532f9e32b3e9c9e7df82ac4b3cee749ae73e7bab39f5f0d78dcfacd29314ad3c",
+       "6e550f3759f84405999966aae41e9483811c7669ed33d6a7d907cb8f2eeb2363",
+       "71c17299f44fd769b9e25080a6c8c771f944598d7e47c1395afb4d94c96f9260",
+       "7e9164e4a0676ecec27b233f37b3ca2212145c953efa8d3f7be462c09a4e095e",
+       "838d7abdf8160032260579fc4e4ea903069bbbff110bf43bc2451a40deaa7262",
+       "c181b1e4b05b5319fcbbd21004efcc61de357e53f1e18a2568ffd1cb6b1298cf",
+       "c258b04f5f38f5035ad4df629ed33de5e5d6358281e7f03f47ed57e2f181149d",
+       "c419b4079746a131199584ebb6b5f06d9de0b1fe61280ffe5eebe51a9cdaa971",
+       "d1132ddab55eafcdd1dafe1cfd1624804c9e7331a0bef331321d90c800199577",
+       "d1fd5f7a2b4501ac9e3d353b43e1c91c84a27ca173223a57bc7f0b085532fcfd",
+       "d29657f37322e765f18f7dc41dbfd063fd2358bd5bd140526e01b96914b57db7",
+       "d7fbb6e8760df0b663ae6deccfac829251efd75eba8dc3070916cc4b566dbfd2",
+       "d91b4b19026b94c3245761cf662db27682bfc465d31946c9ff363f3547194d3f",
+       "de9ae84edaf8c8aaee472f9a0058b37ca5ff2eda1e3c4fc8b5327d368361bbad",
+       "e05aeee7d3b7d0d001276d5418754868780f40cf3fc711c73146de3fa9499112"
+      ],
+      "audio": "794a33ae3e8e087d252d1af34e74f5dbbbcde7ecc448966a5217e5b715d55f15"
+     }
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [16B-44.1kHz]/13 - Don't Know Why (Live).mp3",
+     "type": "mp3",
+     "result": {
+      "version": {
+       "py": "int",
+       "v": 3
+      },
+      "frames": [
+       {
+        "key": "TALB",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "…‘Til We Meet Again - Live [01/1]"
+        ]
+       },
+       {
+        "key": "TCOM",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Jesse Harris"
+        ]
+       },
+       {
+        "key": "TCON",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Pop / 14"
+        ]
+       },
+       {
+        "key": "TCOP",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "© 2021 Capitol Records, LLC ℗ 2021 Capitol Records, LLC"
+        ]
+       },
+       {
+        "key": "TIT2",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Don't Know Why (Live)"
+        ]
+       },
+       {
+        "key": "TMED",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "ALBUM"
+        ]
+       },
+       {
+        "key": "TPE1",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones"
+        ]
+       },
+       {
+        "key": "TPE2",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones"
+        ]
+       },
+       {
+        "key": "TPOS",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "1/1"
+        ]
+       },
+       {
+        "key": "TPUB",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Blue Note Records"
+        ]
+       },
+       {
+        "key": "TRCK",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "13/14"
+        ]
+       },
+       {
+        "key": "TSRC",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "USUM72100329"
+        ]
+       },
+       {
+        "key": "TXXX:BARCODE",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "0602435689821"
+        ]
+       },
+       {
+        "key": "TXXX:MusicBrainz Album Type",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "album"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZ ALBUM URL",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZALBUMID",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "b2d4k8h8pu6zb"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZTRACKID",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "115851719"
+        ]
+       },
+       {
+        "key": "TXXX:REPLAYGAIN_TRACK_GAIN",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "-8.19 dB"
+        ]
+       },
+       {
+        "key": "TXXX:REPLAYGAIN_TRACK_PEAK",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "0.977814"
+        ]
+       },
+       {
+        "key": "TYER",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "2021"
+        ]
+       }
+      ],
+      "raw": [
+       "06d159947d9da565e3f94c92a4cea3c1ef465e771153d89dce80db1a035b42a0",
+       "0edf8fca8af09f51fe05407df13d2b9befe19ff2530a6e34058db0e994e300ce",
+       "2030db05865798fba0a704d00369159e1cac7520531da0994fc3afb80a747d47",
+       "35aa76b6882b4070ad7fa5852a7f1d4e20851ba40c2ae8d6f2bd6e3b25aaa07e",
+       "382b0195e019ae24d304df4c9b9ec8757216b8d7518e536947c7d214838bb4b1",
+       "532f9e32b3e9c9e7df82ac4b3cee749ae73e7bab39f5f0d78dcfacd29314ad3c",
+       "59bd49de095ec8b19f75e7496038f96d1ddba9348261525393819e70fb648e3f",
+       "6e550f3759f84405999966aae41e9483811c7669ed33d6a7d907cb8f2eeb2363",
+       "71c17299f44fd769b9e25080a6c8c771f944598d7e47c1395afb4d94c96f9260",
+       "7e9164e4a0676ecec27b233f37b3ca2212145c953efa8d3f7be462c09a4e095e",
+       "a113a1cef2dcaf44a66d4f84464664981a9625defe8cf2d2507e2f887f2e4a8a",
+       "b3a172ab8cf2cc8dd254fa22a00eb17865606fe0fe7f6e0a9d39a8c4c4406403",
+       "c181b1e4b05b5319fcbbd21004efcc61de357e53f1e18a2568ffd1cb6b1298cf",
+       "d1132ddab55eafcdd1dafe1cfd1624804c9e7331a0bef331321d90c800199577",
+       "d29657f37322e765f18f7dc41dbfd063fd2358bd5bd140526e01b96914b57db7",
+       "d7fbb6e8760df0b663ae6deccfac829251efd75eba8dc3070916cc4b566dbfd2",
+       "d91b4b19026b94c3245761cf662db27682bfc465d31946c9ff363f3547194d3f",
+       "dac7bdf5e3d03d3c00b43eba543b004d903dec723e1dd2c8b4a5ff345a036e62",
+       "de9ae84edaf8c8aaee472f9a0058b37ca5ff2eda1e3c4fc8b5327d368361bbad",
+       "fe22b629766862139c6226e1e432a52b6b520fc051e9cfceb0052a1dd52836b1"
+      ],
+      "audio": "794a33ae3e8e087d252d1af34e74f5dbbbcde7ecc448966a5217e5b715d55f15"
+     }
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [16B-44.1kHz]/14 - Black Hole Sun (Live).mp3",
+     "type": "mp3",
+     "result": {
+      "version": {
+       "py": "int",
+       "v": 3
+      },
+      "frames": [
+       {
+        "key": "TALB",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "…‘Til We Meet Again - Live [01/1]"
+        ]
+       },
+       {
+        "key": "TCOM",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Chris Cornell"
+        ]
+       },
+       {
+        "key": "TCON",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Pop / 14"
+        ]
+       },
+       {
+        "key": "TCOP",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "© 2021 Capitol Records, LLC ℗ 2021 Capitol Records, LLC"
+        ]
+       },
+       {
+        "key": "TIT2",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Black Hole Sun (Live)"
+        ]
+       },
+       {
+        "key": "TMED",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "ALBUM"
+        ]
+       },
+       {
+        "key": "TPE1",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones"
+        ]
+       },
+       {
+        "key": "TPE2",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Norah Jones"
+        ]
+       },
+       {
+        "key": "TPOS",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "1/1"
+        ]
+       },
+       {
+        "key": "TPUB",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "Blue Note Records"
+        ]
+       },
+       {
+        "key": "TRCK",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "14/14"
+        ]
+       },
+       {
+        "key": "TSRC",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "USUM72100322"
+        ]
+       },
+       {
+        "key": "TXXX:BARCODE",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "0602435689821"
+        ]
+       },
+       {
+        "key": "TXXX:MusicBrainz Album Type",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "album"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZ ALBUM URL",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "https://www.qobuz.com/album/til-we-meet-again/b2d4k8h8pu6zb"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZALBUMID",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "b2d4k8h8pu6zb"
+        ]
+       },
+       {
+        "key": "TXXX:QOBUZTRACKID",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "115851720"
+        ]
+       },
+       {
+        "key": "TXXX:REPLAYGAIN_TRACK_GAIN",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "-6.15 dB"
+        ]
+       },
+       {
+        "key": "TXXX:REPLAYGAIN_TRACK_PEAK",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "1"
+        ]
+       },
+       {
+        "key": "TYER",
+        "encoding": {
+         "py": "int",
+         "v": 1
+        },
+        "text": [
+         "2021"
+        ]
+       }
+      ],
+      "raw": [
+       "054c58aadc8090402bccc3f2422a2a6b2dcffc71980fb92e394fbbe5fac17c33",
+       "06d159947d9da565e3f94c92a4cea3c1ef465e771153d89dce80db1a035b42a0",
+       "0edf8fca8af09f51fe05407df13d2b9befe19ff2530a6e34058db0e994e300ce",
+       "35aa76b6882b4070ad7fa5852a7f1d4e20851ba40c2ae8d6f2bd6e3b25aaa07e",
+       "532f9e32b3e9c9e7df82ac4b3cee749ae73e7bab39f5f0d78dcfacd29314ad3c",
+       "5c0040216b63bde23943d3393c4b95f2072d52d0cdda06505de5c80cc8205edb",
+       "638740b74982a1d7394481b5022530681d5b0381eac3deb989d36a5e8545739a",
+       "6e550f3759f84405999966aae41e9483811c7669ed33d6a7d907cb8f2eeb2363",
+       "71c17299f44fd769b9e25080a6c8c771f944598d7e47c1395afb4d94c96f9260",
+       "7e9164e4a0676ecec27b233f37b3ca2212145c953efa8d3f7be462c09a4e095e",
+       "a505a619c444ae8b28864788eb43679bedc94c2f7d4f21463eddaf8820ef81e0",
+       "c181b1e4b05b5319fcbbd21004efcc61de357e53f1e18a2568ffd1cb6b1298cf",
+       "d1132ddab55eafcdd1dafe1cfd1624804c9e7331a0bef331321d90c800199577",
+       "d254563eff16a525edfa52481f7f94490950913d3acf932781e6e14356222990",
+       "d29657f37322e765f18f7dc41dbfd063fd2358bd5bd140526e01b96914b57db7",
+       "d7fbb6e8760df0b663ae6deccfac829251efd75eba8dc3070916cc4b566dbfd2",
+       "d91b4b19026b94c3245761cf662db27682bfc465d31946c9ff363f3547194d3f",
+       "de9ae84edaf8c8aaee472f9a0058b37ca5ff2eda1e3c4fc8b5327d368361bbad",
+       "e1b00729fa83f57597b685456c10757b0a3daf73ec382ef749e189e46a5ae119",
+       "ebe73ff779d617c5316a569fe24bc6a339836be337e787e91bc53686992bc129"
+      ],
+      "audio": "794a33ae3e8e087d252d1af34e74f5dbbbcde7ecc448966a5217e5b715d55f15"
+     }
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [16B-44.1kHz]/cover.jpg",
+     "type": "file",
+     "sha256": "4cfa0c9b0e37bb1cd67ce55227c990b9fd4ad4f09b85d65e9b1d53ca379858cb"
+    },
+    {
+     "path": "Norah Jones - …‘Til We Meet Again (Live) (2021) [16B-44.1kHz]/…‘Til We Meet Again (Live) - Tracklist.txt",
+     "type": "text",
+     "text": "======================================================================\nALBUM      : …‘Til We Meet Again (Live)\nCOMPOSER   : Various Composers\nMAIN ART.  : Norah Jones\nLABEL      : Blue Note Records\nGENRE      : Pop\nRELEASE    : 2021-04-16\nQUALITY    : MP3 (16-Bit / 44.1 kHz)\n======================================================================\n\n01. Cold, Cold Heart                                         [05:24]\n    * Norah Jones, MainArtist, Producer, AssociatedPerformer, Vocals\n    * Jamie Landry, Producer, StudioPersonnel, Mixer, Recording Engineer\n    * Brian Blade, AssociatedPerformer, Drums\n    * Pete Remm, AssociatedPerformer\n    * Christopher Thomas, AssociatedPerformer, Upright Bass\n    * Alexander Fedrizzi, StudioPersonnel, Asst. Recording Engineer\n    * Steve Fallone, StudioPersonnel, Mastering Engineer\n    * Hank Williams, ComposerLyricist\n\n02. It Was You                                               [05:37]\n    * Norah Jones, MainArtist, Producer, AssociatedPerformer, Vocals, ComposerLyricist\n    * Jamie Landry, Producer, StudioPersonnel, Mixer, Recording Engineer\n    * Brian Blade, AssociatedPerformer, Drums\n    * Christopher Thomas, AssociatedPerformer, Electric Bass\n    * Pete Remm, AssociatedPerformer\n    * Alexander Fedrizzi, StudioPersonnel, Asst. Recording Engineer\n    * Steve Fallone, StudioPersonnel, Mastering Engineer\n\n03. Begin Again                                              [04:16]\n    * Norah Jones, MainArtist, Producer, AssociatedPerformer, Vocals, ComposerLyricist\n    * Jamie Landry, Producer, StudioPersonnel, Mixer, Recording Engineer\n    * Brian Blade, AssociatedPerformer, Drums\n    * Christopher Thomas, AssociatedPerformer, Upright Bass\n    * Pete Remm, AssociatedPerformer\n    * Alexander Fedrizzi, StudioPersonnel, Asst. Recording Engineer\n    * Steve Fallone, StudioPersonnel, Mastering Engineer\n    * Emily Fiskio, ComposerLyricist\n\n04. Those Sweet Words                                        [03:50]\n    * Norah Jones, MainArtist, Producer, AssociatedPerformer, Vocals\n    * Jamie Landry, Producer, StudioPersonnel, Mixer, Recording Engineer\n    * Marcelo Costa, AssociatedPerformer\n    * Brian Blade, AssociatedPerformer, Drums\n    * Jesse Murphy, AssociatedPerformer, Upright Bass\n    * Mike Bradley, StudioPersonnel, Asst. Recording Engineer\n    * Steve Fallone, StudioPersonnel, Mastering Engineer\n    * Lee Alexander, ComposerLyricist\n    * Richard Julian, ComposerLyricist\n\n05. I've Got To See You Again                                [07:33]\n    * Norah Jones, MainArtist, Producer, AssociatedPerformer, Vocals\n    * Jamie Landry, Producer, StudioPersonnel, Mixer, Recording Engineer\n    * Brian Blade, AssociatedPerformer, Drums\n    * Christopher Thomas, AssociatedPerformer, Upright Bass\n    * Pete Remm, AssociatedPerformer\n    * Alexander Fedrizzi, StudioPersonnel, Asst. Recording Engineer\n    * Steve Fallone, StudioPersonnel, Mastering Engineer\n    * Jesse Harris, ComposerLyricist\n\n06. After The Fall                                           [05:33]\n    * Norah Jones, MainArtist, Producer, AssociatedPerformer, Vocals, ComposerLyricist\n    * Jamie Landry, Producer, StudioPersonnel, Mixer, Recording Engineer\n    * Brian Blade, AssociatedPerformer, Drums\n    * Christopher Thomas, AssociatedPerformer, Electric Bass\n    * Alexander Fedrizzi, StudioPersonnel, Asst. Recording Engineer\n    * Steve Fallone, StudioPersonnel, Mastering Engineer\n    * Brian Burton, ComposerLyricist\n\n07. I'll Be Gone                                             [04:48]\n    * Norah Jones, MainArtist, Producer, AssociatedPerformer, Vocals\n    * Jamie Landry, Producer, StudioPersonnel, Mixer, Recording Engineer\n    * Brian Blade, AssociatedPerformer, Drums, Vocals\n    * Jesse Murphy, AssociatedPerformer, Electric Bass, Vocals\n    * Mike Bradley, StudioPersonnel, Asst. Recording Engineer\n    * Steve Fallone, StudioPersonnel, Mastering Engineer\n    * Pete Remm, ComposerLyricist\n\n08. Just A Little Bit                                        [05:29]\n    * Norah Jones, MainArtist, Producer, AssociatedPerformer, Vocals, ComposerLyricist\n    * Jamie Landry, Producer, StudioPersonnel, Mixer, Recording Engineer\n    * Brian Blade, AssociatedPerformer, Drums, ComposerLyricist\n    * Jesse Murphy, AssociatedPerformer, Electric Bass\n    * Jorge Continentino, AssociatedPerformer, Alto Flute\n    * Mike Bradley, StudioPersonnel, Asst. Recording Engineer\n    * Steve Fallone, StudioPersonnel, Mastering Engineer\n    * Sarah Oda, ComposerLyricist\n    * Christopher Thomas, ComposerLyricist\n\n09. Falling                                                  [04:35]\n    * Norah Jones, MainArtist, Producer, AssociatedPerformer, Vocals, ComposerLyricist\n    * Jamie Landry, Producer, StudioPersonnel, Mixer, Recording Engineer\n    * Brian Blade, AssociatedPerformer, Drums\n    * Jesse Murphy, AssociatedPerformer, Upright Bass\n    * Jesse Harris, AssociatedPerformer, Acoustic Guitar\n    * Mike Bradley, StudioPersonnel, Asst. Recording Engineer\n    * Steve Fallone, StudioPersonnel, Mastering Engineer\n    * Rodrigo Amarante, ComposerLyricist\n\n10. Tragedy                                                  [05:04]\n    * Norah Jones, MainArtist, Producer, AssociatedPerformer, Vocals, ComposerLyricist\n    * Jamie Landry, Producer, StudioPersonnel, Mixer, Recording Engineer\n    * Brian Blade, AssociatedPerformer, Drums\n    * Jesse Murphy, AssociatedPerformer, Electric Bass\n    * Mike Bradley, StudioPersonnel, Asst. Recording Engineer\n    * Steve Fallone, StudioPersonnel, Mastering Engineer\n    * Sarah Oda, ComposerLyricist\n\n11. Sunrise                                                  [04:32]\n    * Norah Jones, MainArtist, Producer, AssociatedPerformer, Vocals, ComposerLyricist\n    * Jamie Landry, Producer, StudioPersonnel, Mixer, Recording Engineer\n    * Brian Blade, AssociatedPerformer, Drums, Vocals\n    * Jesse Murphy, AssociatedPerformer, Upright Bass, Vocals\n    * Mike Bradley, StudioPersonnel, Asst. Recording Engineer\n    * Steve Fallone, StudioPersonnel, Mastering Engineer\n    * Lee Alexander, ComposerLyricist\n\n12. Flipside                                                 [06:47]\n    * Norah Jones, MainArtist, Producer, AssociatedPerformer, Vocals, ComposerLyricist\n    * Jamie Landry, Producer, StudioPersonnel, Mixer, Recording Engineer\n    * Brian Blade, AssociatedPerformer, Drums\n    * Jesse Murphy, AssociatedPerformer, Electric Bass\n    * Mike Bradley, StudioPersonnel, Asst. Recording Engineer\n    * Steve Fallone, StudioPersonnel, Mastering Engineer\n    * Pete Remm, ComposerLyricist\n\n13. Don't Know Why                                           [05:05]\n    * Norah Jones, MainArtist, Producer, AssociatedPerformer, Vocals\n    * Jamie Landry, Producer, StudioPersonnel, Mixer, Recording Engineer\n    * Brian Blade, AssociatedPerformer, Drums\n    * Christopher Thomas, AssociatedPerformer, Upright Bass\n    * Pete Remm, AssociatedPerformer\n    * Alexander Fedrizzi, StudioPersonnel, Asst. Recording Engineer\n    * Steve Fallone, StudioPersonnel, Mastering Engineer\n    * Jesse Harris, ComposerLyricist\n\n14. Black Hole Sun                                           [07:11]\n    * Norah Jones, MainArtist, Producer, AssociatedPerformer, Vocals\n    * Jamie Landry, Producer, StudioPersonnel, Mixer, Recording Engineer\n    * Alexander Fedrizzi, StudioPersonnel, Asst. Recording Engineer\n    * Steve Fallone, StudioPersonnel, Mastering Engineer\n    * Chris Cornell, ComposerLyricist\n\n\n======================================================================\nALBUM REVIEW / NOTES\n======================================================================\n\nOver the course of her 20-year career, Norah Jones may have performed\nthousands of concerts, but she has never delivered a live album. For\n…’Til We Meet Again, released almost two decades after her hit first\nalbum Come Away With Me, she opts for the trio and quartet setups,\nundoubtedly the configurations that best suit her voice and piano. The\nsetlist includes songs recorded between May 2017 and December 2019 in\nthe United States, France, Italy, Brazil and Argentina, with organist\nPete Remm, bassists Christopher Thomas and Jesse Murphy, drummers and\npercussionists Brian Blade and Marcelo Costa, guitarist Jesse Harris\nand flautist Jorge Continentino.\n\nIn order to show she’s a major-league performer capable of fully\nowning everything she sings, Jones shifts seamlessly from the\nlegendary country of Cold Cold Heart by Hank Williams to Black Hole\nSun by grunge group Soundgarden (a posthumous tribute to singer Chris\nCornell recorded a few days after his death), not to mention her own\nsongs… With false nonchalance but genuine melancholy, Jones picks\nthrough her albums Come Away With Me (Don’t Know Why, I’ve Got To See\nYou Again, Cold, Cold Heart), Feels Like Home (Sunrise, Those Sweet\nWords), Little Broken Hearts (After The Fall) and Day\nBreaks (Flipside, Tragedy), as well as her most recent series of\nsingles (It Was You, Begin Again, Just A Little Bit). Everything is\nfluid and coherent. Her piano playing is nicely matured and the\nchemistry with the exceptional Blade (what a drummer!) reaches real\nheights here. You’ve got to surrender yourself to this smoky bar jazz\n(even if you can't smoke in bars anymore…), to the silky velvet blues,\ndeeper and richer than a casual listening might indicate. Then there’s\nthat magical voice with its instantly recognisable timbre, capable of\nbeing moving without being weepy, as in the tribute to Cornell that\ncloses this beautiful live set. © Marc Zisman/Qobuz\n\n"
     }
    ]
   },

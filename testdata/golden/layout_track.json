@@ -1,5 +1,5 @@
 {
- "generator": "qobuz-dl 2.5.9",
+ "generator": "qobuz-dl 2.7.4",
  "cases": [
   {
    "name": "bot",
@@ -48,7 +48,7 @@
         },
         {
          "py": "int",
-         "v": 686
+         "v": 715
         }
        ],
        [
@@ -137,6 +137,10 @@
         "https://www.qobuz.com/album/kind-of-blue-mono/0886444350747"
        ],
        [
+        "ALBUMVERSION",
+        "Mono Version"
+       ],
+       [
         "TRACKNUMBER",
         "1"
        ],
@@ -155,7 +159,7 @@
       ],
       "pictures": [],
       "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-      "sha256": "0b6e75fcf54b68a7aaacd27cccbcb8ae65969da10691db547c2e725797cdccfa"
+      "sha256": "e260d919e5efb569ad79538dfa904a9d90cae2d8e0d2601dfe591145532737d7"
      }
     },
     {
@@ -489,7 +493,7 @@
         },
         {
          "py": "int",
-         "v": 686
+         "v": 715
         }
        ],
        [
@@ -578,6 +582,10 @@
         "https://www.qobuz.com/album/kind-of-blue-mono/0886444350747"
        ],
        [
+        "ALBUMVERSION",
+        "Mono Version"
+       ],
+       [
         "TRACKNUMBER",
         "1"
        ],
@@ -596,7 +604,7 @@
       ],
       "pictures": [],
       "audio": "6580781571c7cd95e84e379878f35653f3a7867c5245bff002fa9a786ce53c46",
-      "sha256": "f1d83265142730b0318ab9b0e0801b8eff40633b486f22c25f30673a7a51111b"
+      "sha256": "574e549711d44a29afa4b68c761211e1354aa78ed6240626858e90f82c2236b8"
      }
     },
     {
@@ -657,7 +665,7 @@
         },
         {
          "py": "int",
-         "v": 686
+         "v": 715
         }
        ],
        [
@@ -746,6 +754,10 @@
         "https://www.qobuz.com/album/kind-of-blue-mono/0886444350747"
        ],
        [
+        "ALBUMVERSION",
+        "Mono Version"
+       ],
+       [
         "TRACKNUMBER",
         "1"
        ],
@@ -764,7 +776,7 @@
       ],
       "pictures": [],
       "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-      "sha256": "0b6e75fcf54b68a7aaacd27cccbcb8ae65969da10691db547c2e725797cdccfa"
+      "sha256": "e260d919e5efb569ad79538dfa904a9d90cae2d8e0d2601dfe591145532737d7"
      }
     },
     {
@@ -823,7 +835,7 @@
         },
         {
          "py": "int",
-         "v": 686
+         "v": 715
         }
        ],
        [
@@ -922,6 +934,10 @@
         "https://www.qobuz.com/album/kind-of-blue-mono/0886444350747"
        ],
        [
+        "ALBUMVERSION",
+        "Mono Version"
+       ],
+       [
         "TRACKNUMBER",
         "1"
        ],
@@ -950,7 +966,7 @@
        ]
       ],
       "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-      "sha256": "bfcd217be2c0b3945e218809a9381d757e2b05082c5ee60fefc5ded5a59b43d5"
+      "sha256": "46d83fd510f691315733465eece467f9802502d458e79f53f577d11fd856437c"
      }
     },
     {
@@ -1009,7 +1025,7 @@
         },
         {
          "py": "int",
-         "v": 686
+         "v": 715
         }
        ],
        [
@@ -1098,6 +1114,10 @@
         "https://www.qobuz.com/album/kind-of-blue-mono/0886444350747"
        ],
        [
+        "ALBUMVERSION",
+        "Mono Version"
+       ],
+       [
         "TRACKNUMBER",
         "1"
        ],
@@ -1116,7 +1136,7 @@
       ],
       "pictures": [],
       "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
-      "sha256": "0b6e75fcf54b68a7aaacd27cccbcb8ae65969da10691db547c2e725797cdccfa"
+      "sha256": "e260d919e5efb569ad79538dfa904a9d90cae2d8e0d2601dfe591145532737d7"
      }
     }
    ]

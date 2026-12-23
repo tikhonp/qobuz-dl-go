@@ -4,16 +4,16 @@ Where the sources are, which tools exist on this machine, and the conventions to
 
 ## Upstream source
 
-- Repository: https://github.com/Sei969/qobuz-dl, tag `v2.5.9`, commit `e21f92a`.
+- Repository: https://github.com/Sei969/qobuz-dl, tag `v2.7.4`, commit `6045ee2`.
 - Fetch it into the ignored `.upstream/` folder:
 
   ```sh
-  git clone --depth 1 --branch v2.5.9 https://github.com/Sei969/qobuz-dl.git .upstream/qobuz-dl
+  git clone --depth 1 --branch v2.7.4 https://github.com/Sei969/qobuz-dl.git .upstream/qobuz-dl
   ```
 
-- The PyPI build is `qobuz-dl-ultimate==2.5.9`. The golden venv installs it, so the goldens come from the same code production runs.
-- `~/projects/music-download-bot/env` holds qobuz-dl 2.5.5, not 2.5.9. Don't use it as the reference.
-- `main` upstream is ahead of the last tag, with 2.6.x lyrics work. Port tags only.
+- The PyPI build is `qobuz-dl-ultimate==2.7.4`. The golden venv installs it, so the goldens come from the same code production runs.
+- `~/projects/music-download-bot/env` holds qobuz-dl 2.5.5, not 2.7.4. Don't use it as the reference.
+- Port tagged releases only.
 
 ## Python for golden data
 
@@ -33,7 +33,7 @@ Where the sources are, which tools exist on this machine, and the conventions to
 
 | Tool | State |
 | --- | --- |
-| Go | 1.27.4 |
+| Go | 1.27.5 |
 | ffmpeg, ffprobe | 9.0.2 |
 | Docker | 29.9.2, used by `make lint` |
 | golangci-lint | not installed on the host; run it in Docker or in CI |
@@ -62,7 +62,7 @@ These come from the user's other Go projects, mainly `~/projects/proxier` and `~
 Check each against the source and the goldens:
 
 - `\w` in Python 3 matches Unicode letters, digits and the underscore. Go's RE2 `\w` is ASCII only, so a direct copy breaks non-Latin titles.
-- `str.format` with format specs. Upstream defines `PartialFormatter` but never uses it.
+- `str.format` with format specs. `PartialFormatter` replaces missing or false values with empty strings in tag templates.
 - `str()` of a float keeps `.0`, so `96.0` prints as `96.0`. `str(None)` is `None`, `str(True)` is `True`.
 - `str.casefold` is not `strings.ToLower`.
 - NFC normalization, from `golang.org/x/text/unicode/norm`.

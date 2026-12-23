@@ -1,6 +1,6 @@
 # Golden generation
 
-The scripts here run qobuz-dl 2.5.9 to make the test data. Go tests read only the committed output; CI never runs Python.
+The scripts here run qobuz-dl 2.7.4 to make the test data. Go tests read only the committed output; CI never runs Python.
 
 | Script | Does | Network |
 | --- | --- | --- |
@@ -52,6 +52,8 @@ Each golden is `{"generator", "cases": [{"name", "input", "output"} or {"name", 
 | `layout_album.json`, `layout_track.json` | whole downloads by `Download.download_id_by_type`, with a client that answers as `qobuzdltest` does and a localhost server for the CDN and the static files: every folder and file, with the FLAC and MP3 results above, the tracklist's text, or a SHA-256 |
 | `layout_playlist.json`, `layout_artist.json` | `QobuzDL.handle_url` on the recorded playlist and on `qobuzdltest.ArtistAlbums`, with a downloads database: the tree as above, the m3u8's text, and the database's rows with `saved_path` relative to the download folder. The client also answers `track/get` for the playlist's tracks and the artist's built page as the fake does. Each folder's files are listed by name, as the port lists them |
 | `m3u.json` | `make_m3u` on folders of files from `testdata/fixtures/m3u/`, with and without playlist items: the m3u8's text, or none |
+| `probe.json` | The track ID that `_get_format` requests on mixed-resolution albums |
+| `audio_checks.json` | `is_valid_audio_file` on FLAC and MP3 fixtures, wrong formats, broken headers and missing files |
 | `search_text.json` | `search_by_type` on the recorded searches and on built items for each column's rules: the lines and URLs |
 | `db_rows.json` | `create_db`, then `handle_download_id` adds and lookups on a new database: the schema, the columns, the rows and the lookups' answers; and the rows of `testdata/fixtures/db/shared.db` |
 | `db_migrations.json` | `create_db` on copies of `v1.db`, `v2.db` and `shared.db`, and on no file: the schema, the columns and the rows after |

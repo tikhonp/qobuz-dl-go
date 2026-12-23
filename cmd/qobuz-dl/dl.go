@@ -1,5 +1,5 @@
 // The dl command. It ports the dl and shared flags of commands.py and
-// download_list_of_urls of core.py, qobuz-dl 2.5.9, for Qobuz URLs only.
+// download_list_of_urls of core.py, qobuz-dl 2.7.4, for Qobuz URLs only.
 
 package main
 
@@ -121,6 +121,9 @@ func parseDL(args []string, getenv func(string) string, out io.Writer) (*dlConfi
 	str(&o.FolderFormat, "pattern for formatting folder names", "ff", "folder-format")
 	str(&s.FallbackFolderFormat, "fallback pattern for folder names when the main pattern fails", "fbff", "fallback-folder-format")
 	str(&o.TrackFormat, "pattern for formatting track names", "tf", "track-format")
+	str(&o.AlbumTagFormat, "template for the ALBUM tag", "album-tag-format")
+	str(&o.DateTagFormat, "template for the DATE tag", "date-tag-format")
+	str(&o.GenreTagFormat, "template for the GENRE tag", "genre-tag-format")
 	boolean(&o.SmartDiscography, "filter spam-like albums out of an artist's discography", "s", "smart-discography")
 	var delay int
 	fs.IntVar(&delay, "delay", 0, "seconds to wait between track downloads; above 0 also downloads one track at a time")
@@ -149,9 +152,10 @@ func parseDL(args []string, getenv func(string) string, out io.Writer) (*dlConfi
 	// These Python flags change nothing here. Lyrics are not ported and
 	// never fetched, and nothing reads og_cover.
 	var ignored bool
-	for _, n := range []string{"og-cover", "no-lyrics", "no-lrc-files", "no-embed-lyrics"} {
+	for _, n := range []string{"og-cover", "no-lyrics", "no-lrc-files", "no-embed-lyrics", "synced-only", "overwrite-lyrics"} {
 		boolean(&ignored, "accepted for Python's sake; does nothing", n)
 	}
+	fs.String("lyrics-sources", "", "accepted for Python compatibility, lyrics are disabled")
 	// Python flags whose features are not ported; using one is an error.
 	var blacklist, filterLabel string
 	var playlistAsAlbums, bookletOnly bool

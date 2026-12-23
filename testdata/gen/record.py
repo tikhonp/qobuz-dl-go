@@ -2,7 +2,7 @@
 
     QOBUZ_TOKEN=... testdata/gen/.venv/bin/python -I testdata/gen/record.py [--search]
 
-The answers come through qobuz-dl 2.5.9's own Client, so the requests are the
+The answers come through qobuz-dl 2.7.4's own Client, so the requests are the
 ones production sends. It saves the raw response bodies, from before
 _normalize_json_strings, because the Go client normalizes them itself.
 

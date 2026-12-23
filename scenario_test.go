@@ -951,3 +951,53 @@ func TestDownloadLogsAreClean(t *testing.T) {
 type writerFunc func([]byte) (int, error)
 
 func (f writerFunc) Write(p []byte) (int, error) { return f(p) }
+
+func TestResumeRepairsInvalidTracks(t *testing.T) {
+	for _, q := range []int{5, 27} {
+		e := newEnv(t)
+		e.opts.Quality = q
+		first := e.mustDownload(t, qobuzdltest.AlbumHiRes96, false, nil)
+		for i, b := range [][]byte{nil, []byte("not audio"), []byte("fLaC"), []byte("ID3x")} {
+			if err := os.WriteFile(first.Tracks[i].Path, b, 0o644); err != nil {
+				t.Fatal(err)
+			}
+		}
+		repaired := e.mustDownload(t, qobuzdltest.AlbumHiRes96, false, nil)
+		for i, tr := range repaired.Tracks {
+			want := qobuzdl.OutcomeSkipped
+			if i < 4 {
+				want = qobuzdl.OutcomeDone
+			}
+			if tr.Outcome != want {
+				t.Errorf("quality %d track %d: got %+v, want %v", q, i, tr, want)
+			}
+		}
+		for _, tr := range e.mustDownload(t, qobuzdltest.AlbumHiRes96, false, nil).Tracks {
+			if tr.Outcome != qobuzdl.OutcomeSkipped {
+				t.Errorf("quality %d: repaired file failed validation: %+v", q, tr)
+			}
+		}
+		noTempFiles(t, e.opts.Directory)
+	}
+}
+
+func TestInvalidTransferFailsBeforeTagging(t *testing.T) {
+	e := newEnv(t)
+	e.opts.Quality = 5
+	e.opts.QualityFallback = false
+	base := e.opts.HTTPClient.Transport
+	if base == nil {
+		base = http.DefaultTransport
+	}
+	e.opts.HTTPClient = &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
+		if strings.HasPrefix(r.URL.Path, "/cdn/file/") {
+			return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader("ID3x")), Header: http.Header{}, Request: r}, nil
+		}
+		return base.RoundTrip(r)
+	})}
+	rel := e.mustDownload(t, qobuzdltest.TrackSingle, true, nil)
+	if rel.Status != qobuzdl.StatusFailed || !errors.Is(rel.Err, qobuzdl.ErrTransfer) || !strings.Contains(rel.Err.Error(), "integrity check") {
+		t.Fatalf("status %v, err %v", rel.Status, rel.Err)
+	}
+	noTempFiles(t, e.opts.Directory)
+}

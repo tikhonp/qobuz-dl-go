@@ -212,7 +212,7 @@ func TestSegmentedFallbacks(t *testing.T) {
 		if len(segGets(reqs)) != 5 {
 			t.Errorf("segments %q", segGets(reqs))
 		}
-		if !ev.logged("Akamai block detected") {
+		if !ev.logged("Trying segmented transfer") {
 			t.Error("no fallback line")
 		}
 		var segmented []bool

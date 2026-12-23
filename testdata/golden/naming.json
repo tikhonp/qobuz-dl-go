@@ -1,5 +1,5 @@
 {
- "generator": "qobuz-dl 2.5.9",
+ "generator": "qobuz-dl 2.7.4",
  "cases": [
   {
    "name": "album/multi_disc q27 bot",
@@ -7768,6 +7768,105 @@
      "Iván Fischer, Budapest Festival Orchestra - Beethoven： Symphony No. 3 ＂Eroica＂ & Coriolan Overture (2024) [FLAC 24]/03 - III. Scherzo. Allegro vivace - Trio.flac",
      "Iván Fischer, Budapest Festival Orchestra - Beethoven： Symphony No. 3 ＂Eroica＂ & Coriolan Overture (2024) [FLAC 24]/04 - IV. Finale. Allegro molto.flac",
      "Iván Fischer, Budapest Festival Orchestra - Beethoven： Symphony No. 3 ＂Eroica＂ & Coriolan Overture (2024) [FLAC 24]/05 - Coriolan, Op. 62.flac"
+    ]
+   }
+  },
+  {
+   "name": "disc counts",
+   "input": {
+    "kind": "album",
+    "quality": {
+     "py": "int",
+     "v": 27
+    },
+    "gate": [
+     "FLAC",
+     true,
+     {
+      "py": "int",
+      "v": 24
+     },
+     {
+      "py": "int",
+      "v": 192
+     }
+    ],
+    "folder_format": "{artist} - {album} ({year}) [{bit_depth}B-{sampling_rate}kHz]",
+    "track_format": "{disc_number} of {disc_count} - {track_number} of {track_count} {primary_genre}",
+    "settings": {},
+    "album_patch": {
+     "genre": {
+      "name": " Rock ; Pop/Jazz"
+     }
+    },
+    "track_patch": {},
+    "album": "evz7usmruz35a"
+   },
+   "output": {
+    "formats": [
+     "{artist} - {album} ({year}) [{bit_depth}B-{sampling_rate}kHz]",
+     "{disc_number} of {disc_count} - {track_number} of {track_count} {primary_genre}",
+     "{disc_number}.{track_number} - {track_title_base}"
+    ],
+    "folder": "Pink Floyd - Ummagumma (1969) [24B-192kHz]",
+    "files": [
+     "Pink Floyd - Ummagumma (1969) [24B-192kHz]/CD 01/01 of 2 - 01 of 4 Rock.flac",
+     "Pink Floyd - Ummagumma (1969) [24B-192kHz]/CD 01/01 of 2 - 02 of 4 Rock.flac",
+     "Pink Floyd - Ummagumma (1969) [24B-192kHz]/CD 01/01 of 2 - 03 of 4 Rock.flac",
+     "Pink Floyd - Ummagumma (1969) [24B-192kHz]/CD 01/01 of 2 - 04 of 4 Rock.flac",
+     "Pink Floyd - Ummagumma (1969) [24B-192kHz]/CD 02/02 of 2 - 01 of 12 Rock.flac",
+     "Pink Floyd - Ummagumma (1969) [24B-192kHz]/CD 02/02 of 2 - 02 of 12 Rock.flac",
+     "Pink Floyd - Ummagumma (1969) [24B-192kHz]/CD 02/02 of 2 - 03 of 12 Rock.flac",
+     "Pink Floyd - Ummagumma (1969) [24B-192kHz]/CD 02/02 of 2 - 04 of 12 Rock.flac",
+     "Pink Floyd - Ummagumma (1969) [24B-192kHz]/CD 02/02 of 2 - 05 of 12 Rock.flac",
+     "Pink Floyd - Ummagumma (1969) [24B-192kHz]/CD 02/02 of 2 - 06 of 12 Rock.flac",
+     "Pink Floyd - Ummagumma (1969) [24B-192kHz]/CD 02/02 of 2 - 07 of 12 Rock.flac",
+     "Pink Floyd - Ummagumma (1969) [24B-192kHz]/CD 02/02 of 2 - 08 of 12 Rock.flac",
+     "Pink Floyd - Ummagumma (1969) [24B-192kHz]/CD 02/02 of 2 - 09 of 12 Rock.flac",
+     "Pink Floyd - Ummagumma (1969) [24B-192kHz]/CD 02/02 of 2 - 10 of 12 Rock.flac",
+     "Pink Floyd - Ummagumma (1969) [24B-192kHz]/CD 02/02 of 2 - 11 of 12 Rock.flac",
+     "Pink Floyd - Ummagumma (1969) [24B-192kHz]/CD 02/02 of 2 - 12 of 12 Rock.flac"
+    ]
+   }
+  },
+  {
+   "name": "single disc counts",
+   "input": {
+    "kind": "track",
+    "quality": {
+     "py": "int",
+     "v": 27
+    },
+    "gate": [
+     "FLAC",
+     true,
+     {
+      "py": "int",
+      "v": 24
+     },
+     {
+      "py": "int",
+      "v": 192
+     }
+    ],
+    "folder_format": "{disc_number} of {disc_count} - {track_count}",
+    "track_format": "{track_number} - {track_title}",
+    "settings": {},
+    "album_patch": {},
+    "track_patch": {
+     "media_number": "bad"
+    },
+    "track": "20273753"
+   },
+   "output": {
+    "formats": [
+     "{disc_number} of {disc_count} - {track_count}",
+     "{track_number} - {track_title}",
+     "{disc_number}.{track_number} - {track_title_base}"
+    ],
+    "folder": "01 of 1 -",
+    "files": [
+     "01 of 1 -/01 - So What (Mono Version).flac"
     ]
    }
   },

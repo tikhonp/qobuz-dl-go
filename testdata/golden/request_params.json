@@ -1,5 +1,5 @@
 {
- "generator": "qobuz-dl 2.5.9",
+ "generator": "qobuz-dl 2.7.4",
  "cases": [
   {
    "name": "new client",

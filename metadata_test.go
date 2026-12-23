@@ -253,6 +253,8 @@ func placeCover(t *testing.T, root, where string) {
 	}
 	big := func(n int) { write(root, bytes.Repeat([]byte{0xff}, n)) }
 	switch where {
+	case "empty":
+		write(root, nil)
 	case "folder":
 		write(root, cover)
 	case "parent":
@@ -579,7 +581,7 @@ func TestEmbedCoverLogs(t *testing.T) {
 	placeCover(t, root, "large")
 	embedFLACImg(log, root, b)
 	want := []string{
-		"DEBUG Cover image not found to embed: " + filepath.Join(filepath.Dir(root), embCoverName),
+		"DEBUG Cover image not found or empty to embed: " + filepath.Join(filepath.Dir(root), embCoverName),
 		"ERROR Error embedding image: " + coverTooLargeMsg,
 	}
 	if !slices.Equal(lines, want) {

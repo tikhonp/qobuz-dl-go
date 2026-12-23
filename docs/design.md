@@ -1,6 +1,6 @@
 # Design
 
-How qobuz-dl-go ports qobuz-dl 2.5.9. Upstream behavior is in [port-spec.md](port-spec.md), and the deliberate differences from it are in [UPSTREAM.md](../UPSTREAM.md).
+How qobuz-dl-go ports qobuz-dl 2.7.4. Upstream behavior is in [port-spec.md](port-spec.md), and the deliberate differences from it are in [UPSTREAM.md](../UPSTREAM.md).
 
 ## Package layout
 
@@ -39,7 +39,7 @@ testdata/golden/  gen.py's output, committed
 
 The root package never imports `downloadsdb`, so it stays free of SQLite. `qobuzdltest` and `downloadsdb` import the root package for its types.
 
-Go 1.27.4, as in Music Shelf. Module `github.com/tikhonp/qobuz-dl-go`. `CGO_ENABLED=0` everywhere; modernc SQLite is pure Go.
+Go 1.27.5, as in Music Shelf. Module `github.com/tikhonp/qobuz-dl-go`. `CGO_ENABLED=0` everywhere; modernc SQLite is pure Go.
 
 Dependencies:
 
@@ -147,7 +147,7 @@ Python's `\w` is `str.isalnum()` or `_`, which is the L and N categories and no 
 
 ### str.format
 
-Templates are applied with plain `str.format(**attrs)`; `PartialFormatter` is defined upstream but never used, so it is not ported. `format.go` implements the parts of the format language a template can reach:
+Folder and filename templates use `str.format(**attrs)`. Tag templates use `PartialFormatter`, which renders missing or false values as empty strings. `format.go` implements the parts of the format language a template can reach:
 
 ```go
 type pyAttrs map[string]any
@@ -441,6 +441,7 @@ type Options struct {
     DownloadsDB       DownloadsDB // nil: no database
     FolderFormat      string // "{artist} - {album} ({year}) [{bit_depth}B-{sampling_rate}kHz]"
     TrackFormat       string // "{track_number} - {track_title}"
+    AlbumTagFormat, DateTagFormat, GenreTagFormat string
     SmartDiscography  bool
     ForceEnglish      bool   // true
     NoCredits         bool
@@ -611,7 +612,7 @@ Python sleeps 1.5 seconds and calls `os._exit(1)`; the port does neither.
 
 ### Temp files
 
-A track that fails after its temp file exists removes it, with its `.mp4`. Python leaves them for the CLI to clean up; that difference is in `UPSTREAM.md`. A tagging failure removes the temp file too.
+Each failed attempt removes its temp file. The downloader checks the audio header and duration before skipping a file, after a transfer and after tagging. The remux must produce a nonempty file.
 
 ### Transfer engine
 
@@ -784,7 +785,7 @@ type Request struct {
 
 ```
 qobuz-dl dl [flags] URL...
-qobuz-dl search [-l limit] albums|tracks|artists|playlists QUERY...
+qobuz-dl search [-l limit] [--db PATH | --no-db] albums|tracks|artists|playlists QUERY...
 ```
 
 The token comes only from `QOBUZ_TOKEN`; the CLI passes it as `Settings.UserAuthToken`. Progress lines go to stdout, logs to stderr, `-v` for debug. Exit status 0 when every release is done or skipped, 1 otherwise, 2 for usage errors.
@@ -807,6 +808,7 @@ The printer writes one line per release start, per finished track and per line `
 | `--delay N` | `Settings.Delay` |
 | `--no-credits` | `NoCredits` |
 | `--native-lang` | `ForceEnglish` off |
+| `--album-tag-format`, `--date-tag-format`, `--genre-tag-format` | `AlbumTagFormat`, `DateTagFormat`, `GenreTagFormat` |
 | `--multi-tags` | `Settings.MultiValueTags` |
 | `--no-<name>-tag`, all 22 | the tag switches |
 | `-e`, `--embed-art` | both embed flags, as Python's CLI |
@@ -817,11 +819,11 @@ The printer writes one line per release start, per finished track and per line `
 | `--with-credits` | cancels `--no-credits`, as in `cli.py` |
 | `-v` | debug logs on stderr |
 
-The tag switches are the 19 of `commands.py` and `--no-conductor-tag`, `--no-ensemble-tag` and `--no-work-tag`, which only `config.ini` sets in Python. An empty value for a template, the directory or the disc prefix takes the default, as Python's `or` does. `--max-workers 0` means 3. `--og-cover`, `--no-lyrics`, `--no-lrc-files` and `--no-embed-lyrics` are accepted and change nothing, since nothing here reads `og_cover` or fetches lyrics. `-b`, `--blacklist`, `--filter-label`, `--playlist-as-albums` and `--booklet-only` are usage errors, because their features are not ported.
+The tag switches are the 19 of `commands.py` and `--no-conductor-tag`, `--no-ensemble-tag` and `--no-work-tag`, which only `config.ini` sets in Python. An empty value for a template, the directory or the disc prefix takes the default, as Python's `or` does. `--max-workers 0` means 3. `--og-cover`, `--no-lyrics`, `--no-lrc-files`, `--no-embed-lyrics`, `--synced-only`, `--overwrite-lyrics` and `--lyrics-sources` are accepted and change nothing, since nothing here reads `og_cover` or fetches lyrics. `-b`, `--blacklist`, `--filter-label`, `--playlist-as-albums` and `--booklet-only` are usage errors, because their features are not ported.
 
 Defaults are `QobuzDL`'s and `QobuzDLSettings`', not those of Python's `config.ini`, so `qobuz-dl dl -q 27 --db <path> <url>` runs what the bot runs.
 
-`search` prints `SearchByType`'s results, 10 by default as in `search_by_type`, one per line: the text, three spaces, the URL. The type may be plural or singular. A query under 3 characters is a usage error. `New` creates its folder, so a search runs with the current folder as `Directory`.
+`search` opens the downloads database read-only for album and track badges. It accepts `--db` and `--no-db`. It prints `SearchByType`'s results, 10 by default as in `search_by_type`, one per line: the text, three spaces, the URL. The type may be plural or singular. A query under 3 characters is a usage error. `New` creates its folder, so a search runs with the current folder as `Directory`.
 
 Tests run the CLI in process through a `cli` value with its own streams, environment and a hook that `qobuzdltest`'s `Configure` fills; the binary has no switch that points it at another server.
 
@@ -831,12 +833,12 @@ Tests run the CLI in process through a `cli` value with its own streams, environ
 
 | Script | Does | Network |
 | --- | --- | --- |
-| `gen.py` | reads `testdata/fixtures/`, calls qobuz-dl 2.5.9 functions, writes `testdata/golden/*.json` | none; one test binds a localhost port |
+| `gen.py` | reads `testdata/fixtures/`, calls qobuz-dl 2.7.4 functions, writes `testdata/golden/*.json` | none; one test binds a localhost port |
 | `record.py` | fetches the fixture API answers with `QOBUZ_TOKEN` through upstream's `Client`, cleans them, writes `testdata/fixtures/api/` | Qobuz |
 | `parity.py` | runs `QobuzDL` with the bot's settings on one URL into a folder; `--fake BASE` sends the API and web player requests to a `qobuzdltest` server instead | Qobuz, or localhost |
 | `compare.py` | compares two download trees: names, sizes and bytes of non-audio files, FLAC and MP3 tags and stream info read with mutagen, a hash of the audio frames; differences in `parity-allow.txt` pass | none |
 
-- `requirements.txt` pins the venv: `qobuz-dl-ultimate==2.5.9`, `mutagen==1.48.1`, `pathvalidate==3.3.1`, `cryptography==50.0.2`, `requests==2.34.2` and the rest. Goldens depend on mutagen's and pathvalidate's versions, so the pins move only with an upstream sync.
+- `requirements.txt` pins the venv: `qobuz-dl-ultimate==2.7.4`, `mutagen==1.48.1`, `pathvalidate==3.3.1`, `cryptography==50.0.2`, `requests==2.34.2` and the rest. Goldens depend on mutagen's and pathvalidate's versions, so the pins move only with an upstream sync.
 - `gen.py` may call private functions such as `qobuz_dl.utils.clean_filename` or `qobuz_dl.metadata._get_tags_to_add`, construct `Bundle` without `__init__` and set its text, and run `Download` with a fake client object that answers from fixtures and a localhost HTTP server for files. The end-to-end goldens, file trees with tags, come from that.
 - Each golden is one JSON file with a `cases` list of `{"name", "input", "output"}` or `{"name", "input", "error"}`, where `error` is the Python exception class name. Go tests load them with a small helper in `golden_test.go`.
 - `record.py` cleans: signed `url` values become `{{CDN}}/<kind>/<id>/<format>`, `url_template` likewise, user fields and the token go, and the answers keep their key order. `record.py --search` finds the IDs, and they are listed in `docs/status.md` under Fixture items.
@@ -883,7 +885,7 @@ Tests run the CLI in process through a `cli` value with its own streams, environ
 ## Versions
 
 - Tags are this repo's semver, `v0.x` until shelf's phase 1 is deployed. `UPSTREAM.md` maps each tag to the qobuz-dl version it ports.
-- `go 1.27.4` in `go.mod`, as in Music Shelf.
+- `go 1.27.5` in `go.mod`, as in Music Shelf.
 
 ## Deliberate differences
 

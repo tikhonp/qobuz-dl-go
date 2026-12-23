@@ -7,6 +7,7 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strings"
 	"sync"
@@ -353,3 +354,68 @@ func TestMakeDirsModes(t *testing.T) {
 // setUmask sets the process umask and returns the old one. Tests that call
 // it don't run in parallel.
 func setUmask(mask int) int { return syscall.Umask(mask) }
+
+func TestProbeTrackGolden(t *testing.T) {
+	for _, c := range loadGolden(t, "probe") {
+		got, err := probeTrack(c.Input.([]any))
+		if err != nil || got.get("id", nil) != c.Output {
+			t.Errorf("%s: got %v, %v, want ID %v", c.Name, got, err, c.Output)
+		}
+	}
+}
+
+func TestMixedResolutionLog(t *testing.T) {
+	items := goldenByName(t, "probe")["best last"].Input.([]any)
+	for _, q := range []int{5, 6, 7, 27} {
+		var log strings.Builder
+		o := DefaultOptions()
+		o.Quality = q
+		o.Logger = slog.New(slog.NewTextHandler(&log, nil))
+		d := newDownload(nil, o, "album", "", nil)
+		d.logMixedResolution([]any{items[2], items[0], items[1], items[0]})
+		if strings.Contains(log.String(), "16b/44.1kHz, 24b/96kHz, 24b/192kHz") != (q == 7 || q == 27) {
+			t.Errorf("quality %d: %s", q, log.String())
+		}
+	}
+}
+
+func TestCustomTagFields(t *testing.T) {
+	o := DefaultOptions()
+	o.AlbumTagFormat = " {missing}{artist} {track_title} {track_number} "
+	o.GenreTagFormat = "{genre}"
+	o.DateTagFormat = "{year:>4}"
+	attrs := pyAttrs{"artist": nil, "track_title": "Title", "track_number": int64(0), "album_version": " Live ", "year": "2020"}
+	d := newDownload(nil, o, "track", "", nil)
+	custom, err := d.customTags(attrs)
+	if err != nil {
+		t.Fatal(err)
+	}
+	tags := gateAnswer("GENRE", "Original")
+	applyCustomTags(tags, custom)
+	for k, want := range map[string]string{"GENRE": "Original", "ALBUM": "Title", "DATE": "2020", "ALBUMVERSION": "Live"} {
+		if got := tags.get(k, nil); got != want {
+			t.Errorf("%s: got %v, want %q", k, got, want)
+		}
+	}
+	d.opts.DateTagFormat = "{year:d}"
+	if _, err := d.customTags(attrs); !isPy(err, pyValueError) {
+		t.Errorf("bad spec: %v", err)
+	}
+}
+
+func TestRemuxRejectsEmptyOutput(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("the stand-in is a shell script")
+	}
+	dir := t.TempDir()
+	opts := DefaultOptions()
+	opts.FFmpegPath = filepath.Join(dir, "ffmpeg")
+	if err := os.WriteFile(opts.FFmpegPath, []byte("#!/bin/sh\nfor dst do :; done\n: > \"$dst\"\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	d := newDownload(nil, opts, "track", dir, nil)
+	dst := filepath.Join(dir, "result.flac")
+	if err := d.remux(t.Context(), "unused", dst); err == nil || !strings.Contains(err.Error(), "empty or missing output") || pathExists(dst) {
+		t.Fatalf("err=%v, exists=%t", err, pathExists(dst))
+	}
+}

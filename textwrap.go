@@ -1,4 +1,4 @@
-// textwrap.fill with TextWrapper's defaults, as qobuz-dl 2.5.9's tracklist
+// textwrap.fill with TextWrapper's defaults, as qobuz-dl 2.7.4's tracklist
 // calls it. It ports no qobuz-dl file; it follows Lib/textwrap.py of Python
 // 3.14.10.
 

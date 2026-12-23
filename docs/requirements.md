@@ -9,7 +9,7 @@ What qobuz-dl-go must do and who uses it. `docs/design.md` describes how it does
 
 ## Parity target
 
-qobuz-dl 2.5.9, run with the settings Music Shelf's predecessor, a Python Telegram bot, uses in production:
+qobuz-dl 2.7.4, run with the settings Music Shelf's predecessor, a Python Telegram bot, uses in production:
 
 | Setting | Value |
 | --- | --- |
@@ -36,18 +36,18 @@ For the same album, the port must write the same folder names, file names, tags,
 2. Catalog reads, as typed values: an album with all its tracks, a track, a playlist with all its tracks, an artist with all its albums, a label with all its albums. They carry at least what Music Shelf shows and records: title, version, artists, release date, label, UPC, genres, explicit flag, track count, duration, image URLs, hi-res flag, maximum bit depth and sampling rate, and per track the ID, ISRC, track number, disc number and duration.
 3. Search for albums, tracks, artists and playlists with a query, a limit and an offset, answering the items and the total.
 4. URL parsing exactly as `get_url_info`.
-5. Downloads through `DownloadFromID` for albums and tracks and `HandleURL` for every URL kind, with Python's folder states, naming, extras, playlist m3u8, multi-disc layout, quality gate and fallback tiers, the demo handling from 2.5.6, the resume rule from 2.5.8, transfer retries, and the segmented path with its ffmpeg remux.
+5. Downloads through `DownloadFromID` for albums and tracks and `HandleURL` for every URL kind, with Python's folder states, naming, extras, playlist m3u8, multi-disc layout, quality gate and fallback tiers, the demo handling from 2.5.6, range resumption and audio validation, transfer retries, and the segmented path with its ffmpeg remux.
 6. A result for every download: the final folder; the release metadata that was used, so Music Shelf can write its provenance file; and per track the file path, the delivered format with bit depth and sampling rate, and the outcome, which is done, skipped because the file existed, or failed with the error.
 7. Progress through an interface: release start, track start, bytes, track end, log lines.
 8. Cancellation through the context: no new tracks start, transfers stop, temp files are removed.
-9. FLAC and MP3 tags as `metadata.py` writes them in 2.5.9.
+9. FLAC and MP3 tags as `metadata.py` writes them in 2.7.4.
 10. The downloads database behind an interface with Python's semantics, an ID and a quality, plus a SQLite implementation whose schema matches Python's, so the CLI can share a `qobuz_dl.db` with Python.
 11. `qobuzdltest`: a fake API and CDN that Music Shelf's tests reuse.
 12. The CLI: `qobuz-dl dl <url>...` and `qobuz-dl search <type> <query>`, with the Python `dl` flags that map to ported settings. The token comes from the environment.
 
 ## Constraints
 
-- Go 1.27.4, module `github.com/tikhonp/qobuz-dl-go`, package `qobuzdl` at the repo root. Pure Go, builds with `CGO_ENABLED=0`.
+- Go 1.27.5, module `github.com/tikhonp/qobuz-dl-go`, package `qobuzdl` at the repo root. Pure Go, builds with `CGO_ENABLED=0`.
 - No package-level mutable state. A `Client` is safe for concurrent calls.
 - Every network call takes a `context.Context` and has a timeout.
 - No `os.Exit`, no printing outside `cmd/qobuz-dl`. Logs go to an injected `*slog.Logger`.
@@ -55,7 +55,7 @@ For the same album, the port must write the same folder names, file names, tags,
 - The token, the app secrets, and signed CDN URLs never appear in logs or error messages.
 - Few dependencies. SQLite only in `downloadsdb`.
 - GPL-3.0, with credit to Sei969/qobuz-dl and vitiko98/qobuz-dl.
-- Tests use the standard `testing` package only, with no network in unit tests, and pass under `-race`. Golden data comes from running Python 2.5.9.
+- Tests use the standard `testing` package only, with no network in unit tests, and pass under `-race`. Golden data comes from running qobuz-dl 2.7.4 under Python 3.14.
 - CI on GitHub Actions: gofmt, vet, `go test -race`, golangci-lint v2.15.0, govulncheck.
 
 ## Parity checks

@@ -1,4 +1,4 @@
-// Ports qobuz_dl/bundle.py from qobuz-dl 2.5.9: the web player's bundle,
+// Ports qobuz_dl/bundle.py from qobuz-dl 2.7.4: the web player's bundle,
 // which holds the app ID and the seeds of the app secrets.
 
 package qobuzdl

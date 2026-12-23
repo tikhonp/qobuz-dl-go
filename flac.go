@@ -1,5 +1,5 @@
 // FLAC metadata blocks as mutagen 1.48.1 reads and saves them for tag_flac in
-// qobuz_dl/metadata.py from qobuz-dl 2.5.9. It ports no qobuz-dl file. go-flac
+// qobuz_dl/metadata.py from qobuz-dl 2.7.4. It ports no qobuz-dl file. go-flac
 // reads every audio frame into memory, so the block I/O is our own and the
 // audio is copied with io.Copy; flacvorbis and flacpicture encode the blocks.
 

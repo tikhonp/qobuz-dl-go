@@ -1,5 +1,5 @@
 {
- "generator": "qobuz-dl 2.5.9",
+ "generator": "qobuz-dl 2.7.4",
  "cases": [
   {
    "name": "url:1 'https://www.qobuz.com/us-en/album/ummagumma-pink-floyd/evz7usmruz35a'",

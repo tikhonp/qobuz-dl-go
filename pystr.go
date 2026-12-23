@@ -1,4 +1,4 @@
-// Python str methods that qobuz-dl 2.5.9 calls, by code point and with
+// Python str methods that qobuz-dl 2.7.4 calls, by code point and with
 // Python 3.14's Unicode 16.0 data. It ports no Python file; the rules come
 // from CPython 3.14's Objects/unicodeobject.c and Objects/unicodectype.c.
 

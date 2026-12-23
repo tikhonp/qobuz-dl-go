@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 qobuz-dl-go is a Go library and a small CLI that port qobuz-dl, a Python Qobuz downloader, file by file. The first user is Music Shelf, in `~/projects/shelf` with the module `github.com/tikhonp/shelf`, which imports the package. Docs, code and logs are in English.
 
-The port of qobuz-dl 2.5.9 is finished and released. The work now is porting upstream releases after 2.5.9. `docs/status.md` says where things stand and what comes next.
+The current port follows qobuz-dl 2.7.4. Port tagged upstream releases. `docs/status.md` says where things stand and what comes next.
 
 ## Read first
 
@@ -45,7 +45,7 @@ make lint                 # golangci-lint and govulncheck in Docker
 make venv                 # create testdata/gen/.venv from requirements.txt
 make golden               # regenerate testdata/golden from qobuz-dl in testdata/gen/.venv
 make record               # re-record testdata/fixtures/api from Qobuz; needs QOBUZ_TOKEN
-make upstream-diff TO=v2.6.0   # diff of the ported upstream files since UPSTREAM.md's tag
+make upstream-diff TO=<tag>   # diff of the ported upstream files since UPSTREAM.md's tag
 make parity URL=<album>   # one album through Python qobuz-dl and the Go CLI, then compare files and tags
 make parity-db URL=<album>   # Python downloads with a downloads database, then the Go CLI must skip the album
 make parity FAKE=1        # the same against qobuzdltest, offline

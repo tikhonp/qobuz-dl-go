@@ -1,4 +1,4 @@
-// Python value semantics for the data qobuz-dl 2.5.9 handles: JSON values,
+// Python value semantics for the data qobuz-dl 2.7.4 handles: JSON values,
 // dict.get, str(), repr(), truthiness, int() and exception kinds. It ports no
 // Python file; the Python code it stands in for is CPython 3.14's.
 

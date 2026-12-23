@@ -1,5 +1,5 @@
-// Ports qobuz_dl/db.py from qobuz-dl 2.5.9: create_db and
-// handle_download_id. get_stats is not ported.
+// Ports qobuz_dl/db.py from qobuz-dl 2.7.4: create_db,
+// handle_download_id and get_downloaded_ids. get_stats is not ported.
 
 // Package downloadsdb is qobuz-dl's downloads database in SQLite: the table
 // Python's db.py creates, read and written with the same SQL, so Python and
@@ -62,6 +62,19 @@ func Open(ctx context.Context, path string) (*DB, error) {
 	if err := createDB(ctx, db); err != nil {
 		_ = db.Close()
 		return nil, fmt.Errorf("downloadsdb: %s: %w", path, err)
+	}
+	return &DB{db: db}, nil
+}
+
+// OpenReadOnly opens an existing database for search without creating or migrating it.
+func OpenReadOnly(ctx context.Context, path string) (*DB, error) {
+	db, err := sql.Open("sqlite", dsn(path)+"&mode=ro")
+	if err != nil {
+		return nil, err
+	}
+	if err := db.PingContext(ctx); err != nil {
+		_ = db.Close()
+		return nil, err
 	}
 	return &DB{db: db}, nil
 }
@@ -204,4 +217,22 @@ func nullable(s *string) any {
 func isCode(err error, code int) bool {
 	var e *sqlite.Error
 	return errors.As(err, &e) && e.Code()&0xff == code
+}
+
+// GetDownloadedIDs lists IDs across all qualities for SearchByType.
+func (db *DB) GetDownloadedIDs(ctx context.Context) (map[string]bool, error) {
+	rows, err := db.db.QueryContext(ctx, "SELECT DISTINCT id FROM downloads")
+	if err != nil {
+		return nil, err
+	}
+	defer func() { _ = rows.Close() }()
+	ids := make(map[string]bool)
+	for rows.Next() {
+		var id string
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		ids[id] = true
+	}
+	return ids, rows.Err()
 }

@@ -11,7 +11,7 @@ func TestSearchByTypeGolden(t *testing.T) {
 		t.Run(c.Name, func(t *testing.T) {
 			in := c.Input.(*pyDict)
 			items := in.get("items", nil).([]any)
-			got, err := searchResults(in.get("type", nil).(string), items)
+			got, err := searchResults(in.get("type", nil).(string), items, nil)
 			if c.Error != "" {
 				checkGoldenError(t, c.Name, err, c.Error)
 				return
@@ -64,7 +64,8 @@ func TestAlignText(t *testing.T) {
 		{"abc", 5, "abc  "},
 		{"abcde", 5, "abcde"},
 		{"abcdef", 5, "ab..."},
-		{"日本語日本語", 5, "日本..."},
+		{"日本語日本語", 5, "日..."},
+		{"日本語語", 6, "日... "},
 		{"", 3, "   "},
 	} {
 		if got := alignText(c.in, c.width); got != c.want {

@@ -1,5 +1,5 @@
 {
- "generator": "qobuz-dl 2.5.9",
+ "generator": "qobuz-dl 2.7.4",
  "cases": [
   {
    "name": "recorded albums",
@@ -5216,6 +5216,30 @@
    ]
   },
   {
+   "name": "wide columns",
+   "input": {
+    "type": "album",
+    "items": [
+     {
+      "id": "a1",
+      "title": "ＡＢＣＡＢＣＡＢＣＡＢＣＡＢＣＡＢＣ",
+      "artist": {
+       "name": "日本語日本語日本語日本語"
+      },
+      "release_date_original": "2020-05-06",
+      "release_type": "album",
+      "hires_streamable": false
+     }
+    ]
+   },
+   "output": [
+    {
+     "text": "日本語日本語日本...    ＡＢＣＡＢＣＡＢＣＡＢＣＡＢＣＡ...   Album      2020   [ CD ] 16b/44.1kHz",
+     "url": "https://play.qobuz.com/album/a1"
+    }
+   ]
+  },
+  {
    "name": "album: no type, long",
    "input": {
     "type": "album",
@@ -6058,7 +6082,7 @@
    },
    "output": [
     {
-     "text": "ΩΩΩΩΩΩΩΩΩΩΩΩΩΩΩΩΩ...   日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本...   Album      2020   [ CD ] 16b/44.1kHz",
+     "text": "ΩΩΩΩΩΩΩΩΩΩΩΩΩΩΩΩΩ...   日本語日本語日本語日本語日本語日...   Album      2020   [ CD ] 16b/44.1kHz",
      "url": "https://play.qobuz.com/album/a1"
     }
    ]

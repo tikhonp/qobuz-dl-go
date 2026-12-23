@@ -13,7 +13,7 @@
 // You should have received a copy of the GNU General Public License along
 // with this program. If not, see <https://www.gnu.org/licenses/>.
 
-// Package qobuzdl is a Go port of qobuz-dl 2.5.9, the Qobuz downloader by
+// Package qobuzdl is a Go port of qobuz-dl 2.7.4, the Qobuz downloader by
 // Sei969 (https://github.com/Sei969/qobuz-dl), which builds on vitiko98's
 // qobuz-dl (https://github.com/vitiko98/qobuz-dl).
 package qobuzdl

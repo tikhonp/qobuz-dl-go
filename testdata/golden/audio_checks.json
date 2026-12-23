@@ -1,0 +1,149 @@
+{
+ "generator": "qobuz-dl 2.7.4",
+ "cases": [
+  {
+   "name": "audio/16-44.1.flac as FLAC",
+   "input": {
+    "path": "audio/16-44.1.flac",
+    "mp3": false
+   },
+   "output": true
+  },
+  {
+   "name": "audio/16-44.1.flac as MP3",
+   "input": {
+    "path": "audio/16-44.1.flac",
+    "mp3": true
+   },
+   "output": false
+  },
+  {
+   "name": "audio/id3-prefixed.flac as FLAC",
+   "input": {
+    "path": "audio/id3-prefixed.flac",
+    "mp3": false
+   },
+   "output": false
+  },
+  {
+   "name": "audio/id3-prefixed.flac as MP3",
+   "input": {
+    "path": "audio/id3-prefixed.flac",
+    "mp3": true
+   },
+   "output": false
+  },
+  {
+   "name": "audio/320.mp3 as FLAC",
+   "input": {
+    "path": "audio/320.mp3",
+    "mp3": false
+   },
+   "output": false
+  },
+  {
+   "name": "audio/320.mp3 as MP3",
+   "input": {
+    "path": "audio/320.mp3",
+    "mp3": true
+   },
+   "output": true
+  },
+  {
+   "name": "audio/320-bare.mp3 as FLAC",
+   "input": {
+    "path": "audio/320-bare.mp3",
+    "mp3": false
+   },
+   "output": false
+  },
+  {
+   "name": "audio/320-bare.mp3 as MP3",
+   "input": {
+    "path": "audio/320-bare.mp3",
+    "mp3": true
+   },
+   "output": true
+  },
+  {
+   "name": "m3u/bad.flac as FLAC",
+   "input": {
+    "path": "m3u/bad.flac",
+    "mp3": false
+   },
+   "output": false
+  },
+  {
+   "name": "m3u/bad.flac as MP3",
+   "input": {
+    "path": "m3u/bad.flac",
+    "mp3": true
+   },
+   "output": false
+  },
+  {
+   "name": "m3u/empty.mp3 as FLAC",
+   "input": {
+    "path": "m3u/empty.mp3",
+    "mp3": false
+   },
+   "output": false
+  },
+  {
+   "name": "m3u/empty.mp3 as MP3",
+   "input": {
+    "path": "m3u/empty.mp3",
+    "mp3": true
+   },
+   "output": false
+  },
+  {
+   "name": "m3u/garbage.mp3 as FLAC",
+   "input": {
+    "path": "m3u/garbage.mp3",
+    "mp3": false
+   },
+   "output": false
+  },
+  {
+   "name": "m3u/garbage.mp3 as MP3",
+   "input": {
+    "path": "m3u/garbage.mp3",
+    "mp3": true
+   },
+   "output": false
+  },
+  {
+   "name": "m3u/junk.mp3 as FLAC",
+   "input": {
+    "path": "m3u/junk.mp3",
+    "mp3": false
+   },
+   "output": false
+  },
+  {
+   "name": "m3u/junk.mp3 as MP3",
+   "input": {
+    "path": "m3u/junk.mp3",
+    "mp3": true
+   },
+   "output": true
+  },
+  {
+   "name": "audio/missing as FLAC",
+   "input": {
+    "path": "audio/missing",
+    "mp3": false
+   },
+   "output": false
+  },
+  {
+   "name": "audio/missing as MP3",
+   "input": {
+    "path": "audio/missing",
+    "mp3": true
+   },
+   "output": false
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-// Ports qobuz_dl/qopy.py from qobuz-dl 2.5.9: the Qobuz API client. The
+// Ports qobuz_dl/qopy.py from qobuz-dl 2.7.4: the Qobuz API client. The
 // port leaves out the Last.fm matcher, favorites, lyrics and user/login,
 // which nothing ported calls.
 

@@ -5,10 +5,10 @@
 | | |
 | --- | --- |
 | Repository | https://github.com/Sei969/qobuz-dl |
-| Tag | `v2.5.9` |
-| Commit | `e21f92a`, 2026-10-07 |
-| PyPI | `qobuz-dl-ultimate` 2.5.9 |
-| Ported in | qobuz-dl-go `v0.1.0`; `v0.1.1` updates the dependencies and ports the same version |
+| Tag | `v2.7.4` |
+| Commit | `6045ee2`, 2026-12-01 |
+| PyPI | `qobuz-dl-ultimate` 2.7.4 |
+| Ported in | qobuz-dl-go `v0.1.5`. Versions `v0.1.0` through `v0.1.4` port 2.5.9. |
 
 ## Files
 
@@ -74,7 +74,8 @@ When two Python modules have private functions with the same name, the Go name g
 | `download_from_id` | `(*DL).DownloadFromID(ctx, DownloadRequest)` |
 | `handle_url` | `(*DL).HandleURL`, which parses the URL; `(*DL).HandleID` and `(*DL).handle` are the rest of the body |
 | `search_by_type` | `(*DL).SearchByType`, without lucky mode or favorites; its loop is `searchResults`, with `searchLine` for albums and tracks and `searchNameLine` for artists and playlists |
-| `_align_text` | `alignText` |
+| `_align_text` | `alignText` counts wide and fullwidth characters as two columns |
+| `_is_main_artist_release` | Only the interactive menu calls it. |
 | `WEB_URL`, `QUALITIES` | `webURL`, `qualities` |
 | `download_list_of_urls` | `(*cli).dl` in `cmd/qobuz-dl/dl.go`, for Qobuz URLs only |
 | `mark_url_done_in_file`, `download_from_txt_file`, `lucky_mode`, `interactive`, `download_lastfm_pl` | not ported |
@@ -88,10 +89,10 @@ When two Python modules have private functions with the same name, the Go name g
 | `process_folder_format_with_subdirs` | `processFolderFormatWithSubdirs` |
 | `Download` | `download` |
 | `download_id_by_type`, `download_release`, `download_track` | `downloadIDByType`, `downloadRelease`, `downloadTrack` |
-| `_download_and_tag` | `downloadAndTag`, with its naming part in `trackPath` and one pass of the tier loop in `tryTier` |
+| `_download_and_tag` | `downloadAndTag`, with `trackPath`, `customTags`, `deliveredFormat` and `tryTier` |
 | the `try` block of `download_release`, extras and worker pool | `releaseBody` |
 | `_get_filename_attr`, `_get_track_attr`, `_get_album_attr` | `getFilenameAttr`, `getTrackAttr`, `getAlbumAttr` |
-| `_get_format`, `_determine_formats` | `getFormat`, `determineFormats` |
+| `_get_format`, `_determine_formats` | `getFormat` uses `probeTrack` to select the track. `determineFormats` checks templates. |
 | `_generate_tracklist` | `generateTracklist` |
 | `_get_description`, `_get_title`, `_get_extra`, `_clean_format_str`, `_safe_get` | `getDescription`, `downloaderGetTitle`, `getExtra`, `cleanFormatStr`, `safeGet` |
 | `_flatten_artists` | `flattenArtists` |
@@ -113,7 +114,7 @@ When two Python modules have private functions with the same name, the Go name g
 | `_is_various_artists`, `_release_types`, `_disc_track_total` | `isVariousArtists`, `releaseTypes`, `discTrackTotal`; the first two take the logger `get_album_artist` needs |
 | `_format_copyright`, `_format_genres` | `formatCopyright`, `formatGenres` |
 | `_embed_flac_img`, `_embed_id3_img` | `embedFLACImg`, `embedID3Img`, with a logger |
-| `tag_flac`, `tag_mp3` | `TagFLAC`, `TagMP3`, with a logger first |
+| `tag_flac`, `tag_mp3` | `TagFLAC` and `TagMP3` call `tagFLAC` and `tagMP3`. Downloads pass overrides to `applyCustomTags`. |
 | `_get_tags_to_add` | `getTagsToAdd`, which returns a `*pyDict` |
 | the ARTIST, COMPOSER and GENRE parts of `_get_tags_to_add` | `artistTag`, `composerTag`, `genreTag` |
 | `COPYRIGHT`, `PHON_COPYRIGHT`, `FLAC_MAX_BLOCKSIZE`, `ID3_LEGEND`, `EMB_COVER_NAME`, `PRIMARY_RELEASE_TYPES`, `LOCAL_GENRE_MAP` | `copyrightSign`, `phonCopyrightSign`, `flacMaxCoverSize`, `id3Legend`, `embCoverName`, `primaryReleaseTypes`, `localGenreMap` |
@@ -134,7 +135,9 @@ When two Python modules have private functions with the same name, the Go name g
 | `apply_legacy_charmap` | `applyLegacyCharmap` |
 | `clean_filename` | `CleanFilename` |
 | `invalid_chars_to_fullwidth` | `invalidCharsToFullwidth` |
-| `read_config_file`, `label_matches`, `PartialFormatter` | not ported; `PartialFormatter` is never used upstream, `label_matches` serves `filter_label` |
+| `is_valid_audio_file` | `isValidAudioFile` checks the header and reads the duration with `flacStreamInfo` or `mp3Length` |
+| `PartialFormatter` | `buildString` and `renderMarkup` in `format.go` handle missing fields for tag templates |
+| `read_config_file`, `label_matches` | Outside the port because they require the Python config file or label filter |
 | `str.format` | `pyFormat` in `format.go` |
 | `pathvalidate.sanitize_filename`, `sanitize_filepath` 3.3.1 | `sanitizeFilename`, `sanitizeFilepath` in `pathvalidate.go`; `FileNameValidator.validate` is `pvValidateFilename` |
 | `textwrap.fill` | `textwrapFill` in `textwrap.go` |
@@ -172,6 +175,7 @@ These port no qobuz-dl file. They stand in for CPython 3.14 behavior the port re
 | `AuthenticationError`, `IneligibleError`, `InvalidAppIdError`, `InvalidAppSecretError`, `InvalidQuality`, `NonStreamable` | `ErrAuthentication`, `ErrIneligible`, `ErrInvalidAppID`, `ErrInvalidAppSecret`, `ErrInvalidQuality`, `ErrNonStreamable` |
 | `create_db` | `downloadsdb.Open`, both migrations included, in `createDB` |
 | `handle_download_id` | the `DownloadsDB` interface, `Has` and `Add`; `downloadsdb.DB` implements it |
+| `get_downloaded_ids` | `downloadsdb.DB.GetDownloadedIDs` supplies album and track badges in `SearchByType` |
 | `get_stats` | not ported |
 
 ## Deliberate differences
@@ -186,7 +190,9 @@ These port no qobuz-dl file. They stand in for CPython 3.14 behavior the port re
 | `cfg_setup` returns `ErrAuthentication` on 401. | After a bypassed `user/get`, a 401 probe must fail sign-in instead of keeping a secret. |
 | The `Progress` interface replaces tqdm, `safe_print` and colored log lines. | Callers show progress their own way. |
 | Download functions return the final folder and an outcome per track. Python only logs them. | Callers need the result. |
-| Temp files `~tmp_NN.tmp` are removed when a track fails. Python leaves them for the CLI to clean. | Nothing else cleans up after a library. |
+| `dl` accepts `--album-tag-format`, `--date-tag-format` and `--genre-tag-format`. | Python sets these in `config.ini`. The Go CLI has no config file. |
+| Search reads an existing SQLite database in read-only mode. Custom databases can implement `GetDownloadedIDs(context.Context) (map[string]bool, error)` for badges. | A search should leave the database alone. Existing `DownloadsDB` implementations still work. |
+| Resume fails the track if a directory occupies the output path. | Go's `os.Remove` could delete an empty directory where Python's `os.remove` would fail. |
 | `SearchAlbums` and the other search methods take an offset and return errors; Python's return `{}` on any error. | Paging in a UI, and errors a caller can show. |
 | Every request, transfers included, uses the caller's `*http.Client`. Python makes a new session per transfer attempt and reads proxies from the environment. | The caller decides about proxies and connection reuse. |
 | Private functions with clashing names get the module as a prefix. | One Go package holds several Python modules. |
@@ -194,7 +200,6 @@ These port no qobuz-dl file. They stand in for CPython 3.14 behavior the port re
 | A context end renames `[IN PROGRESS]` to `[INCOMPLETE]` and returns an error; Python does the rename on Ctrl+C and exits the process. | A library must not exit. |
 | Each call copies the settings a playlist changes; Python changes the shared settings object for the loop. `_determine_formats` also writes the multi-disc template it chose into that object, so in Python a fallback to `DEFAULT_MULTIPLE_DISC_TRACK` on one album of an artist or label carries over to the albums after it; in the port it doesn't. | Concurrent calls on one `DL`. |
 | `MakeM3U` reads file names sorted; Python takes the file system's order. | Python's order varies between machines. It shows only when two files tie on a title or nothing matches. |
-| A tagging failure removes the temp file. | Python leaves it for the CLI to clean. |
 | `DownloadsDB.Has` gets the media type. | shelf keys its table on it; `downloadsdb` ignores it, as Python does. |
 | `ErrUnhandled` is returned where an uncaught Python exception would crash the process. | A library must not crash its caller. |
 | `SearchByType` returns `ErrQueryTooShort` for a short query and an error for a type other than album, track, artist and playlist; Python logs and returns None. | The CLI prints the error; shelf uses the typed search. |
@@ -214,7 +219,7 @@ These port no qobuz-dl file. They stand in for CPython 3.14 behavior the port re
 | A FLAC is tagged into a new file beside the temp file, which then replaces it; mutagen rewrites the file in place. | A failed tagging leaves the temp file as it was. |
 | `startSession` makes the segmented session whole or not at all, once per client, behind a lock. Python sets `session_id`, `session_infos` and the key one by one, so a `session/start` answer without `infos`, or a key that fails to derive, leaves a half-made session that later tracks use without starting again; and concurrent tracks may each start one. | The next track tries a failed start again, and concurrent tracks share one session. |
 | When a segment fails, `transferSegments` cancels the segments still queued. Python's executor fetches them all before it raises. At most 16 segments wait unwritten in memory; Python holds every finished one. | The fetched segments would be thrown away; a long track's memory stays flat. |
-| A remux error carries the first 500 bytes of ffmpeg's stderr. Python drops stderr and says only `FFmpeg remux failed`. The remuxed file is set to 0644. | The reason ffmpeg failed is the useful part; files are 0644 whatever the umask. |
+| A remux error carries the first 500 bytes of ffmpeg's stderr. Python includes all of stderr. The remuxed file is set to 0644. | The reason ffmpeg failed is the useful part; files are 0644 whatever the umask. |
 | Segment requests go through the caller's client and its redirect rules; only the HEADs keep requests' `allow_redirects=False`. The `[+] In progress` line of a segmented transfer comes before the HEADs, not after them. | The same client for everything; the line's order shows nowhere but the log. |
 | `cfg_setup` logs a warning when no secret works. | Python silently uses the first, and later calls fail without a clue. |
 | `GetPlaylistMeta`, `GetArtistMeta` and `GetLabelMeta` return `ErrEmptyContent` when the first page has no items. | `multi_meta` yields nothing then, so there is no page to build the view from. |
@@ -226,9 +231,11 @@ These port no qobuz-dl file. They stand in for CPython 3.14 behavior the port re
 
 ## Not ported
 
-- Most of the CLI: `config.ini`, the keyring, the setup wizard, the update check, `--reset`, `--purge`, `--sync-db`, `--show-config`, `stats`, `radar`, the `interactive`, `lucky`, `lyrics` and `sync-playlist` commands, `validate_config_formats`, `_remove_leftovers`, `color.py`, `__main__.py`, `read_config_file` and `from_arguments_configparser`. `cmd/qobuz-dl` keeps the `dl` flags of ported settings with `QobuzDL`'s defaults, reads the token from `QOBUZ_TOKEN`, and adds `search`. It accepts `--og-cover`, `--no-lyrics`, `--no-lrc-files` and `--no-embed-lyrics` and ignores them, and refuses `-b`, `--blacklist`, `--filter-label`, `--playlist-as-albums` and `--booklet-only`.
-- Lyrics: `lyrics_engine.py` and `_append_lyrics_to_booklet`. Music Shelf runs with lyrics off.
-- Sync and imports: `sync.py`, `sync_playlist.py`, `retro_tagger.py`, `radar.py`, `lastfm_parser.py`, `get_track_ids_from_list`.
+- Most of the CLI: `config.ini`, the keyring, the setup wizard, the update check, `--reset`, `--purge`, `--sync-db`, `--show-config`, `stats`, `radar`, the `interactive`, `lucky`, `lyrics` and `sync-playlist` commands, `validate_config_formats`, `_remove_leftovers`, `color.py`, `__main__.py`, `read_config_file` and `from_arguments_configparser`. `cmd/qobuz-dl` keeps the `dl` flags of ported settings with `QobuzDL`'s defaults, reads the token from `QOBUZ_TOKEN`, and adds `search`. It accepts `--og-cover`, `--no-lyrics`, `--no-lrc-files`, `--no-embed-lyrics`, `--synced-only`, `--overwrite-lyrics` and `--lyrics-sources` and ignores them, and refuses `-b`, `--blacklist`, `--filter-label`, `--playlist-as-albums` and `--booklet-only`.
+- Music Shelf runs with lyrics off. The port skips `lyrics_engine.py`, `_append_lyrics_to_booklet`, provider selection, synchronized lyrics and overwrites.
+- The interactive artist menu uses `_is_main_artist_release`, release filters and `--skip-quality`. The Go CLI has no interactive mode.
+- Python config parsing, console encoding and the stats command remain in `cli.py`. Go writes UTF-8 directly.
+- Music Shelf handles its own library updates. The port skips sync, imports and retagging in `sync.py`, `sync_playlist.py`, `retro_tagger.py`, `radar.py`, `lastfm_parser.py` and `get_track_ids_from_list`.
 - Interactive and lucky modes, batch downloads from text files, favorites, the blacklist, and booklet-only downloads.
 - `filter_label` and `label_matches`, `playlist_as_albums`.
 - Settings only the Python CLI and `config.ini` read, the lyrics settings, `og_cover`, and `QobuzDL`'s `cover_og_quality` and `no_cover` arguments, which nothing reads.

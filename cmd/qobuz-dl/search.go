@@ -1,4 +1,4 @@
-// The search command. qobuz-dl 2.5.9 has none; it prints core.py's
+// The search command. qobuz-dl 2.7.4 has none; it prints core.py's
 // search_by_type lines, which its interactive mode shows in a menu.
 
 package main
@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	qobuzdl "github.com/tikhonp/qobuz-dl-go"
+	"github.com/tikhonp/qobuz-dl-go/downloadsdb"
 )
 
 // searchTypes maps the command's type words to search_by_type's item types.
@@ -24,13 +25,15 @@ func (c *cli) search(ctx context.Context, args []string) int {
 	fs := flag.NewFlagSet("search", flag.ContinueOnError)
 	fs.SetOutput(c.stderr)
 	fs.Usage = func() {
-		_, _ = fmt.Fprint(c.stderr, "usage: qobuz-dl search [-l limit] albums|tracks|artists|playlists QUERY...\n\n")
+		_, _ = fmt.Fprint(c.stderr, "usage: qobuz-dl search [-l limit] [--db PATH | --no-db] albums|tracks|artists|playlists QUERY...\n\n")
 		fs.PrintDefaults()
 	}
 	// search_by_type's default limit; the interactive mode's 20 is for its menu.
 	limit := 10
 	fs.IntVar(&limit, "l", limit, "limit of search results")
 	fs.IntVar(&limit, "limit", limit, "limit of search results")
+	dbPath := fs.String("db", defaultDBPath(c.getenv), "downloads database for [DOWNLOADED] badges")
+	noDB := fs.Bool("no-db", false, "omit download badges")
 	var verbose bool
 	fs.BoolVar(&verbose, "v", false, "debug logs on stderr")
 	pos, err := parseInterleaved(fs, args)
@@ -58,6 +61,12 @@ func (c *cli) search(ctx context.Context, args []string) int {
 	// gets the current one, which exists.
 	opts.Directory = "."
 	opts.Logger = c.logger(verbose)
+	if !*noDB && *dbPath != "" && (itemType == "album" || itemType == "track") {
+		if db, err := downloadsdb.OpenReadOnly(ctx, *dbPath); err == nil {
+			defer func() { _ = db.Close() }()
+			opts.DownloadsDB = db
+		}
+	}
 	d, err := c.open(ctx, opts, token)
 	if err != nil {
 		return c.exitCode(err)

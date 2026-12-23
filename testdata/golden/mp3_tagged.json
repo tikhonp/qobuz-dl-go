@@ -1,5 +1,5 @@
 {
- "generator": "qobuz-dl 2.5.9",
+ "generator": "qobuz-dl 2.7.4",
  "cases": [
   {
    "name": "album/multi_disc/47683510",
@@ -12533,6 +12533,576 @@
     "istrack": false,
     "em_image": true,
     "cover": "none",
+    "settings": {}
+   },
+   "output": {
+    "version": {
+     "py": "int",
+     "v": 3
+    },
+    "frames": [
+     {
+      "key": "APIC:",
+      "encoding": {
+       "py": "int",
+       "v": 1
+      },
+      "mime": "image/jpeg",
+      "type": {
+       "py": "int",
+       "v": 3
+      },
+      "data": "8fc464b9c75bb1acbaced65188e570976a47bb37bb9a39d41fa49affe6433b82"
+     },
+     {
+      "key": "APIC:back",
+      "encoding": {
+       "py": "int",
+       "v": 0
+      },
+      "mime": "image/jpeg",
+      "type": {
+       "py": "int",
+       "v": 4
+      },
+      "data": "4cfa0c9b0e37bb1cd67ce55227c990b9fd4ad4f09b85d65e9b1d53ca379858cb"
+     },
+     {
+      "key": "COMM:c:eng",
+      "encoding": {
+       "py": "int",
+       "v": 1
+      },
+      "text": [
+       "a comment"
+      ]
+     },
+     {
+      "key": "TALB",
+      "encoding": {
+       "py": "int",
+       "v": 1
+      },
+      "text": [
+       "Mahler: Symphony No. 2"
+      ]
+     },
+     {
+      "key": "TCOM",
+      "encoding": {
+       "py": "int",
+       "v": 1
+      },
+      "text": [
+       "Gustav Mahler"
+      ]
+     },
+     {
+      "key": "TCON",
+      "encoding": {
+       "py": "int",
+       "v": 1
+      },
+      "text": [
+       "Classical"
+      ]
+     },
+     {
+      "key": "TCOP",
+      "encoding": {
+       "py": "int",
+       "v": 1
+      },
+      "text": [
+       "2006 Channel Classics Records 2006 Channel Classics Records"
+      ]
+     },
+     {
+      "key": "TDAT",
+      "encoding": {
+       "py": "int",
+       "v": 1
+      },
+      "text": [
+       "0101"
+      ]
+     },
+     {
+      "key": "TIT1",
+      "encoding": {
+       "py": "int",
+       "v": 1
+      },
+      "text": [
+       "Symphony No. 2 \"Resurrection\""
+      ]
+     },
+     {
+      "key": "TIT2",
+      "encoding": {
+       "py": "int",
+       "v": 1
+      },
+      "text": [
+       "I. Allegro maestoso"
+      ]
+     },
+     {
+      "key": "TMED",
+      "encoding": {
+       "py": "int",
+       "v": 1
+      },
+      "text": [
+       "SINGLE"
+      ]
+     },
+     {
+      "key": "TOPE",
+      "encoding": {
+       "py": "int",
+       "v": 0
+      },
+      "text": [
+       "Original Artist"
+      ]
+     },
+     {
+      "key": "TPE1",
+      "encoding": {
+       "py": "int",
+       "v": 1
+      },
+      "text": [
+       "Budapest Festival Orchestra/Ivan Fischer"
+      ]
+     },
+     {
+      "key": "TPE2",
+      "encoding": {
+       "py": "int",
+       "v": 1
+      },
+      "text": [
+       "Budapest Festival Orchestra/Iván Fischer"
+      ]
+     },
+     {
+      "key": "TPE3",
+      "encoding": {
+       "py": "int",
+       "v": 1
+      },
+      "text": [
+       "Ivan Fischer"
+      ]
+     },
+     {
+      "key": "TPOS",
+      "encoding": {
+       "py": "int",
+       "v": 1
+      },
+      "text": [
+       "1/2"
+      ]
+     },
+     {
+      "key": "TPUB",
+      "encoding": {
+       "py": "int",
+       "v": 1
+      },
+      "text": [
+       "Channel Classics"
+      ]
+     },
+     {
+      "key": "TRCK",
+      "encoding": {
+       "py": "int",
+       "v": 1
+      },
+      "text": [
+       "1/2"
+      ]
+     },
+     {
+      "key": "TSRC",
+      "encoding": {
+       "py": "int",
+       "v": 1
+      },
+      "text": [
+       "NLA460810033"
+      ]
+     },
+     {
+      "key": "TXXX:BARCODE",
+      "encoding": {
+       "py": "int",
+       "v": 1
+      },
+      "text": [
+       "0723385235064"
+      ]
+     },
+     {
+      "key": "TXXX:ENSEMBLE",
+      "encoding": {
+       "py": "int",
+       "v": 1
+      },
+      "text": [
+       "Budapest Festival Orchestra"
+      ]
+     },
+     {
+      "key": "TXXX:Latin",
+      "encoding": {
+       "py": "int",
+       "v": 0
+      },
+      "text": [
+       "kept too"
+      ]
+     },
+     {
+      "key": "TXXX:MusicBrainz Album Type",
+      "encoding": {
+       "py": "int",
+       "v": 1
+      },
+      "text": [
+       "album"
+      ]
+     },
+     {
+      "key": "TXXX:Other",
+      "encoding": {
+       "py": "int",
+       "v": 1
+      },
+      "text": [
+       "kept"
+      ]
+     },
+     {
+      "key": "TXXX:QOBUZ ALBUM URL",
+      "encoding": {
+       "py": "int",
+       "v": 1
+      },
+      "text": [
+       "https://www.qobuz.com/album/mahler-symphony-no-2/xf2zfbfjz0w1b"
+      ]
+     },
+     {
+      "key": "TXXX:QOBUZALBUMID",
+      "encoding": {
+       "py": "int",
+       "v": 1
+      },
+      "text": [
+       "xf2zfbfjz0w1b"
+      ]
+     },
+     {
+      "key": "TXXX:QOBUZTRACKID",
+      "encoding": {
+       "py": "int",
+       "v": 1
+      },
+      "text": [
+       "200786709"
+      ]
+     },
+     {
+      "key": "TXXX:REPLAYGAIN_TRACK_GAIN",
+      "encoding": {
+       "py": "int",
+       "v": 1
+      },
+      "text": [
+       "-0.34 dB"
+      ]
+     },
+     {
+      "key": "TXXX:REPLAYGAIN_TRACK_PEAK",
+      "encoding": {
+       "py": "int",
+       "v": 1
+      },
+      "text": [
+       "0.926331"
+      ]
+     },
+     {
+      "key": "TYER",
+      "encoding": {
+       "py": "int",
+       "v": 1
+      },
+      "text": [
+       "2006"
+      ]
+     }
+    ],
+    "raw": [
+     "18156921da387e4ae64985e5f75d89c3b8736ff8d0d36589d1638a495f78c33f",
+     "23fa0a41cc37f7840cd6803187a697217339c65a50e7e4177e58570529b40982",
+     "34571fdc810760e50eaa17e6725a579420738aa5a890b31c32f7e67131f7477b",
+     "3a0f6fbb83e84d198254f7c8d6f03349f4cc310b879b6878c348d9875b078e82",
+     "3ed920d0b5937835b8c3601ebaaa132f6f3756073e296f0e9edb2ed1b5311715",
+     "46de65c812c2bc42176d7e51a60a42c59a871e76f46ed85ab8f46e40daf732d6",
+     "47fd3af66259d9d134b2747e80cabd1faee5706d4a121b91fd0002c1c3de6e15",
+     "52622d29d6984ea9cc9ea207f81f408c680612cec576abc83e1b85ead27cf19d",
+     "56f4dd120d2935537af9ad68d3cd24715d8fd2c845899ab8a82298f1499e5c4e",
+     "5aa8260516e918c35f834974c0ff24eba6c93d5f9382b7d1bbc10b8a0e36c8c7",
+     "5b8ad9c8c940524820b53280dbc99640d2bcd55c0a67dd9c84b5b1f1d8b9933d",
+     "6bea74b343ae9f1711274260b79c86a00983cda05bdab4b285afe6be4ad76c4c",
+     "717a86743169b3cc543daadf3ce09ccd8e7d68a4a493155125d8258eb5994395",
+     "74d267be3d25d69529140fe844b19f3177f1ae3aa718bffb35964ba08fea8e9b",
+     "83ab3379f21c342535673d1921d27e00c84d22f9e836cadf86ef6e9a17a6bd13",
+     "846f1c0b0488b77a0fa016b365cbf2225737047dcb3054894aa47b1319578d82",
+     "84b5606e22a9c1bd0104b4e58c40aac7c428f6226ba0de6f79b123a45351e895",
+     "8efd0300a3923cced9b057f06f8db1c8c6f601ee413262f3761b440ffddd3bbe",
+     "916036362daea3b3cf6d3287be7f45e3374cae1dd20f07a01c60db17d81ee859",
+     "a2940fb355d3a52fb456c63c5165d1819d419d9c5827ab8f5761a5d3af431f91",
+     "b7c81ff44e4bd08dde874a46f292d5b79178bb5be1a6b64dcc79e4a9f2e012d6",
+     "beffeaaea2f939dbeedb8ba8ad0ab01836156e0169b05d88df4945bfcc53c472",
+     "c4524f0a03fd66eef940d57b1e2f56502c70f2f6cf39b988e756998b8bcd02b8",
+     "da226022a8f9be31615f946736ab3be246537110fad7b9035f57dc8e39e70b73",
+     "de1047c682f72bda913718da9ee3f9598b813dc9854222c24c008445d95b0869",
+     "de9ae84edaf8c8aaee472f9a0058b37ca5ff2eda1e3c4fc8b5327d368361bbad",
+     "e6325b8420da5152846b83eac224ac8d7bc6f57710fc035d7e38b5441a790fc2",
+     "e7cf950b896ce03a10be80c9e1a80a11f4e992a24141866faf1f1dcdf20eb61a",
+     "e7d4153610c989ab0c8b683f40030f1851df95d433c7372b6505dc96807cc5e4",
+     "ec4c910f8429930f575d20382f30bd125a7c4f0685b8b32cf3b4ea836b09a16d"
+    ],
+    "audio": "794a33ae3e8e087d252d1af34e74f5dbbbcde7ecc448966a5217e5b715d55f15"
+   }
+  },
+  {
+   "name": "cover/empty",
+   "input": {
+    "file": "320-tagged.mp3",
+    "d": {
+     "maximum_bit_depth": {
+      "py": "int",
+      "v": 24
+     },
+     "copyright": "2006 Channel Classics Records 2006 Channel Classics Records",
+     "performers": "Gustav Mahler, Composer - Copyright Control, MusicPublisher - Ivan Fischer, Conductor, MainArtist - Budapest Festival Orchestra, Orchestra, MainArtist",
+     "audio_info": {
+      "replaygain_track_peak": {
+       "py": "float",
+       "v": 0.926331
+      },
+      "replaygain_track_gain": {
+       "py": "float",
+       "v": -0.34
+      }
+     },
+     "performer": {
+      "name": "Budapest Festival Orchestra",
+      "id": {
+       "py": "int",
+       "v": 37552
+      }
+     },
+     "work": "Symphony No. 2 \"Resurrection\"",
+     "composer": {
+      "name": "Gustav Mahler",
+      "id": {
+       "py": "int",
+       "v": 437
+      }
+     },
+     "isrc": "NLA460810033",
+     "title": "I. Allegro maestoso",
+     "version": {
+      "py": "none"
+     },
+     "duration": {
+      "py": "int",
+      "v": 1306
+     },
+     "parental_warning": false,
+     "track_number": {
+      "py": "int",
+      "v": 1
+     },
+     "maximum_channel_count": {
+      "py": "int",
+      "v": 2
+     },
+     "id": {
+      "py": "int",
+      "v": 200786709
+     },
+     "media_number": {
+      "py": "int",
+      "v": 1
+     },
+     "maximum_sampling_rate": {
+      "py": "int",
+      "v": 192
+     },
+     "release_date_original": "2006-01-01",
+     "release_date_download": "2006-01-01",
+     "release_date_stream": "2006-01-01",
+     "release_date_purchase": "2006-01-01",
+     "purchasable": true,
+     "streamable": true,
+     "previewable": true,
+     "sampleable": true,
+     "downloadable": true,
+     "displayable": true,
+     "purchasable_at": {
+      "py": "int",
+      "v": 1784502000
+     },
+     "streamable_at": {
+      "py": "int",
+      "v": 1784502000
+     },
+     "hires": true,
+     "hires_streamable": true
+    },
+    "album": {
+     "id": "xf2zfbfjz0w1b",
+     "title": "Mahler: Symphony No. 2",
+     "version": {
+      "py": "none"
+     },
+     "artist": {
+      "image": {
+       "py": "none"
+      },
+      "name": "Budapest Festival Orchestra",
+      "id": {
+       "py": "int",
+       "v": 37552
+      },
+      "albums_count": {
+       "py": "int",
+       "v": 49
+      },
+      "slug": "budapest-festival-orchestra",
+      "picture": {
+       "py": "none"
+      }
+     },
+     "artists": [
+      {
+       "id": {
+        "py": "int",
+        "v": 37552
+       },
+       "name": "Budapest Festival Orchestra",
+       "roles": [
+        "main-artist",
+        "orchestra"
+       ]
+      },
+      {
+       "id": {
+        "py": "int",
+        "v": 32425
+       },
+       "name": "Iván Fischer",
+       "roles": [
+        "main-artist",
+        "conductor"
+       ]
+      }
+     ],
+     "release_date_original": "2006-01-01",
+     "genre": {
+      "path": [
+       {
+        "py": "int",
+        "v": 10
+       }
+      ],
+      "color": "#0070ef",
+      "name": "Classical",
+      "id": {
+       "py": "int",
+       "v": 10
+      },
+      "slug": "classique"
+     },
+     "genres_list": [
+      "Classique"
+     ],
+     "copyright": "2006 Channel Classics Records 2006 Channel Classics Records",
+     "label": {
+      "name": "Channel Classics",
+      "id": {
+       "py": "int",
+       "v": 4246334
+      },
+      "albums_count": {
+       "py": "int",
+       "v": 528
+      },
+      "supplier_id": {
+       "py": "int",
+       "v": 129
+      },
+      "slug": "channel-classics"
+     },
+     "upc": "0723385235064",
+     "product_type": "single",
+     "release_type": "album",
+     "media_count": {
+      "py": "int",
+      "v": 2
+     },
+     "tracks_count": {
+      "py": "int",
+      "v": 5
+     },
+     "tracks": {
+      "items": [
+       {
+        "media_number": {
+         "py": "int",
+         "v": 1
+        }
+       },
+       {
+        "media_number": {
+         "py": "int",
+         "v": 1
+        }
+       },
+       {
+        "media_number": {
+         "py": "int",
+         "v": 2
+        }
+       },
+       {
+        "media_number": {
+         "py": "int",
+         "v": 2
+        }
+       },
+       {
+        "media_number": {
+         "py": "int",
+         "v": 2
+        }
+       }
+      ]
+     }
+    },
+    "istrack": false,
+    "em_image": true,
+    "cover": "empty",
     "settings": {}
    },
    "output": {

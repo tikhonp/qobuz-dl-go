@@ -1,4 +1,4 @@
-// Ports qobuz_dl/exceptions.py from qobuz-dl 2.5.9, plus APIError and the
+// Ports qobuz_dl/exceptions.py from qobuz-dl 2.7.4, plus APIError and the
 // sentinels for failures Python handles without an exception class.
 
 package qobuzdl

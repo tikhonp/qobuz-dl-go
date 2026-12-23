@@ -134,7 +134,7 @@ func runNaming(t *testing.T, in *pyDict) namingResult {
 			if multiple {
 				m = track.get("media_number", nil)
 			}
-			p, err := d.trackPath(folder, track, album, false, m, ext)
+			p, _, err := d.trackPath(folder, track, album, false, m, ext)
 			if err != nil {
 				return fail(err)
 			}
@@ -156,7 +156,7 @@ func runNaming(t *testing.T, in *pyDict) namingResult {
 		if folder, err = processFolderFormatWithSubdirs(d.log, d.folderFormat, attrs, &root, s.LegacyCharmap, s.DisableSmartTruncation); err != nil {
 			return fail(err)
 		}
-		p, err := d.trackPath(folder, track, track, true, false, ext)
+		p, _, err := d.trackPath(folder, track, track, true, false, ext)
 		if err != nil {
 			return fail(err)
 		}
@@ -330,7 +330,7 @@ func TestSmartTruncation(t *testing.T) {
 	album := newDict()
 	album.set("title", "A")
 	d := newDownload(nil, o, "id", "/ROOT", nil)
-	p, err := d.trackPath("/ROOT", track, album, false, nil, ".flac")
+	p, _, err := d.trackPath("/ROOT", track, album, false, nil, ".flac")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -340,7 +340,7 @@ func TestSmartTruncation(t *testing.T) {
 	}
 	o.Settings.DisableSmartTruncation = true
 	d = newDownload(nil, o, "id", "/ROOT", nil)
-	p, _ = d.trackPath("/ROOT", track, album, false, nil, ".flac")
+	p, _, _ = d.trackPath("/ROOT", track, album, false, nil, ".flac")
 	if strings.Contains(p, "...") {
 		t.Errorf("without truncation: %q", p)
 	}

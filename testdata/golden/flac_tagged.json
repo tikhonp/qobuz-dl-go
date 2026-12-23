@@ -1,5 +1,5 @@
 {
- "generator": "qobuz-dl 2.5.9",
+ "generator": "qobuz-dl 2.7.4",
  "cases": [
   {
    "name": "album/multi_disc/47683510",
@@ -9443,6 +9443,378 @@
     "istrack": false,
     "em_image": true,
     "cover": "none",
+    "settings": {}
+   },
+   "output": {
+    "prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "blocks": [
+     [
+      {
+       "py": "int",
+       "v": 0
+      },
+      {
+       "py": "int",
+       "v": 34
+      }
+     ],
+     [
+      {
+       "py": "int",
+       "v": 4
+      },
+      {
+       "py": "int",
+       "v": 826
+      }
+     ],
+     [
+      {
+       "py": "int",
+       "v": 1
+      },
+      {
+       "py": "int",
+       "v": 8192
+      }
+     ]
+    ],
+    "vendor": "",
+    "comments": [
+     [
+      "ALBUM",
+      "Mahler: Symphony No. 2"
+     ],
+     [
+      "TITLE",
+      "I. Allegro maestoso"
+     ],
+     [
+      "ALBUMARTIST",
+      "Budapest Festival Orchestra"
+     ],
+     [
+      "ALBUMARTIST",
+      "Iván Fischer"
+     ],
+     [
+      "ARTIST",
+      "Budapest Festival Orchestra"
+     ],
+     [
+      "ARTIST",
+      "Ivan Fischer"
+     ],
+     [
+      "COMPOSER",
+      "Gustav Mahler"
+     ],
+     [
+      "DATE",
+      "2006-01-01"
+     ],
+     [
+      "GENRE",
+      "Classical"
+     ],
+     [
+      "COPYRIGHT",
+      "2006 Channel Classics Records 2006 Channel Classics Records"
+     ],
+     [
+      "LABEL",
+      "Channel Classics"
+     ],
+     [
+      "ISRC",
+      "NLA460810033"
+     ],
+     [
+      "BARCODE",
+      "0723385235064"
+     ],
+     [
+      "MEDIATYPE",
+      "SINGLE"
+     ],
+     [
+      "RELEASETYPE",
+      "album"
+     ],
+     [
+      "REPLAYGAIN_TRACK_GAIN",
+      "-0.34 dB"
+     ],
+     [
+      "REPLAYGAIN_TRACK_PEAK",
+      "0.926331"
+     ],
+     [
+      "WORK",
+      "Symphony No. 2 \"Resurrection\""
+     ],
+     [
+      "CONDUCTOR",
+      "Ivan Fischer"
+     ],
+     [
+      "ENSEMBLE",
+      "Budapest Festival Orchestra"
+     ],
+     [
+      "QOBUZTRACKID",
+      "200786709"
+     ],
+     [
+      "QOBUZALBUMID",
+      "xf2zfbfjz0w1b"
+     ],
+     [
+      "QOBUZ ALBUM URL",
+      "https://www.qobuz.com/album/mahler-symphony-no-2/xf2zfbfjz0w1b"
+     ],
+     [
+      "TRACKNUMBER",
+      "1"
+     ],
+     [
+      "TRACKTOTAL",
+      "2"
+     ],
+     [
+      "DISCNUMBER",
+      "1"
+     ],
+     [
+      "DISCTOTAL",
+      "2"
+     ]
+    ],
+    "pictures": [],
+    "audio": "8a04c2315333d5f35e0b78e6ced2ebb4617735ecf55210f53d4ca8c7c93a4d19",
+    "sha256": "11b00f452a19ed4455f414a67fa42a3b2ff9e9640c50f354076fbdbf9c87e20e"
+   }
+  },
+  {
+   "name": "cover/empty",
+   "input": {
+    "file": "24-96.flac",
+    "d": {
+     "maximum_bit_depth": {
+      "py": "int",
+      "v": 24
+     },
+     "copyright": "2006 Channel Classics Records 2006 Channel Classics Records",
+     "performers": "Gustav Mahler, Composer - Copyright Control, MusicPublisher - Ivan Fischer, Conductor, MainArtist - Budapest Festival Orchestra, Orchestra, MainArtist",
+     "audio_info": {
+      "replaygain_track_peak": {
+       "py": "float",
+       "v": 0.926331
+      },
+      "replaygain_track_gain": {
+       "py": "float",
+       "v": -0.34
+      }
+     },
+     "performer": {
+      "name": "Budapest Festival Orchestra",
+      "id": {
+       "py": "int",
+       "v": 37552
+      }
+     },
+     "work": "Symphony No. 2 \"Resurrection\"",
+     "composer": {
+      "name": "Gustav Mahler",
+      "id": {
+       "py": "int",
+       "v": 437
+      }
+     },
+     "isrc": "NLA460810033",
+     "title": "I. Allegro maestoso",
+     "version": {
+      "py": "none"
+     },
+     "duration": {
+      "py": "int",
+      "v": 1306
+     },
+     "parental_warning": false,
+     "track_number": {
+      "py": "int",
+      "v": 1
+     },
+     "maximum_channel_count": {
+      "py": "int",
+      "v": 2
+     },
+     "id": {
+      "py": "int",
+      "v": 200786709
+     },
+     "media_number": {
+      "py": "int",
+      "v": 1
+     },
+     "maximum_sampling_rate": {
+      "py": "int",
+      "v": 192
+     },
+     "release_date_original": "2006-01-01",
+     "release_date_download": "2006-01-01",
+     "release_date_stream": "2006-01-01",
+     "release_date_purchase": "2006-01-01",
+     "purchasable": true,
+     "streamable": true,
+     "previewable": true,
+     "sampleable": true,
+     "downloadable": true,
+     "displayable": true,
+     "purchasable_at": {
+      "py": "int",
+      "v": 1784502000
+     },
+     "streamable_at": {
+      "py": "int",
+      "v": 1784502000
+     },
+     "hires": true,
+     "hires_streamable": true
+    },
+    "album": {
+     "id": "xf2zfbfjz0w1b",
+     "title": "Mahler: Symphony No. 2",
+     "version": {
+      "py": "none"
+     },
+     "artist": {
+      "image": {
+       "py": "none"
+      },
+      "name": "Budapest Festival Orchestra",
+      "id": {
+       "py": "int",
+       "v": 37552
+      },
+      "albums_count": {
+       "py": "int",
+       "v": 49
+      },
+      "slug": "budapest-festival-orchestra",
+      "picture": {
+       "py": "none"
+      }
+     },
+     "artists": [
+      {
+       "id": {
+        "py": "int",
+        "v": 37552
+       },
+       "name": "Budapest Festival Orchestra",
+       "roles": [
+        "main-artist",
+        "orchestra"
+       ]
+      },
+      {
+       "id": {
+        "py": "int",
+        "v": 32425
+       },
+       "name": "Iván Fischer",
+       "roles": [
+        "main-artist",
+        "conductor"
+       ]
+      }
+     ],
+     "release_date_original": "2006-01-01",
+     "genre": {
+      "path": [
+       {
+        "py": "int",
+        "v": 10
+       }
+      ],
+      "color": "#0070ef",
+      "name": "Classical",
+      "id": {
+       "py": "int",
+       "v": 10
+      },
+      "slug": "classique"
+     },
+     "genres_list": [
+      "Classique"
+     ],
+     "copyright": "2006 Channel Classics Records 2006 Channel Classics Records",
+     "label": {
+      "name": "Channel Classics",
+      "id": {
+       "py": "int",
+       "v": 4246334
+      },
+      "albums_count": {
+       "py": "int",
+       "v": 528
+      },
+      "supplier_id": {
+       "py": "int",
+       "v": 129
+      },
+      "slug": "channel-classics"
+     },
+     "upc": "0723385235064",
+     "product_type": "single",
+     "release_type": "album",
+     "media_count": {
+      "py": "int",
+      "v": 2
+     },
+     "tracks_count": {
+      "py": "int",
+      "v": 5
+     },
+     "tracks": {
+      "items": [
+       {
+        "media_number": {
+         "py": "int",
+         "v": 1
+        }
+       },
+       {
+        "media_number": {
+         "py": "int",
+         "v": 1
+        }
+       },
+       {
+        "media_number": {
+         "py": "int",
+         "v": 2
+        }
+       },
+       {
+        "media_number": {
+         "py": "int",
+         "v": 2
+        }
+       },
+       {
+        "media_number": {
+         "py": "int",
+         "v": 2
+        }
+       }
+      ]
+     }
+    },
+    "istrack": false,
+    "em_image": true,
+    "cover": "empty",
     "settings": {}
    },
    "output": {

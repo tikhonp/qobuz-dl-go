@@ -234,3 +234,30 @@ func (h recordHandler) Handle(_ context.Context, r slog.Record) error {
 }
 func (h recordHandler) WithAttrs([]slog.Attr) slog.Handler { return h }
 func (h recordHandler) WithGroup(string) slog.Handler      { return h }
+
+func TestValidAudioGolden(t *testing.T) {
+	for _, c := range loadGolden(t, "audio_checks") {
+		in := c.Input.(*pyDict)
+		path := filepath.Join("testdata", "fixtures", in.get("path", nil).(string))
+		if got := isValidAudioFile(path, in.get("mp3", nil).(bool)); got != c.Output {
+			t.Errorf("%s: got %t, want %v", c.Name, got, c.Output)
+		}
+	}
+}
+
+func TestZeroDurationFLAC(t *testing.T) {
+	data, err := os.ReadFile(filepath.Join("testdata", "fixtures", "audio", "16-44.1.flac"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	// STREAMINFO starts after the signature and block header. Clear its 36-bit sample count.
+	data[8+13] &= 0xf0
+	clear(data[8+14 : 8+18])
+	path := filepath.Join(t.TempDir(), "empty.flac")
+	if err := os.WriteFile(path, data, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if isValidAudioFile(path, false) {
+		t.Error("accepted a FLAC with no samples")
+	}
+}

@@ -1,4 +1,4 @@
-// Ports qobuz_dl/settings.py from qobuz-dl 2.5.9: QobuzDLSettings without the
+// Ports qobuz_dl/settings.py from qobuz-dl 2.7.4: QobuzDLSettings without the
 // fields only the Python CLI, config.ini and the lyrics code read.
 
 package qobuzdl

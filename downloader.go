@@ -1,4 +1,4 @@
-// Ports qobuz_dl/downloader.py from qobuz-dl 2.5.9: Download, the naming
+// Ports qobuz_dl/downloader.py from qobuz-dl 2.7.4: Download, the naming
 // helpers, the extras and both transfers. Lyrics, booklet-only downloads,
 // filter_label and playlist_as_albums are not ported.
 
@@ -342,6 +342,7 @@ func (d *download) downloadRelease(ctx context.Context) (*Release, error) {
 	if err != nil {
 		return failRelease(rel, err)
 	}
+	d.logMixedResolution(tracksMeta)
 	if err := d.determineFormats(albumMeta, albumAttr, tracksMeta, nil, false, fileFormat); err != nil {
 		return failRelease(rel, err)
 	}
@@ -840,14 +841,13 @@ func (d *download) fileName(tmpl string, attrs pyAttrs) (string, error) {
 	return sanitizeFilename(CleanFilename(formatted, d.opts.Settings.LegacyCharmap), "_"), nil
 }
 
-// trackPath is the naming part of _download_and_tag: the final file of a
-// track under rootDir, disc folder included, cut to 180 characters and
-// fitted to the file system.
-func (d *download) trackPath(rootDir string, track, albumOrTrack *pyDict, isTrack bool, multiple any, ext string) (string, error) {
+// trackPath builds the path and tag overrides together because the templates
+// use the same filename fields.
+func (d *download) trackPath(rootDir string, track, albumOrTrack *pyDict, isTrack bool, multiple any, ext string) (string, *pyDict, error) {
 	s := &d.opts.Settings
 	trackArtist, err := safeGet(track, nil, "performer", "name")
 	if err != nil {
-		return "", err
+		return "", nil, err
 	}
 	var album any = albumOrTrack
 	if isTrack {
@@ -856,13 +856,17 @@ func (d *download) trackPath(rootDir string, track, albumOrTrack *pyDict, isTrac
 	albumD, err := asDict(album)
 	if err != nil {
 		d.log.Error("Error getting album artist: " + pyExceptionStr(err))
-		return "", err
+		return "", nil, err
 	}
 	attrs, err := getFilenameAttr(d.log, trackArtist, track, albumD)
 	if err != nil {
-		return "", err
+		return "", nil, err
 	}
 
+	custom, err := d.customTags(attrs)
+	if err != nil {
+		return "", nil, err
+	}
 	var formatted string
 	switch {
 	case d.isPlaylist:
@@ -872,31 +876,52 @@ func (d *download) trackPath(rootDir string, track, albumOrTrack *pyDict, isTrac
 	default:
 		formatted, err = d.fileName(d.trackFormat, attrs)
 		if err != nil {
-			return "", err
+			return "", nil, err
 		}
 		if pyTruthy(multiple) {
 			more, err := pyLess(int64(1), albumOrTrack.get("media_count", int64(1)))
 			if err != nil {
-				return "", err
+				return "", nil, err
 			}
 			if more {
 				folder, err := d.discFolder(multiple)
 				if err != nil {
-					return "", err
+					return "", nil, err
 				}
 				formatted = pyPathJoin(folder, formatted)
 			}
 		}
 	}
 	if err != nil {
-		return "", err
+		return "", nil, err
 	}
 	if !s.DisableSmartTruncation && pyLen(formatted) > OKMaxCharacterLength {
 		formatted = cutMiddle(formatted, 110, 60)
 	}
 	// The file name is shortened further only if the file system refuses it.
 	finalDir, finalName := pySplit(pyPathJoin(rootDir, formatted))
-	return pyPathJoin(finalDir, fitName(finalDir, finalName, ext, 0)), nil
+	return pyPathJoin(finalDir, fitName(finalDir, finalName, ext, 0)), custom, nil
+}
+
+// customTags uses PartialFormatter with an empty replacement for missing fields.
+func (d *download) customTags(attrs pyAttrs) (*pyDict, error) {
+	tags := newDict()
+	for _, field := range []struct{ key, format string }{
+		{"ALBUM", d.opts.AlbumTagFormat}, {"DATE", d.opts.DateTagFormat}, {"GENRE", d.opts.GenreTagFormat},
+	} {
+		if field.format == "" {
+			continue
+		}
+		v, err := buildString([]rune(field.format), attrs, 2, true)
+		if err != nil {
+			return nil, err
+		}
+		tags.set(field.key, pyStrip(v, ""))
+	}
+	if version := attrs["album_version"]; pyTruthy(version) {
+		tags.set("ALBUMVERSION", pyStrip(pyStr(version), ""))
+	}
+	return tags, nil
 }
 
 // downloadAndTag is _download_and_tag: the track's file name, the tiers from
@@ -920,15 +945,24 @@ func (d *download) downloadAndTag(ctx context.Context, rootDir string, tmpCount 
 	if quality == 5 {
 		ext = ".mp3"
 	}
-	finalFile, err := d.trackPath(rootDir, track, albumOrTrack, isTrack, multiple, ext)
+	finalFile, custom, err := d.trackPath(rootDir, track, albumOrTrack, isTrack, multiple, ext)
 	if err != nil {
 		return escape(err)
 	}
 	if pathExists(finalFile) {
-		d.info(fmt.Sprintf("[*] Skipping: %s (Already exists)", posixBasename(finalFile)))
-		tr.Outcome, tr.Path = OutcomeSkipped, finalFile
-		existingFormat(&tr)
-		return tr, nil
+		if isValidAudioFile(finalFile, quality == 5) {
+			d.info(fmt.Sprintf("[*] Skipping: %s (Already exists)", posixBasename(finalFile)))
+			tr.Outcome, tr.Path = OutcomeSkipped, finalFile
+			existingFormat(&tr)
+			return tr, nil
+		}
+		if !isFile(finalFile) {
+			return fail(fmt.Errorf("qobuzdl: expected a regular audio file at %s", finalFile))
+		}
+		d.warn("[!] Removing corrupt or empty audio file: " + posixBasename(finalFile))
+		if err := os.Remove(finalFile); err != nil {
+			return fail(err)
+		}
 	}
 	if ctx.Err() != nil {
 		return fail(stopped(ctx))
@@ -964,7 +998,11 @@ func (d *download) downloadAndTag(ctx context.Context, rootDir string, tmpCount 
 		}
 	}()
 	trackNo := pyZfill(pyStr(track.get("track_number", int64(0))), 2)
-	desc := trackNo + ". " + pyStr(track.get("title", nil))
+	title, err := downloaderGetTitle(track)
+	if err != nil {
+		return escape(err)
+	}
+	desc := trackNo + ". " + pyStr(title)
 
 	startIdx := max(slices.Index(fallbackTiers, quality), 0)
 	// With fallback off a track is saved in the requested quality or not at all.
@@ -990,6 +1028,7 @@ func (d *download) downloadAndTag(ctx context.Context, rootDir string, tmpCount 
 		if ctx.Err() != nil {
 			return fail(stopped(ctx))
 		}
+		removeFile(filename)
 		tierErrors = append(tierErrors, fmt.Errorf("format %d: %w", attempt, err))
 	}
 	if fresh == nil {
@@ -998,29 +1037,30 @@ func (d *download) downloadAndTag(ctx context.Context, rootDir string, tmpCount 
 		return fail(fmt.Errorf("%w: %w", ErrAllTiers, errors.Join(tierErrors...)))
 	}
 
-	// The format the server delivered, such as MP3 after falling back from
-	// lossless, decides the extension and the tagger.
-	if v := fresh.get("format_id", nil); pyTruthy(v) {
-		n, err := pyInt(v)
-		switch {
-		case err == nil:
-			finalFmt = int(n)
-		case !isPy(err, pyTypeError, pyValueError):
-			return escape(err)
-		}
+	if ctx.Err() != nil {
+		return fail(stopped(ctx))
 	}
-	tagger, codec := TagFLAC, "FLAC"
+	// The delivered format determines both the extension and the tagger.
+	finalFmt = deliveredFormat(fresh, finalFmt)
+	tagger, codec := tagFLAC, "FLAC"
 	ext = ".flac"
 	if finalFmt == 5 {
-		tagger, codec, ext = TagMP3, "MP3", ".mp3"
+		tagger, codec, ext = tagMP3, "MP3", ".mp3"
 	}
 	root, _ := pySplitext(finalFile)
 	finalFile = root + ext
-	if err := tagger(d.log, filename, rootDir, finalFile, track, albumOrTrack, isTrack, d.opts.EmbedArt, s); err != nil {
+	if err := tagger(d.log, filename, rootDir, finalFile, track, albumOrTrack, isTrack, d.opts.EmbedArt, s, custom); err != nil {
+		if isFile(finalFile) && !isValidAudioFile(finalFile, finalFmt == 5) {
+			removeFile(finalFile)
+		}
 		d.log.Error("[!] Error tagging: " + pyExceptionStr(err))
 		return fail(fmt.Errorf("qobuzdl: tagging %s: %w", posixBasename(finalFile), err))
 	}
 
+	if !isValidAudioFile(finalFile, finalFmt == 5) {
+		removeFile(finalFile)
+		return fail(fmt.Errorf("%w: invalid tagged audio file %s", ErrTransfer, posixBasename(finalFile)))
+	}
 	if s.Delay > 0 && ctx.Err() == nil {
 		d.info(fmt.Sprintf("[*] Sleeping for %s seconds to prevent rate limiting...", seconds(s.Delay)))
 		_ = sleepCtx(ctx, s.Delay)
@@ -1030,6 +1070,15 @@ func (d *download) downloadAndTag(ctx context.Context, rootDir string, tmpCount 
 	tr.BitDepth = int(asFloat(fresh.get("bit_depth", nil)))
 	tr.SamplingRate = asFloat(fresh.get("sampling_rate", nil))
 	return tr, nil
+}
+
+func deliveredFormat(answer *pyDict, requested int) int {
+	if v := answer.get("format_id", nil); pyTruthy(v) {
+		if n, err := pyInt(v); err == nil {
+			return int(n)
+		}
+	}
+	return requested
 }
 
 // tryTier is one pass of the tier loop: a fresh URL, then the direct
@@ -1063,15 +1112,19 @@ func (d *download) tryTier(ctx context.Context, track *pyDict, fmtID int, filena
 		meter := newByteMeter(d.progress, pos)
 		err := d.transfer(ctx, pyStr(answer.get("url", nil)), filename, meter.update)
 		meter.finish()
+		if ctx.Err() != nil {
+			return nil, stopped(ctx)
+		}
+		if err == nil && !isValidAudioFile(filename, deliveredFormat(answer, fmtID) == 5) {
+			removeFile(filename)
+			err = errors.New("downloaded audio file failed integrity check")
+		}
 		if err == nil {
 			d.info("  L Completed: " + desc)
 			return answer, nil
 		}
-		if ctx.Err() != nil {
-			return nil, stopped(ctx)
-		}
 		directTransferErr = fmt.Errorf("%w: direct: %w", ErrTransfer, err)
-		d.warn("[!] Akamai block detected. Activating fallback segmented download...")
+		d.warn("[!] Download failed. Trying segmented transfer...")
 		answer, err = d.client.getTrackURL(ctx, pyStr(id), fmtID, true)
 		if err != nil {
 			d.log.Debug("tier failed", "track", pyStr(id), "format", fmtID, "error", err)
@@ -1087,6 +1140,12 @@ func (d *download) tryTier(ctx context.Context, track *pyDict, fmtID int, filena
 		meter := newByteMeter(d.progress, pos)
 		err := d.transferSegments(ctx, answer, filename, meter.update)
 		meter.finish()
+		if ctx.Err() != nil {
+			return nil, stopped(ctx)
+		}
+		if err == nil && !isValidAudioFile(filename, false) {
+			err = errors.New("remuxed audio file failed integrity check")
+		}
 		if err != nil {
 			d.log.Debug("tier failed", "track", pyStr(id), "format", fmtID, "error", err)
 			return nil, errors.Join(lookupErr, directTransferErr, fmt.Errorf("%w: segmented: %w", ErrTransfer, err))
@@ -1328,12 +1387,48 @@ func getTrackAttr(log *slog.Logger, meta *pyDict, trackTitle any, bitDepth, samp
 	b.val("quality_tag", qualityTag(fileFormat, bitDepth))
 	b.val("album_version", meta.get("version", ""))
 	b.val("version_tag", versionTag(meta.get("version", nil)))
-	b.val("disc_count", meta.get("media_count", ""))
-	b.val("track_count", meta.get("track_count", ""))
+	b.val("disc_number", fmt.Sprintf("%02d", mediaNumber(meta)))
+	b.val("disc_count", pyStr(pyOr(album.get("media_count", nil), int64(1))))
+	b.val("track_count", pyStr(pyOr(album.get("track_count", nil), "")))
 	b.val("ExplicitFlag", explicitFlag(album.get("parental_warning", nil)))
 	b.val("explicit", explicitFlag(album.get("parental_warning", nil)))
 	b.add("release_type")(anyOf(formatReleaseType(album.get("release_type", nil))))
 	return b.attrs, b.err
+}
+
+func mediaNumber(track *pyDict) int64 {
+	n, err := pyInt(pyOr(track.get("media_number", nil), int64(1)))
+	if err != nil {
+		return 1
+	}
+	return n
+}
+
+// filenameTrackCount counts only the current disc when the album lists its tracks.
+func filenameTrackCount(album, track *pyDict, disc int64) (string, error) {
+	if tracks, ok := album.get("tracks", nil).(*pyDict); ok {
+		if items := tracks.get("items", nil); pyTruthy(items) {
+			list, err := pyIter(items)
+			if err != nil {
+				return "", err
+			}
+			count := 0
+			for _, item := range list {
+				t, err := asDict(item)
+				if err != nil {
+					return "", err
+				}
+				if pyEqual(t.get("media_number", int64(1)), disc) {
+					count++
+				}
+			}
+			return strconv.Itoa(count), nil
+		}
+		if total := tracks.get("total", nil); pyTruthy(total) {
+			return pyStr(total), nil
+		}
+	}
+	return pyStr(track.get("track_number", int64(0))), nil
 }
 
 // getFilenameAttr is _get_filename_attr: the attributes of a track's file
@@ -1356,6 +1451,21 @@ func getFilenameAttr(log *slog.Logger, trackArtist any, track, album *pyDict) (p
 	b.add("album_title")(downloaderGetTitle(album))
 	b.val("album_title_base", album.get("title", nil))
 	b.val("album_artist", albumArtist)
+	genre, err := subGet(album, "genre", "name", "")
+	if err != nil {
+		return nil, err
+	}
+	primary, err := strForMethod(pyOr(genre, ""), "split")
+	if err != nil {
+		return nil, err
+	}
+	if i := strings.IndexAny(primary, ";/"); i >= 0 {
+		primary = primary[:i]
+	}
+	b.val("album_genre", genre)
+	b.val("primary_genre", pyStrip(primary, ""))
+	b.val("album_version", album.get("version", ""))
+	b.val("version_tag", versionTag(album.get("version", nil)))
 	b.val("track_id", track.get("id", nil))
 	b.val("track_artist", trackArtist)
 	b.add("track_composer")(safeGet(track, nil, "composer", "name"))
@@ -1367,34 +1477,35 @@ func getFilenameAttr(log *slog.Logger, trackArtist any, track, album *pyDict) (p
 	b.val("track_title_base", track.get("title", nil))
 	b.val("version", track.get("version", nil))
 	b.add("year")(anyOf(yearOf(track, "release_date_original")))
-	b.add("disc_number")(anyOf(pyFormatValue(track.get("media_number", nil), "02")))
+	disc := mediaNumber(track)
+	b.val("disc_number", fmt.Sprintf("%02d", disc))
+	b.val("disc_count", pyStr(album.get("media_count", int64(1))))
+	b.add("track_count")(anyOf(filenameTrackCount(album, track, disc)))
 	b.val("release_date", track.get("release_date_original", nil))
 	b.val("ExplicitFlag", explicitFlag(track.get("parental_warning", nil)))
 	b.val("explicit", explicitFlag(track.get("parental_warning", nil)))
 	return b.attrs, b.err
 }
 
-// getFormat is _get_format: the release gate. It asks for the first track at
-// the requested format, unless a single track brings its answer, and gives
-// the format name, whether the quality was met, and the bit depth and rate
-// the answer names. Any failure there gives ("Unknown", met, None, None),
-// so a failed gate never skips a release; only an album without tracks
-// fails, with ErrNonStreamable.
+// getFormat probes the best streamable track on an album. A single track
+// already has an answer. A failed probe gives "Unknown" so the downloader
+// can still try the tracks. An empty album returns ErrNonStreamable.
 func (d *download) getFormat(ctx context.Context, item *pyDict, isTrackID bool, trackURL *pyDict) (format string, qualityMet bool, bitDepth, samplingRate any, err error) {
-	var trackDict any = item
+	trackDict := item
 	if !isTrackID {
 		noTracks := fmt.Errorf("%w: This release has no tracks available (possibly region-locked or removed)", ErrNonStreamable)
-		if !item.has("tracks") {
-			return "", false, nil, nil, noTracks
-		}
-		tracks, err := asDict(item.get("tracks", nil))
+		tracks, err := item.dict("tracks")
 		if err != nil {
 			return "", false, nil, nil, err
 		}
 		if !pyTruthy(tracks.get("items", nil)) {
 			return "", false, nil, nil, noTracks
 		}
-		if trackDict, err = pyIndex(tracks.get("items", nil), 0); err != nil {
+		items, err := tracks.list("items")
+		if err != nil {
+			return "", false, nil, nil, err
+		}
+		if trackDict, err = probeTrack(items); err != nil {
 			return "", false, nil, nil, err
 		}
 	}
@@ -1403,7 +1514,7 @@ func (d *download) getFormat(ctx context.Context, item *pyDict, isTrackID bool, 
 
 	answer := trackURL
 	if answer == nil || !pyTruthy(answer) {
-		id, err := pyGetItem(trackDict, "id")
+		id, err := trackDict.item("id")
 		if err != nil {
 			return unknown()
 		}
@@ -1443,24 +1554,59 @@ func (d *download) getFormat(ctx context.Context, item *pyDict, isTrackID bool, 
 	return format, qualityMet, bitDepth, samplingRate, nil
 }
 
-// pyIndex is v[i] for an int index.
-func pyIndex(v any, i int) (any, error) {
-	switch t := v.(type) {
-	case []any:
-		if i < len(t) {
-			return t[i], nil
+// A mixed release can start with a CD track even when later tracks are hi-res.
+func probeTrack(items []any) (*pyDict, error) {
+	var best *pyDict
+	for _, item := range items {
+		t, err := asDict(item)
+		if err != nil {
+			return nil, err
 		}
-		return nil, pyErr(pyIndexError, "list index out of range")
-	case string:
-		rs := []rune(t)
-		if i < len(rs) {
-			return string(rs[i]), nil
+		if best == nil || higherResolution(t, best) {
+			best = t
 		}
-		return nil, pyErr(pyIndexError, "string index out of range")
-	case *pyDict:
-		return nil, pyErr(pyKeyError, "%d", i)
 	}
-	return nil, pyErr(pyTypeError, "'%s' object is not subscriptable", pyTypeName(v))
+	return best, nil
+}
+
+func higherResolution(a, b *pyDict) bool {
+	sa, sb := pyTruthy(a.get("streamable", true)), pyTruthy(b.get("streamable", true))
+	if sa != sb {
+		return sa
+	}
+	return compareResolution(a, b) > 0
+}
+
+func compareResolution(a, b *pyDict) int {
+	for _, key := range []string{"maximum_bit_depth", "maximum_sampling_rate"} {
+		if c, ok := cmpNumbers(a.get(key, nil), b.get(key, nil)); ok && c != 0 {
+			return c
+		}
+	}
+	return 0
+}
+
+func (d *download) logMixedResolution(items []any) {
+	if d.opts.Quality != 7 && d.opts.Quality != 27 {
+		return
+	}
+	var tracks []*pyDict
+	for _, item := range items {
+		t, ok := item.(*pyDict)
+		if ok && pyTruthy(t.get("maximum_bit_depth", nil)) && pyTruthy(t.get("maximum_sampling_rate", nil)) {
+			tracks = append(tracks, t)
+		}
+	}
+	slices.SortStableFunc(tracks, compareResolution)
+	tracks = slices.CompactFunc(tracks, func(a, b *pyDict) bool { return compareResolution(a, b) == 0 })
+	if len(tracks) < 2 {
+		return
+	}
+	var tiers []string
+	for _, t := range tracks {
+		tiers = append(tiers, pyStr(t.get("maximum_bit_depth", nil))+"b/"+pyStr(t.get("maximum_sampling_rate", nil))+"kHz")
+	}
+	d.info("[*] Mixed-resolution release on Qobuz (" + strings.Join(tiers, ", ") + "): each track will be downloaded at the highest available quality within your selected tier.")
 }
 
 // determineFormats is _determine_formats: the first combination of folder,
@@ -1886,7 +2032,7 @@ const transferAttempts = 5
 
 var (
 	errFileNotFound = errors.New("qobuzdl: HTTP 404: File not found on server")
-	errIncomplete   = errors.New("qobuzdl: Incomplete download")
+	errIncomplete   = errors.New("qobuzdl: Incomplete or empty download")
 )
 
 // Request headers of tqdm_download.
@@ -1896,8 +2042,8 @@ const (
 )
 
 // transfer is tqdm_download: up to five attempts, each resuming with Range
-// from the bytes already saved. A 416 counts as done. A 404, or any error
-// whose text holds "404", deletes the file and fails at once; other errors
+// from the bytes already saved. A 416 needs a nonempty partial file.
+// A 404, or any error whose text holds "404", deletes the file and fails at once; other errors
 // sleep RetryDelays and retry. An attempt that ends short of the announced
 // size, without an error, retries at once. More bytes than announced
 // deletes the file but keeps the count, so the next attempt resumes into a
@@ -1967,7 +2113,7 @@ func removeFile(name string) {
 }
 
 // transferAttempt is one pass of tqdm_download's loop. complete is true when
-// the file is whole or the server answered 416. An error is what Python
+// the file is whole or a resume got a 416. An error is what Python
 // raises inside the attempt; a short body without one returns neither.
 func (d *download) transferAttempt(ctx context.Context, url, fname string, attempt int, downloaded, total *int64,
 	onBytes func(done, total int64)) (complete bool, err error) {
@@ -1997,7 +2143,10 @@ func (d *download) transferAttempt(ctx context.Context, url, fname string, attem
 	timers.startIdle()
 
 	if resp.StatusCode == http.StatusRequestedRangeNotSatisfiable {
-		return true, nil
+		if *downloaded > 0 && nonemptyFile(fname) {
+			return true, nil
+		}
+		return false, errors.New("qobuzdl: HTTP 416 on empty download")
 	}
 	if resp.StatusCode != http.StatusOK && resp.StatusCode != http.StatusPartialContent {
 		return false, fmt.Errorf("qobuzdl: transfer: Status Server: %d", resp.StatusCode)
@@ -2058,6 +2207,10 @@ func (d *download) transferAttempt(ctx context.Context, url, fname string, attem
 	}
 	if readErr != nil {
 		return false, readErr
+	}
+	if *downloaded == 0 {
+		removeFile(fname)
+		return false, errors.New("qobuzdl: server returned 0 bytes")
 	}
 	if *downloaded > *total && *total > 0 {
 		removeFile(fname)
@@ -2513,7 +2666,14 @@ func (d *download) remux(ctx context.Context, src, dst string) error {
 	cmd := exec.CommandContext(ctx, ffmpeg, "-nostdin", "-v", "error", "-y", "-i", src, "-c:a", "copy", "-f", "flac", dst)
 	stderr := &cappedBuffer{max: stderrMax}
 	cmd.Stderr = stderr
-	if err := cmd.Run(); err != nil {
+	err := cmd.Run()
+	if err == nil && !nonemptyFile(dst) {
+		err = errors.New("empty or missing output")
+	}
+	if err != nil {
+		if isFile(dst) {
+			removeFile(dst)
+		}
 		if ctx.Err() != nil {
 			return stopped(ctx)
 		}

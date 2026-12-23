@@ -1,4 +1,4 @@
-"""Downloads one Qobuz URL with qobuz-dl 2.5.9 the way Music Shelf's bot does.
+"""Downloads one Qobuz URL with qobuz-dl 2.7.4 the way Music Shelf's bot does.
 
     QOBUZ_TOKEN=... testdata/gen/.venv/bin/python -I testdata/gen/parity.py [--db FILE] URL OUTDIR
     testdata/gen/.venv/bin/python -I testdata/gen/parity.py --fake BASE URL OUTDIR

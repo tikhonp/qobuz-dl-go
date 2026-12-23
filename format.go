@@ -1,4 +1,4 @@
-// str.format and format(value, spec) for the values qobuz-dl 2.5.9 puts in
+// str.format and format(value, spec) for the values qobuz-dl 2.7.4 puts in
 // its templates. It ports no Python file; it follows CPython 3.14.10's
 // Objects/stringlib/unicode_format.h, Python/formatter_unicode.c and
 // Python/pystrtod.c, whose function names the comments below use.
@@ -22,12 +22,12 @@ const maxFormatWidth = 1 << 24
 // pyFormat is tmpl.format(**attrs). There are no positional arguments, so
 // {} and {0} raise IndexError.
 func pyFormat(tmpl string, attrs pyAttrs) (string, error) {
-	return buildString([]rune(tmpl), attrs, 2)
+	return buildString([]rune(tmpl), attrs, 2, false)
 }
 
 // buildString renders a template; depth stops nesting in specs after one
 // level, as CPython's recursion_depth of 2 does.
-func buildString(s []rune, attrs pyAttrs, depth int) (string, error) {
+func buildString(s []rune, attrs pyAttrs, depth int, partial bool) (string, error) {
 	if depth <= 0 {
 		return "", pyErr(pyValueError, "Max string recursion exceeded")
 	}
@@ -71,7 +71,7 @@ func buildString(s []rune, attrs pyAttrs, depth int) (string, error) {
 			return "", err
 		}
 		pos = next
-		out, err := renderMarkup(f, attrs, depth)
+		out, err := renderMarkup(f, attrs, depth, partial)
 		if err != nil {
 			return "", err
 		}
@@ -155,8 +155,11 @@ loop:
 // renderMarkup is output_markup. It looks the field up, converts it, expands
 // its spec and formats it, in that order, so the first failing step decides
 // the error.
-func renderMarkup(f field, attrs pyAttrs, depth int) (string, error) {
+func renderMarkup(f field, attrs pyAttrs, depth int, partial bool) (string, error) {
 	v, err := fieldValue(f.name, attrs)
+	if partial && isPy(err, pyKeyError, pyAttributeError) {
+		v, err = nil, nil
+	}
 	if err != nil {
 		return "", err
 	}
@@ -176,9 +179,12 @@ func renderMarkup(f field, attrs pyAttrs, depth int) (string, error) {
 	}
 	spec := string(f.spec)
 	if f.expand {
-		if spec, err = buildString(f.spec, attrs, depth-1); err != nil {
+		if spec, err = buildString(f.spec, attrs, depth-1, partial); err != nil {
 			return "", err
 		}
+	}
+	if partial && !pyTruthy(v) {
+		return "", nil
 	}
 	return pyFormatValue(v, spec)
 }

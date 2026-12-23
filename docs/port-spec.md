@@ -1,6 +1,6 @@
 # Port spec
 
-Notes on how qobuz-dl 2.5.9 behaves, for the port. They were checked line by line against the source at tag `v2.5.9`, commit `e21f92a`, which matches the PyPI build `qobuz-dl-ultimate==2.5.9`. Where they disagree with the source, the source wins and this file gets fixed.
+These notes describe qobuz-dl `v2.7.4`, commit `6045ee2`. The golden tests run the PyPI build `qobuz-dl-ultimate==2.7.4`. Where the notes disagree with the tagged source, follow the source.
 
 Quirks that look like upstream bugs are kept on purpose and marked "kept". The port copies them so the files come out the same.
 
@@ -142,7 +142,7 @@ Track key: `key` splits on dots into three parts, `_`, `wrapped` and `iv`; `raw_
 `_get_format(item, is_track_id, track_url_dict)`:
 
 1. For an album, no `tracks.items` raises `NonStreamable`.
-2. The answer is `track_url_dict` when given, which single tracks do; otherwise `get_track_url(first track, requested format)`, which may go segmented.
+2. A single track uses its existing `track_url_dict`. For an album, choose the maximum of `(streamable, maximum_bit_depth, maximum_sampling_rate)` and call `get_track_url` at the requested format. Missing streamability defaults to true. Missing depths and rates count as zero. The first track wins a tie. At quality 7 or 27, the downloader logs the distinct resolutions in ascending order if there is more than one.
 3. Inside a catch-all: an empty answer raises `KeyError`. `quality_met` starts true and turns false when `restrictions` is a list with an entry whose `code` is `QL_DOWNGRADE`. The answer is `("MP3" if requested is 5 else "FLAC", quality_met, answer["bit_depth"], answer["sampling_rate"])`.
 4. Any exception answers `("Unknown", quality_met, None, None)`, so a failed gate never skips a release and prints `None` in names.
 
@@ -154,8 +154,8 @@ In `_download_and_tag`: the tiers are `[27, 7, 6, 5]` from the requested one dow
 
 1. `get_track_url(track, tier)`.
 2. An answer with a truthy `sample` moves on to the next tier (2.5.6).
-3. With a `url`: direct transfer. On success the tier wins. On failure: `get_track_url(track, tier, force_segments=True)`.
-4. With a `url_template`: segmented transfer, and the tier wins.
+3. With a `url`, validate the downloaded file as the delivered format, falling back to the requested tier if the answer omits it. A valid file wins the tier. On failure: `get_track_url(track, tier, force_segments=True)`.
+4. With a `url_template`, the remuxed file must pass the FLAC check.
 5. Otherwise an exception, which the loop swallows; next tier.
 
 Any exception in a tier, from the API, the transfer or the segmented path, moves on to the next tier. When no tier wins, the track fails.
@@ -266,13 +266,15 @@ Then, when the album has a `description`: an empty line, a `=`×70 line, `ALBUM 
    - Otherwise the track template, cleaned the same way, and for a multi-disc album prefixed with `<multiple_disc_prefix> <NN>/`, `NN` being the disc number with two digits.
 3. A name over 180 characters, the disc folder included, keeps its first 110 characters right-stripped of ` ."-_'`, then `...`, then its last 60 left-stripped of the same set. Off with `disable_smart_truncation`.
 4. The last component goes through `_fit_name` with the extension.
-5. An existing final file logs "Skipping … (Already exists)" and counts as success. The check uses the requested extension, so an MP3 delivered by fallback is not found on the next run (kept).
+5. Skip an existing file only if `is_valid_audio_file` accepts it. Otherwise remove it and retry. A removal error fails the track. The check uses the requested extension, so an MP3 delivered by fallback is not found on the next run (kept).
 6. Abort check, then a one-second sleep.
 7. For a multi-disc album without `multiple_disc_one_dir`, the work folder becomes `<root>/<prefix> <NN>`, created when missing.
 8. The temp file is `<work folder>/~tmp_<tmp_count:02>.tmp`.
 9. The tiers.
-10. The tagger writes the temp file and renames it to the final name. A tagging exception fails the track and leaves the temp file (kept upstream; the port removes it).
+10. The tagger replaces the final file with the tagged temp file. A tagging error or a failed final validation fails the track. Remove the temp file and any invalid output.
 11. A sleep of `settings.delay` seconds when above 0.
+
+`is_valid_audio_file` requires a regular file with at least four bytes. FLAC must start with `fLaC`. MP3 must start with `ID3` or an MPEG sync word. The format parser must report a positive duration. This checks headers without decoding the entire track.
 
 Characters are counted in code points everywhere Python uses `len()` on a string.
 
@@ -332,7 +334,7 @@ Single-track attributes, `_get_track_attr(meta, …)`, use the track's `album` f
 - `album_id` and `album_url` are the track's `id` and `url`; `url` is usually missing, so `""`.
 - `album_genre`, `album_composer`, `copyright`, `upc`, `media_type`, `album_version`, `version_tag` read the track, which mostly lacks them.
 - `label` uses ` ／ ` (U+FF0F) as the separator.
-- `disc_count` and `track_count` default to `""`.
+- `disc_number` uses the track's `media_number` padded to two digits. `disc_count` and `track_count` use the nested album's `media_count` and `track_count` as strings, defaulting to `"1"` and `""`.
 - It adds `tracktitle`, `track_title`, `track_title_base`.
 
 File attributes, `_get_filename_attr(track_artist, track, album)`:
@@ -346,7 +348,11 @@ File attributes, `_get_filename_attr(track_artist, track, album)`:
 | `track_id`, `isrc`, `version`, `release_date` | the track's values, may be `None` |
 | `track_composer` | `composer.name` through `_safe_get` |
 | `track_number` | `f"{track_number:02}"`, default 0 |
-| `disc_number` | `f"{media_number:02}"`; a missing `media_number` raises `TypeError` |
+| `disc_number` | Integer `media_number` padded to two digits. Missing, false or invalid values give `01`. |
+| `disc_count` | Album `media_count` as a string, default `"1"` |
+| `track_count` | Count of listed tracks on this disc. Without a list, use `album.tracks.total` or the current track number. |
+| `album_genre`, `primary_genre` | Album genre name and its trimmed first part before `;` or `/` |
+| `album_version`, `version_tag` | Album version and the same value prefixed with ` - ` when present |
 | `bit_depth`, `sampling_rate` | the track's `maximum_bit_depth`, `maximum_sampling_rate` |
 | `year` | `release_date_original` up to the first `-`, default `""` |
 | `ExplicitFlag`, `explicit` | `[E]` or `""` |
@@ -433,6 +439,10 @@ Various-artists aliases default to `various artists, various, va, artistes diver
 
 Album fields come from the full `album/get` for album downloads, and from the `album` inside `track/get` for single tracks and playlist tracks.
 
+### Tag templates
+
+`album_tag_format`, `date_tag_format` and `genre_tag_format` use the filename attributes. `PartialFormatter` renders missing or false values as empty strings. The downloader strips surrounding whitespace. Nonempty results override `ALBUM`, `DATE` and `GENRE` before the tagger adds track numbers. The downloader also supplies `ALBUMVERSION` when present. FLAC writes it, and MP3 skips it because `ID3_LEGEND` has no entry for it. Both taggers skip missing and empty covers.
+
 ### FLAC
 
 `tag_flac`:
@@ -512,7 +522,7 @@ With `save_space` and `skip_extras` on, as `handle_url` calls it:
 2. Calls the search with the limit, 10 by default here.
 3. Albums and tracks, per item: `<artist:20>   <title:35>   <type:8>   <year>   <quality>`. `artist` is `artist.name`, else `performer.name`, else `Unknown`. `title` adds ` (version)` and ` [E]`. `year` is the first 4 characters of `release_date_original`, else `release_date`, else four spaces. `type` is `release_type` or `product_type`; for albums without one, `Album` when the duration is at least 1740 seconds or there are 7 tracks or more, `Single` for 1 track, else `EP`, and only when either is non-zero; otherwise the item type. `ep` prints as `EP`, others through `str.title`. `quality` is `[HI-RES] <maximum_bit_depth, default 24>b/<maximum_sampling_rate, default 96.0>kHz` when `hires_streamable`, else `[ CD ] 16b/44.1kHz`.
 4. Artists and playlists: `<name:50>   <albums_count> albums`, or `<tracks_count> tracks`.
-5. Fields wider than their column are cut to width − 3 and get `...`; narrower ones are padded with spaces.
+5. Wide and fullwidth characters take two columns. All others take one. Truncated text leaves room for `...` and a space if a wide character would overrun the column. Album and track lines end in `  [DOWNLOADED]` when the database contains the ID at any quality.
 6. Each result is `{"text", "url"}` with the URL `https://play.qobuz.com/<type>/<id>`, or only the URL in lucky mode.
 
 ## Transfers
@@ -524,15 +534,15 @@ With `save_space` and `skip_extras` on, as `handle_url` calls it:
 - Headers: `User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36`, `Accept: audio/webm,audio/ogg,audio/wav,audio/*;q=0.9,*/*;q=0.5`, `Connection: keep-alive`, and `Range: bytes=0-`, or `bytes=<N>-` with append mode once N bytes are saved.
 - A fresh session per attempt, redirects followed, timeouts of 10 seconds to connect and 60 between reads, 64 KiB chunks.
 - Up to 5 attempts.
-- 416 returns as success, whatever the file holds.
+- HTTP 416 succeeds only when bytes were already downloaded and a nonempty file still exists.
 - A status other than 200 or 206 raises `Status Server: <code>`.
 - A 200 to a resumed request starts the file over (2.5.8).
 - The expected total is set once: the bytes already saved plus `Content-Length`, default 0.
-- After the body: more bytes than expected deletes the file and raises; at least the expected bytes returns as success; fewer goes straight to the next attempt, with no sleep, resuming from what is saved. The short case happens only when the server answers a range with a shorter body that matches its own `Content-Length`.
+- An empty download fails and retries. More bytes than expected deletes the file and raises; at least the expected bytes returns as success; fewer goes straight to the next attempt, with no sleep, resuming from what is saved. The short case happens only when the server answers a range with a shorter body that matches its own `Content-Length`.
 - A connection that drops before `Content-Length` is reached raises urllib3's `IncompleteRead` inside the read loop, so the attempt sleeps and retries like any other error. urllib3 drops the bytes of the unfinished 64 KiB chunk, so a body cut at byte 70,000 keeps 65,536 bytes and the next attempt asks for `bytes=65536-`.
 - Any exception whose text contains `404` deletes the file and raises `HTTP 404: File not found on server.` at once. That includes `Status Server: 404`, and also an overshoot message or a connection error whose numbers happen to contain `404`.
 - Other exceptions sleep 2, 4, 8 or 16 seconds and retry. After the fifth the file is deleted and the error raised.
-- When the attempts run out on a short read, the file is deleted and `Incomplete download` raised.
+- When the attempts run out on a short read, the file is deleted and `Incomplete or empty download` raised.
 - When a resumed attempt overshoots, the file is deleted but the saved count is not reset, so the next attempt appends to a new file from that offset (kept).
 
 Covers and goodies use the same transfer.
@@ -546,7 +556,7 @@ Covers and goodies use the same transfer.
 3. GET segment 1. The segment UUID is the usertype of its first top-level `uuid` box; none raises.
 4. When `n_segments` is 2 or more, GET segments 2 through `n_segments` with 8 workers, written in order.
 5. Every segment from 1 on is decrypted before writing to `<file>.mp4`.
-6. `ffmpeg -nostdin -v error -y -i <file>.mp4 -c:a copy -f flac <file>`. A non-zero exit raises.
+6. `ffmpeg -nostdin -v error -y -i <file>.mp4 -c:a copy -f flac <file>`. A nonzero exit, missing output or empty file fails the remux.
 7. `<file>.mp4` is removed in all cases. No retries on this path.
 
 Decryption, per segment: walk the top-level boxes while 8 header bytes remain; a size of 0 or one past the end stops the walk. In each `uuid` box whose usertype is the segment UUID:

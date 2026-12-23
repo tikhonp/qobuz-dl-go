@@ -1,5 +1,5 @@
-// Ports qobuz_dl/utils.py from qobuz-dl 2.5.9. read_config_file,
-// label_matches and PartialFormatter are not ported.
+// Ports qobuz_dl/utils.py from qobuz-dl 2.7.4. read_config_file
+// and label_matches are not ported.
 
 package qobuzdl
 
@@ -783,4 +783,40 @@ func compareNatural(a, b []natPart) int {
 		}
 	}
 	return cmp.Compare(len(a), len(b))
+}
+
+func nonemptyFile(path string) bool {
+	st, err := os.Stat(path)
+	return err == nil && st.Mode().IsRegular() && st.Size() > 0
+}
+
+// isValidAudioFile checks the container signature and a positive duration.
+// Like Mutagen, the parsers only need the headers, not every audio frame.
+func isValidAudioFile(path string, mp3 bool) bool {
+	if !nonemptyFile(path) {
+		return false
+	}
+	f, err := os.Open(path)
+	if err != nil {
+		return false
+	}
+	var head [4]byte
+	_, err = io.ReadFull(f, head[:])
+	_ = f.Close()
+	if err != nil {
+		return false
+	}
+	if mp3 {
+		hasSync := head[0] == 0xff && head[1]&0xe0 == 0xe0
+		if string(head[:3]) != "ID3" && !hasSync {
+			return false
+		}
+		length, err := mp3Length(path)
+		return err == nil && length > 0
+	}
+	if string(head[:]) != "fLaC" {
+		return false
+	}
+	_, _, samples, err := flacStreamInfo(path)
+	return err == nil && samples > 0
 }

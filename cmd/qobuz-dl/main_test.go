@@ -15,6 +15,7 @@ import (
 	"time"
 
 	qobuzdl "github.com/tikhonp/qobuz-dl-go"
+	"github.com/tikhonp/qobuz-dl-go/downloadsdb"
 	"github.com/tikhonp/qobuz-dl-go/qobuzdltest"
 )
 
@@ -24,13 +25,14 @@ func envOf(m map[string]string) func(string) string {
 
 var testEnv = envOf(map[string]string{"HOME": "/home/u"})
 
-// pythonDLFlags are the dl flags of commands.py at 2.5.9: dl_args and
+// pythonDLFlags are the dl flags of commands.py at 2.7.4: dl_args and
 // add_common_arg.
 var pythonDLFlags = []string{
 	"b", "blacklist", "filter-label",
 	"d", "directory", "no-lrc-files", "q", "quality", "albums-only", "no-m3u", "no-fallback", "no-db",
 	"ff", "folder-format", "fbff", "fallback-folder-format", "tf", "track-format",
 	"s", "smart-discography", "delay", "playlist-as-albums", "no-lyrics", "no-embed-lyrics",
+	"synced-only", "overwrite-lyrics", "lyrics-sources",
 	"multi-tags", "booklet-only", "native-lang", "no-credits", "with-credits",
 	"no-album-artist-tag", "no-album-title-tag", "no-track-artist-tag", "no-track-title-tag",
 	"no-release-date-tag", "no-media-type-tag", "no-genre-tag", "no-replaygain-tag", "no-album-url-tag",
@@ -85,6 +87,12 @@ func TestFlagsMapToOptions(t *testing.T) {
 		{[]string{"--embed-art"}, func(c *dlConfig) { c.opts.EmbedArt = true; c.opts.Settings.EmbedArt = true }},
 		{[]string{"--og-cover"}, func(c *dlConfig) {}},
 		{[]string{"--no-lyrics"}, func(c *dlConfig) {}},
+		{[]string{"--synced-only"}, func(c *dlConfig) {}},
+		{[]string{"--overwrite-lyrics"}, func(c *dlConfig) {}},
+		{[]string{"--lyrics-sources", "qobuz"}, func(c *dlConfig) {}},
+		{[]string{"--album-tag-format", "{album_title_base}"}, func(c *dlConfig) { c.opts.AlbumTagFormat = "{album_title_base}" }},
+		{[]string{"--date-tag-format", "{year}"}, func(c *dlConfig) { c.opts.DateTagFormat = "{year}" }},
+		{[]string{"--genre-tag-format", "{primary_genre}"}, func(c *dlConfig) { c.opts.GenreTagFormat = "{primary_genre}" }},
 		{[]string{"--no-lrc-files"}, func(c *dlConfig) {}},
 		{[]string{"--no-embed-lyrics"}, func(c *dlConfig) {}},
 		{[]string{"--no-cover"}, func(c *dlConfig) { c.opts.Settings.NoCover = true }},
@@ -522,8 +530,8 @@ func TestCLINeverPrintsToken(t *testing.T) {
 	check("search with an expired token")
 }
 
-// TestParityAgainstFake runs make parity's three steps against qobuzdltest:
-// parity.py, the CLI with -q 27 --no-db, then compare.py. It needs the venv
+// TestParityAgainstFake compares the CLI with Python after a fresh download
+// and after resuming the same tree against qobuzdltest. It needs the venv
 // and runs only when QOBUZDL_PARITY_FAKE is set, as make parity FAKE=1 does.
 // PARITY_URL holds the URLs, separated by spaces, and PARITY_OUT the folder
 // for the trees; each URL gets <n>/py and <n>/go there.
@@ -579,17 +587,65 @@ func TestParityAgainstFake(t *testing.T) {
 
 			var stdout, stderr bytes.Buffer
 			c := &cli{stdout: &stdout, stderr: &stderr, getenv: envOf(map[string]string{"QOBUZ_TOKEN": qobuzdltest.Token}), configure: srv.Configure}
-			if code := c.run(t.Context(), []string{"dl", "-q", "27", "--no-db", "-d", goDir, url}); code != exitOK {
-				t.Errorf("qobuz-dl dl %s: exit %d\n%s%s", url, code, stdout.String(), stderr.String())
-			}
-
-			cmd = exec.CommandContext(t.Context(), python, "-I", filepath.Join(root, "testdata", "gen", "compare.py"), pyDir, goDir)
-			b, err := cmd.CombinedOutput()
-			if err != nil {
-				t.Errorf("compare.py %s: %v\n%s", url, err, b)
-			} else {
-				t.Logf("%s: %s", url, strings.TrimSpace(string(b)))
+			tracks := 0
+			for _, stage := range []string{"download", "resume"} {
+				stdout.Reset()
+				stderr.Reset()
+				if code := c.run(t.Context(), []string{"dl", "-q", "27", "--no-db", "-d", goDir, url}); code != exitOK {
+					t.Fatalf("%s %s: exit %d\n%s%s", stage, url, code, stdout.String(), stderr.String())
+				}
+				done := strings.Count(stdout.String(), "] done: ")
+				existing := strings.Count(stdout.String(), "] exists: ")
+				if stage == "download" {
+					tracks = done + existing
+				} else if done != 0 || existing != tracks {
+					t.Errorf("%s: resumed %d of %d tracks, downloaded %d", url, existing, tracks, done)
+				}
+				cmd = exec.CommandContext(t.Context(), python, "-I", filepath.Join(root, "testdata", "gen", "compare.py"), pyDir, goDir)
+				b, err := cmd.CombinedOutput()
+				if err != nil {
+					t.Errorf("%s %s: %v\n%s", stage, url, err, b)
+				} else {
+					t.Logf("%s %s: %d downloaded, %d reused, %s", stage, url, done, existing, strings.TrimSpace(string(b)))
+				}
 			}
 		})
+	}
+}
+
+func TestSearchDownloadBadges(t *testing.T) {
+	f := newFakeCLI(t)
+	dbPath := filepath.Join(t.TempDir(), "downloads.db")
+	search := func(args ...string) string {
+		t.Helper()
+		if code := f.run(t, append([]string{"search", "--db", dbPath, "albums", "miles", "davis"}, args...)...); code != exitOK {
+			t.Fatalf("search: %s", f.errOut.String())
+		}
+		return f.out.String()
+	}
+	plain := search()
+	if _, err := os.Stat(dbPath); !errors.Is(err, os.ErrNotExist) {
+		t.Fatalf("search created database: %v", err)
+	}
+	first, _, _ := strings.Cut(plain, "\n")
+	id := filepath.Base(first)
+	db, err := downloadsdb.Open(t.Context(), dbPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, q := range []int{5, 27} {
+		if err := db.Add(t.Context(), qobuzdl.DownloadRecord{ID: id, Quality: q, MediaType: "album"}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := db.Close(); err != nil {
+		t.Fatal(err)
+	}
+	marked := search()
+	if !strings.Contains(marked, "  [DOWNLOADED]   https://play.qobuz.com/album/"+id) || strings.ReplaceAll(marked, "  [DOWNLOADED]", "") != plain {
+		t.Fatalf("badges: %s", marked)
+	}
+	if got := search("--no-db"); got != plain {
+		t.Errorf("--no-db: %s", got)
 	}
 }

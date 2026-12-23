@@ -2,15 +2,19 @@
 
 ## Now
 
-qobuz-dl-go ports qobuz-dl 2.5.9. `v0.1.2` preserves the causes of format fallback failures in `TrackResult.Err`. Music Shelf can check `ErrUserUncredentialed` when Qobuz reports that the account lacks streaming access.
+qobuz-dl-go `v0.1.5` ports qobuz-dl `v2.7.4` at `6045ee2`. The downloader checks audio before skipping or accepting a file, probes the best streamable track on mixed-resolution albums and supports templates for the album, date and genre tags. Search marks downloaded albums and tracks.
+
+The next upstream sync starts with the first tag after `v2.7.4`. Follow [the sync procedure](prompts/upstream-sync.md).
+
+## Earlier releases
+
+`v0.1.2` preserves the causes of format fallback failures in `TrackResult.Err`. Music Shelf can check `ErrUserUncredentialed` when Qobuz reports that the account lacks streaming access.
 
 In `v0.1.3`, the web player script has a five-minute download deadline. The login page and API calls still default to 30 seconds.
 
 In `v0.1.4`, `DL.InitializeClient` skips a second bundle fetch after `DL.GetTokens`, `Options.Client` shares a `*Client` across `DL` instances, and `cfg_setup` returns `ErrAuthentication` on 401.
 
 Parity runs against Qobuz on 2026-11-04 gave the same files from Python and Go, byte for byte. Reference albums lists them.
-
-Next: port the next upstream tag with `docs/prompts/upstream-sync.md` once it appears. Upstream's last tag is still `v2.5.9`.
 
 ## Fixture items
 
@@ -47,6 +51,14 @@ The parity runs of 2026-11-04, with qobuz-dl 2.5.9 in `testdata/gen/.venv` and t
 Run 5 is the only real run with a booklet PDF; the fake runs also compare the booklets of Mahler 2 and Beethoven 3 in `make parity FAKE=1`. No track took the segmented path. `parity-allow.txt` stays empty.
 
 ## Log
+
+### 2026-12-23
+
+- Ported qobuz-dl 2.7.4 and regenerated the golden files with Python 3.14. New cases cover track selection on mixed-resolution albums, audio validation, empty covers, custom tags, disc counts and wide characters in search results.
+- Python and Go matched on six offline parity runs. The runs covered Ummagumma, Com Lag, Top 10 Operas, Mahler 2, ...'Til We Meet Again and Beethoven 3. The second pass reused all 60 tracks and still matched Python. Live parity and the live shared-database check were skipped because `QOBUZ_TOKEN` was unset.
+- Raised the Go requirement and lint image to 1.27.5. This patch fixes the standard library findings that `govulncheck` reported on 1.27.4.
+- The CGO-free build, `make check`, `make compare-test` and lint passed. The Go image download stalled, so `make lint GO_IMAGE=golangci/golangci-lint:v2.15.0` ran both checks with Go 1.27.5.
+- Music Shelf can use `v0.1.5` with its existing `DownloadsDB` implementation. The optional `GetDownloadedIDs` method supplies search badges.
 
 ### 2026-11-11
 

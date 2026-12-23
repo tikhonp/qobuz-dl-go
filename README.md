@@ -1,8 +1,8 @@
 # qobuz-dl-go
 
-A Go port of [qobuz-dl](https://github.com/Sei969/qobuz-dl), the Qobuz downloader by Sei969, which builds on [vitiko98/qobuz-dl](https://github.com/vitiko98/qobuz-dl). It ports version 2.5.9 file by file, so later upstream releases can be ported as diffs. [UPSTREAM.md](UPSTREAM.md) tracks what is ported and where the Go code differs on purpose.
+A Go port of [qobuz-dl](https://github.com/Sei969/qobuz-dl), the Qobuz downloader by Sei969, which builds on [vitiko98/qobuz-dl](https://github.com/vitiko98/qobuz-dl). It ports version 2.7.4 file by file, so later upstream releases can be ported as diffs. [UPSTREAM.md](UPSTREAM.md) tracks what is ported and where the Go code differs on purpose.
 
-The current release is `v0.1.4`. See [project status](docs/status.md). The first user is [Music Shelf](https://github.com/tikhonp/shelf).
+The current release is `v0.1.5`. See [project status](docs/status.md). The first user is [Music Shelf](https://github.com/tikhonp/shelf).
 
 What it does:
 
@@ -50,6 +50,24 @@ for _, t := range res.Tracks() {
 ```
 
 `HandleURL` takes album, track, playlist, artist and label URLs; `HandleID` takes a kind and an ID; `DownloadFromID` downloads one album or track. Pass a `Progress` instead of nil to follow releases, tracks and bytes. `Client` has typed reads and searches of the catalog. The package prints nothing and never exits.
+
+### Changes in v0.1.5
+
+This release requires Go 1.27.5 or later.
+
+On mixed-resolution albums, the downloader checks the highest-resolution streamable track to name the folder and decide whether the album meets the requested quality. It still chooses a format for each track.
+
+When resuming, the downloader checks the file header and duration before skipping a track. It removes empty or invalid audio files and tries to download them again. To recheck files for a release already in the downloads database, pass `DownloadRequest.IgnoreDB` or run `dl --no-db`.
+
+Use `Options.AlbumTagFormat`, `DateTagFormat` and `GenreTagFormat` to format tags with track filename fields. Missing fields expand to empty text. An empty result keeps the original tag. The CLI accepts the same templates.
+
+```sh
+qobuz-dl dl --album-tag-format '{album_title_base}{version_tag}' --date-tag-format '{year}' --genre-tag-format '{primary_genre}' URL
+```
+
+FLAC files also get `ALBUMVERSION` when the album has a version. As in Python, MP3 has no mapping for that tag.
+
+`search` marks albums and tracks already in the downloads database with `[DOWNLOADED]`, regardless of quality. Use `--db PATH` to read another database or `--no-db` to skip the lookup.
 
 ### Download failures
 

@@ -136,18 +136,32 @@ func TestResume(t *testing.T) {
 	})
 }
 
-func TestTransfer416(t *testing.T) {
+func TestTransferEmpty(t *testing.T) {
+	for _, code := range []int{200, 206, 416} {
+		var log cdnLog
+		d := transferDownload(func(r *http.Request) (*http.Response, error) {
+			log.add(r)
+			return answer(r, code, 0, strings.NewReader("")), nil
+		}, 0)
+		fname := filepath.Join(t.TempDir(), "f")
+		if err := d.transfer(t.Context(), "http://cdn/f", fname, nil); err == nil || pathExists(fname) || len(log.get()) != transferAttempts {
+			t.Errorf("%d: err=%v, exists=%t, ranges=%v", code, err, pathExists(fname), log.get())
+		}
+	}
+}
+
+func TestTransfer416AfterPartial(t *testing.T) {
+	data := testFile()
 	var log cdnLog
 	d := transferDownload(func(r *http.Request) (*http.Response, error) {
-		log.add(r)
+		if log.add(r) == 1 {
+			return answer(r, 200, int64(len(data)), cutBody(data, 70000)), nil
+		}
 		return answer(r, 416, 0, strings.NewReader("")), nil
-	})
+	}, 0)
 	fname := filepath.Join(t.TempDir(), "f")
-	if err := d.transfer(context.Background(), "http://cdn/f", fname, nil); err != nil {
-		t.Fatalf("416: %v", err)
-	}
-	if len(log.get()) != 1 {
-		t.Errorf("%d requests", len(log.get()))
+	if err := d.transfer(t.Context(), "http://cdn/f", fname, nil); err != nil || !nonemptyFile(fname) || len(log.get()) != 2 {
+		t.Fatalf("err=%v, ranges=%v", err, log.get())
 	}
 }
 
@@ -279,12 +293,11 @@ func TestTransferOvershootKeepsOffset(t *testing.T) {
 		return answer(r, 416, 0, strings.NewReader("")), nil
 	}, 0)
 	fname := filepath.Join(t.TempDir(), "f")
-	if err := d.transfer(context.Background(), "http://cdn/f", fname, nil); err != nil {
-		t.Fatal(err)
+	if err := d.transfer(t.Context(), "http://cdn/f", fname, nil); err == nil {
+		t.Fatal("416 after removing an oversized file succeeded")
 	}
-	// The file was deleted, but the count kept 65536+200000 bytes, so the
-	// next attempt asks from there and the 416 counts as done.
-	if got := log.get(); fmt.Sprint(got) != "[bytes=0- bytes=65536- bytes=265536-]" {
+	// The offset survives the overshoot, but a 416 cannot finish a missing file.
+	if got := log.get(); fmt.Sprint(got) != "[bytes=0- bytes=65536- bytes=265536- bytes=265536- bytes=265536-]" {
 		t.Errorf("ranges %v", got)
 	}
 	if pathExists(fname) {

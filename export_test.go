@@ -61,6 +61,11 @@ func LayoutCases(t *testing.T, golden string) []LayoutCase {
 				o.NoM3UForPlaylists = opts.get("no_m3u", false).(bool)
 				o.SmartDiscography = opts.get("smart", false).(bool)
 				o.FolderFormat = strOrEmpty(opts.get("folder_format", nil))
+				if tags, ok := opts.get("tag_formats", nil).(*pyDict); ok {
+					o.AlbumTagFormat = strOrEmpty(tags.get("album_tag_format", nil))
+					o.DateTagFormat = strOrEmpty(tags.get("date_tag_format", nil))
+					o.GenreTagFormat = strOrEmpty(tags.get("genre_tag_format", nil))
+				}
 				o.TrackFormat = strOrEmpty(opts.get("track_format", nil))
 				applyDownloadSettings(t, &o.Settings, opts.get("settings", nil).(*pyDict))
 			},

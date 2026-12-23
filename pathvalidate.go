@@ -1,6 +1,6 @@
 // Ports sanitize_filename and sanitize_filepath from pathvalidate 3.3.1
 // (_filename.py, _filepath.py, _base.py, _common.py), the version qobuz-dl
-// 2.5.9's pinned venv runs. Only the branches upstream reaches are ported: the
+// 2.7.4's pinned venv runs. Only the branches upstream reaches are ported: the
 // universal platform, the default max_len, UTF-8 as fs_encoding, the default
 // handlers, and no validate_after_sanitize.
 

@@ -3,14 +3,14 @@
 // runs against Python qobuz-dl and for manual downloads.
 //
 // It ports no Python file whole. The cli.py and commands.py of qobuz-dl
-// 2.5.9 read a config.ini and the keyring and offer modes this port lacks.
+// 2.7.4 read a config.ini and the keyring and offer modes this port lacks.
 // This command keeps the dl flags whose settings are ported, with QobuzDL's
 // defaults, and reads the user auth token only from QOBUZ_TOKEN.
 //
 // Usage:
 //
 //	qobuz-dl dl [flags] URL...
-//	qobuz-dl search [-l limit] albums|tracks|artists|playlists QUERY...
+//	qobuz-dl search [-l limit] [--db PATH | --no-db] albums|tracks|artists|playlists QUERY...
 //
 // Exit status: 0 when every release is done or skipped, 1 otherwise, 2 for
 // usage errors.
@@ -41,7 +41,7 @@ const tokenEnv = "QOBUZ_TOKEN"
 
 const usage = `usage:
   qobuz-dl dl [flags] URL...
-  qobuz-dl search [-l limit] albums|tracks|artists|playlists QUERY...
+  qobuz-dl search [-l limit] [--db PATH | --no-db] albums|tracks|artists|playlists QUERY...
 
 The user auth token comes from the QOBUZ_TOKEN environment variable.
 Run "qobuz-dl dl -h" or "qobuz-dl search -h" for the flags.

@@ -1,4 +1,4 @@
-// Ports qobuz_dl/metadata.py from qobuz-dl 2.5.9, with the parts of mutagen
+// Ports qobuz_dl/metadata.py from qobuz-dl 2.7.4, with the parts of mutagen
 // 1.48.1 the taggers rely on. FLAC blocks are in flac.go; MP3 frames go
 // through id3v2 with the frame writers below.
 
@@ -713,10 +713,25 @@ func tagAlbum(d, album *pyDict, isTrack bool) any {
 	return album
 }
 
+func applyCustomTags(tags, custom *pyDict) {
+	if custom == nil {
+		return
+	}
+	for _, key := range custom.keys {
+		if v := custom.vals[key]; pyTruthy(v) {
+			tags.set(key, v)
+		}
+	}
+}
+
 // TagFLAC is tag_flac: it writes the tags into filename, embeds the cover
 // with emImage, and renames the file to finalName. d is the track; album is
 // the album, or unused for a single track, which carries its own.
 func TagFLAC(log *slog.Logger, filename, rootDir, finalName string, d, album *pyDict, isTrack, emImage bool, s *Settings) error {
+	return tagFLAC(log, filename, rootDir, finalName, d, album, isTrack, emImage, s, nil)
+}
+
+func tagFLAC(log *slog.Logger, filename, rootDir, finalName string, d, album *pyDict, isTrack, emImage bool, s *Settings, custom *pyDict) error {
 	audio, err := readFLACBlocks(filename)
 	if err != nil {
 		return err
@@ -726,6 +741,7 @@ func TagFLAC(log *slog.Logger, filename, rootDir, finalName string, d, album *py
 	if err != nil {
 		return err
 	}
+	applyCustomTags(tags, custom)
 	if !s.NoTrackNumberTag {
 		tags.set("TRACKNUMBER", pyStr(d.get("track_number", "1")))
 	}
@@ -790,8 +806,8 @@ func embedCoverPath(rootDir string) string {
 // any other failure as an error, and neither fails the tagging.
 func embedFLACImg(log *slog.Logger, rootDir string, audio *flacBlocks) {
 	cover := embedCoverPath(rootDir)
-	if !isFile(cover) {
-		log.Debug("Cover image not found to embed: " + cover)
+	if !nonemptyFile(cover) {
+		log.Debug("Cover image not found or empty to embed: " + cover)
 		return
 	}
 	fail := func(msg string) { log.Error("Error embedding image: " + msg) }
@@ -821,8 +837,8 @@ func embedFLACImg(log *slog.Logger, rootDir string, audio *flacBlocks) {
 // and its errors fail the tagging.
 func embedID3Img(log *slog.Logger, rootDir string, t *id3v2.Tag) error {
 	cover := embedCoverPath(rootDir)
-	if !isFile(cover) {
-		log.Debug("Cover image not found to embed: " + cover)
+	if !nonemptyFile(cover) {
+		log.Debug("Cover image not found or empty to embed: " + cover)
 		return nil
 	}
 	data, err := os.ReadFile(cover)
@@ -836,6 +852,10 @@ func embedID3Img(log *slog.Logger, rootDir string, t *id3v2.Tag) error {
 // TagMP3 is tag_mp3: an ID3v2.3 tag with the track's tags, through id3v2,
 // then the rename to finalName.
 func TagMP3(log *slog.Logger, filename, rootDir, finalName string, d, album *pyDict, isTrack, emImage bool, s *Settings) error {
+	return tagMP3(log, filename, rootDir, finalName, d, album, isTrack, emImage, s, nil)
+}
+
+func tagMP3(log *slog.Logger, filename, rootDir, finalName string, d, album *pyDict, isTrack, emImage bool, s *Settings, custom *pyDict) error {
 	t, err := id3v2.Open(filename, id3v2.Options{Parse: true})
 	if err != nil {
 		return err
@@ -850,6 +870,7 @@ func TagMP3(log *slog.Logger, filename, rootDir, finalName string, d, album *pyD
 	if err != nil {
 		return err
 	}
+	applyCustomTags(tags, custom)
 
 	// ID3v2.3 keeps the year in TYER and the day and month, DDMM, in TDAT.
 	date := tags.pop("DATE", "")

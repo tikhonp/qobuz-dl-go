@@ -1,5 +1,5 @@
 {
- "generator": "qobuz-dl 2.5.9",
+ "generator": "qobuz-dl 2.7.4",
  "cases": [
   {
    "name": "defaults",
@@ -63,6 +63,13 @@
     "no_album_url_tag": false,
     "lrc_files": true,
     "embed_lyrics": true,
+    "overwrite_lyrics": false,
+    "synced_lyrics_only": false,
+    "lyrics_sources": [
+     "qobuz",
+     "lrclib",
+     "genius"
+    ],
     "multi_value_tags": false,
     "disable_smart_truncation": false,
     "various_artists_aliases": [
